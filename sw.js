@@ -1,5 +1,5 @@
 /* إتقان بانوهات — service worker: التطبيق يفتح من غير نت */
-const CACHE = 'itqan-v47';
+const CACHE = 'itqan-v48';
 const SHELL = ['./', './manifest.webmanifest', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
