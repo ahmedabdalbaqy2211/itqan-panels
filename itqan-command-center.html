@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>إتقان · Command Center</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>html,body{margin:0;background:#F6F1E5;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}#boot{display:flex;align-items:center;justify-content:center;height:100vh;color:#1E2430;font-size:15px}#boot.err{color:#8B3A3A;padding:24px;text-align:center;line-height:1.7}</style>
+</head>
+<body>
+<div id="boot">بيتم تحميل لوحة إتقان…</div>
+<script>
+(function(){
+  var SRC = 'https://hiroryrwziovejfxlghb.supabase.co/storage/v1/object/public/app/itqan.html?v=4';
+  fetch(SRC, { cache: 'no-store' }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).then(function(html){
+    if (html.indexOf('<div id="root">') < 0) throw new Error('bad payload');
+    document.open();
+    document.write(html);
+    document.close();
+  }).catch(function(e){
+    var b = document.getElementById('boot');
+    if (b) { b.className = 'err'; b.textContent = 'تعذر تحميل اللوحة (' + e.message + '). جرّب تحديث الصفحة، ولو استمرت المشكلة ابعت الرسالة دي.'; }
+  });
+})();
+</script>
+</body>
+</html>
