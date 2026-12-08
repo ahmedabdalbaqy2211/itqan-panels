@@ -143,6 +143,11 @@ html.dark .logo{box-shadow:0 0 0 1px var(--line)}
 .tabs .tab{position:relative}
 .tbadge{position:absolute;top:1px;inset-inline-start:16px;background:var(--red);color:#fff;font-size:10px;line-height:1;padding:2px 5px;border-radius:999px;display:none}
 .tbadge.on{display:inline-block}
+.hitf{font-size:11px;color:var(--gold);margin-inline-start:auto;flex:0 0 auto}
+.age{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 6px}
+.sres{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);padding:0 2px 8px}
+.sres button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.kb-x{font-size:11px;color:var(--muted);margin-top:3px}
 @media print{.tabs,.hdr{display:none}}
 
 .att.crit{background:rgba(180,87,78,.04)}
@@ -290,7 +295,7 @@ var SUBMIT=(function(){
     return stored;
   }catch(e){ return qs.get('w')||''; }
 })();
-var S={doc:null,rev:null,tab:'home',err:null,busy:false,projOpen:false,attnAll:false,cmds:null,cmdsErr:null,cf:'all',when:'all',q:'',board:false,editing:null,cur:-1,prev:null,pins:[],sel:false,selected:{},lastClosed:null,loadedAt:null,cov:true,nod:'all',over:false,pj:null,pjMode:'all',pjOpenOnly:false,ctf:'all',corner:''};
+var S={doc:null,rev:null,tab:'home',err:null,busy:false,projOpen:false,attnAll:false,cmds:null,cmdsErr:null,cf:'all',when:'all',q:'',board:false,editing:null,cur:-1,prev:null,pins:[],sel:false,selected:{},lastClosed:null,loadedAt:null,cov:true,nod:'all',over:false,pj:null,pjMode:'all',pjOpenOnly:false,ctf:'all',corner:'',ord:''};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
@@ -357,13 +362,31 @@ function dot(x){
   if(x.status==='blocked')return '<i class="dot k" title="متوقف"></i>';
   return '<i class="dot a" title="قيد التنفيذ"></i>';
 }
+function hitField(x,q){
+  if(!q)return '';
+  var f=function(v){return String(v||'').toLowerCase().indexOf(q)>=0};
+  if(f(x.task||x.title||x.request))return 'العنوان';
+  if(f(x.next))return 'الخطوة الجاية';
+  if(f(x.notes))return 'ملاحظات';
+  if(f(x.owner))return 'المالك';
+  if(f(x.project))return 'المشروع';
+  return '';
+}
+function ageOf(x){
+  var d=Date.parse(x.date||''); if(isNaN(d))return 'مش متاح';
+  var h=(Date.now()-d)/36e5;
+  if(h<24)return Math.max(1,Math.round(h))+' س';
+  var dd=Math.round(h/24); return dd+' ي';
+}
 function row(x){
   var t=x.task||x.title||x.name||x.request||'';
   var pin=S.pins.indexOf(x.id)>=0, sel=!!S.selected[x.id];
+  var hit=(S.q?hitField(x,String(S.q).trim().toLowerCase()):'');
   return '<div class="att'+(late(x)?' crit':'')+(pin?' pinned':'')+(sel?' sel':'')+'" data-id="'+esc(x.id)+'" role="button" tabindex="0">'+
     (S.sel?'<span class="chk">'+(sel?'✓':'')+'</span>':'')+
     '<div class="att-t">'+dot(x)+(pin?'<span class="pin">📌</span>':'')+'<span>'+esc(t)+'</span>'+(x.corner?'<span class="corner" data-corner="'+esc(x.corner)+'">'+esc(x.corner)+'</span>':'')+'</div>'+
-    '<div class="att-m"><span>'+esc(x.owner||'بدون مالك')+'</span><span class="sep">·</span><span>'+esc(x.project||'—')+'</span><span class="sep">·</span><span>'+rel(x.date)+'</span></div>'+
+    '<div class="att-m"><span>'+esc(x.owner||'بدون مالك')+'</span><span class="sep">·</span><span>'+esc(x.project||'—')+'</span><span class="sep">·</span><span>'+rel(x.date)+'</span><span class="age">عمر '+esc(ageOf(x))+'</span></div>'+
+    (hit?'<div class="att-m"><span class="hitf">اتلاقى في: '+esc(hit)+'</span></div>':'')+
     '<button class="btn" data-close="'+esc(x.id)+'" type="button">خلّصها</button>'+
     (SUBMIT?'<button class="btn ed" data-edit="'+esc(x.id)+'" type="button">تعديل</button>':'')+'</div>';
 }
@@ -443,7 +466,7 @@ function projectSheet(name,mode,openOnly){
     '<div class="kv"><span>مفتوح</span><b>'+open+'</b></div>'+
     '<div class="kv"><span>آخر حركة</span><b>'+esc(lastd?rel(lastd):'مش متاح')+'</b></div>'+
     chips+
-    (list.length?list.slice(0,40).map(function(x){return '<div class="kv"><span>'+esc(String(x.task||x.title||x.request||'').slice(0,64))+'</span><b style="font-weight:500;font-size:12px;color:var(--muted)">'+(isDone(x)?'منجز':(late(x)?'متأخر':'مفتوح'))+'</b></div>'}).join(''):'<div class="state empty">مفيش بنود في الفلتر ده</div>'));
+    (list.length?list.slice(0,40).map(function(x){return '<div class="kv"><span>'+esc(String(x.task||x.title||x.request||'').slice(0,64))+'</span><b style="font-weight:500;font-size:12px;color:var(--muted)">'+(x.corner?'<span class="corner" data-corner="'+esc(x.corner)+'">'+esc(x.corner)+'</span> ':'')+(isDone(x)?'منجز':(late(x)?'متأخر':'مفتوح'))+'</b></div>'}).join(''):'<div class="state empty">مفيش بنود في الفلتر ده</div>'));
   $$('[data-pm]').forEach(function(b){ b.onclick=function(){ projectSheet(name,b.getAttribute('data-pm'),openOnly) } });
   var po=$('[data-po]'); if(po)po.onclick=function(){ projectSheet(name,mode,!openOnly) };
 }
@@ -496,15 +519,17 @@ function view(){
   if(S.tab==='tasks'){
     var t=sortPins(C().tasks||[]);
     var q=String(S.q||'').trim().toLowerCase();
-    if(q)t=t.filter(function(x){return (String(x.task||x.title||'')+' '+String(x.project||'')+' '+String(x.owner||'')+' '+String(x.next||'')).toLowerCase().indexOf(q)>=0});
+    if(q)t=t.filter(function(x){return (String(x.task||x.title||x.request||'')+' '+String(x.project||'')+' '+String(x.owner||'')+' '+String(x.next||'')+' '+String(x.notes||'')).toLowerCase().indexOf(q)>=0});
     var _nt=(C().tasks||[]).length,_nd=(C().tasks||[]).filter(function(x){return !nz(x.date)}).length,
         _no=(C().tasks||[]).filter(function(x){return !nz(x.owner)}).length,_np=(C().tasks||[]).filter(function(x){return !nz(x.priority)}).length;
+    if(S.ord==='attn'){ var _a=attention(); t=_a.filter(function(x){return (C().tasks||[]).indexOf(x)>=0}); }
     if(S.corner)t=t.filter(function(x){return String(x.corner||'')===S.corner});
     if(S.nod==='date')t=t.filter(function(x){return !nz(x.date)});
     else if(S.nod==='owner')t=t.filter(function(x){return !nz(x.owner)});
     else if(S.nod==='pri')t=t.filter(function(x){return !nz(x.priority)});
     var head='<div class="wrap"><h1 class="h1">المهام</h1>'+
       '<input class="srch" id="srch" placeholder="ابحث بالعربي أو الإنجليزي" value="'+esc(S.q||'')+'">'+
+      (String(S.q||'').trim()?'<div class="sres"><span>'+t.length+' نتيجة</span><button id="qclr" type="button">امسح البحث</button></div>':'')+
       '<div class="fchips" style="flex-wrap:wrap;padding:0 0 10px">'+
         '<button data-nod="all" class="'+(S.nod==='all'?'on':'')+'" type="button">الكل</button>'+
         '<button data-nod="date" class="'+(S.nod==='date'?'on':'')+'" type="button">بدون تاريخ ('+_nd+')</button>'+
@@ -512,6 +537,7 @@ function view(){
         '<button data-nod="pri" class="'+(S.nod==='pri'?'on':'')+'" type="button">بدون أولوية ('+_np+')</button>'+
         '<button data-over="1" class="'+(S.over?'on':'')+'" type="button">فات معاده ('+overdueList().length+')</button>'+
         (S.corner?'<button data-cornerx="1" class="on" type="button">كورنر: '+esc(S.corner)+' ✕</button>':'')+
+        (S.ord==='attn'?'<button data-ordx="1" class="on" type="button">ترتيب: انتباه ✕</button>':'')+
       '</div>'+
       '<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">'+
         '<button class="fchip '+(S.board?'on':'')+'" id="brdbtn" type="button">'+(S.board?'قائمة':'لوحة')+'</button>'+
@@ -578,7 +604,8 @@ function board(list){
         var t=x.task||x.title||x.name||x.request||'';
         return '<div class="kb-card'+(late(x)?' crit':'')+'" data-id="'+esc(x.id)+'" data-st="'+esc(x.status||'waiting')+'">'+
           '<div class="kb-t">'+esc(t)+'</div>'+
-          '<div class="kb-m">'+esc(x.project||'—')+'<span class="sep">·</span>'+esc(x.owner||'بدون مالك')+'</div></div>';
+          '<div class="kb-m">'+esc(x.project||'—')+'<span class="sep">·</span>'+esc(x.owner||'بدون مالك')+'</div>'+
+          ((x.next||x.due)?'<div class="kb-x">'+esc(String(x.next||('موعد: '+String(x.due).slice(0,10))).slice(0,60))+'</div>':'')+'</div>';
       }).join('')+'</div>';
   });
   return out+'</div><div class="kb-hint">اسحب البطاقة لعمود «خلصان» تقفلها، ومنه لأي عمود ترجّعها.</div>';
@@ -721,7 +748,8 @@ function mount(html){
 function paint(){
   mount(view());
   $$('[data-num]').forEach(countUp);
-  var t=$('#allattn'); if(t)t.onclick=function(){S.attnAll=!S.attnAll;paint()};
+  var t=$('#allattn'); if(t)t.onclick=function(){S.ord='attn';S.tab='tasks';S.attnAll=false;paint()};
+  var qc=$('#qclr'); if(qc)qc.onclick=function(){S.q='';paint()};
   var p=$('#projT'); if(p)p.onclick=function(){S.projOpen=!S.projOpen;paint()};
   var r=$('#retry'); if(r)r.onclick=function(){load()};
   $$('.fchips button').forEach(function(b){
@@ -731,6 +759,7 @@ function paint(){
       if(b.hasAttribute('data-over')){S.over=!S.over;paint();return}
       if(b.hasAttribute('data-ctf')){S.ctf=b.getAttribute('data-ctf');paint();return}
       if(b.hasAttribute('data-cornerx')){S.corner='';paint();return}
+      if(b.hasAttribute('data-ordx')){S.ord='';paint();return}
       S.cf=b.getAttribute('data-f');paint();
     }});
   var bb2=$('#brdbtn'); if(bb2)bb2.onclick=function(){S.board=!S.board;S.sel=false;S.selected={};paint()};
