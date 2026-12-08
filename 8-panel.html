@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3ECDA">
-<meta name="build" content="2026-12-08T1500">
+<meta name="build" content="2026-12-08T1505">
 <title>لوحة القيادة</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE9klEQVR42qVWW2tUVxRea+19zpk5mVtiMmOunYqxRqFib0KLvVCkYNsfUKiv/WEKvvpWkEJT0VKqRghp1WqNmYk6MZlL5nou+7L6MKlYnMmtGw4c9sNa+1vf+r61sFN7BHsfBn7jDne+3Y/cR3AGEiQcAODXQrJVzGbPHHslYIvSM9F20FxDJAZGAABkNm6mKL1RNhEg7RKA9oyuw1pz/SagBHKBHCYHhAskWs9u6rBGMgFsD4WALcqE7lW3yzeyM5+4mRm2BpEAgNkiCSdR2C79kpv7XPrjrMNhOHAIyUzCU72tRmkxO/upl5q0OrAmtDpEAJRJEh7JRNypNMo3R9/6wh2ZsCYayAcNZBVJxkG1traYnT3vpSat6qFwSbg6qMZBDYWDwjUqcFPTubnz9dJi3KshSWDeVwIGJuF2N+8nR+cT2aJRXRSuVp3q08VuY73bKFefLpq4Q8I1qpvIzvlj852tP4lcAN43yQyMKKTLNkIUgFhbXUykpydOXMzPX0ykp6tPfwZERGKjULh9AvgAXYRg2VpjABCFE3Uqljk79aFRgdFBbvoDZog6FRQOILIx1tphehjWRcjWvpIvWwMWEKHfkQhoGdmaV2iZzSF0wMAMDGxUIj1ldNDcWHH9Mdcfa26sGNVNpKfYKGAABmAeJumhCIxS7BoSjlFdQid//MvKo+vNl/cZwMTdyRNfIQrDsZSOtUYrBYj7R4DWROn8wlb5dtCuCGfE6MhLjhfPfu/4o54/WnzvkuePGx1KZyRsV6rrv2cKC1bH+9UBIloTp8aKR+cvrN27GveqwvG1DgDQT88k0zMAoHUgHD/uVVeXrh6dv5AafduaCAeBGFwiRNJxN1s4CcBP7l459v6lZG4KjElmJ4GBhHRHxoLmi9U7V6ZPf5PNn1RRB4dYxVAvQhQqbGcLC8z8ZOlK4dh5Iqf/Rq6z1erl6q2ZUxdzhQUVtRDFYewaSaiwnTt6CknUy3dJOjtmgGi1mj39bSY/r8IWktgtyK4TjQGAmYX0hPSY+bUqo9GR1REQ/WvXeFAEjCQBiE1kdGytZauBzY6+iAgFswVjSHo7YjxIAibhtTf/iDob+fmvdbS9+fDaWPEzAGyUb5F0U/kzbML2y2UgCWwT6ens9EdGhW82Eu1SHW8kn0hPVUs3VNjafnZbh03HTQNg1KubuJXMFZ3EeOrIO3Gn2tl6QOJAboqkw7r0sn6u+Hz5qgobIDzpZTYe/9iuPuxsPmhtLPvZ2caLe53a38LLWD7YTGYSXune5Y3H11FIYALGqNdsbqzU1+84ybz0851aqfH8btCusLEqaOuoh0gDEcghVqq6288yhXeFTIZBiwH98ZNba7eEk+pulxEJENeWLjNKLzOF7ojVIVs1sJHkwJFJ5GQKZ8or1zZXfxXJsWR26vi5H5gtAAL+56Ek3cpfP0kvZ62B/VoFotFR8ex36YkTUbc6UfxYOD6wAUBEZLaIyMz9NcnqoFr6LXXk2PjcORyEYDehCSdJJOOwBcBx1HM9X6vYcT2jNQlhTEwoSUhrFLMWMnngxUtFHa26rfoLHUftxqaKw7VHd1QclB4vRUF7fXW5vlUW0iXhSid1OKsARNQqJiGYmUi0tzf91KgxWkhpjQZA10vucHO4BP0czAyIwExCsjXQ5wCwv+X93+2a+w7KDABGK0Ts/zPwPvZ++AcRRcTvCSqNPwAAAABJRU5ErkJggg==">
 <!-- سلم الخط: 11 · 12.5 · 14 · 16 · 20 · 24 · 44 (الأساسي: 16) -->
@@ -403,7 +403,7 @@ function attention(){
 }
 function stamp(){try{return new Date(S.loadedAt||Date.now()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}catch(e){return '—'}}
 function delta(st){
-  if(!S.prev) return 'التغير من أمس: مش متاح (مفيش لقطة أمس)';
+  if(!S.prev) return 'التغير من أمس: مش متاح ('+((S.dsum&&S.dsum.delta_reason)||'مفيش لقطة أمس')+')';
   var d=st.done-S.prev.done;
   var arrow=d>0?'▲':(d<0?'▼':'•');
   var fc='';
@@ -1159,11 +1159,11 @@ function load(){
 
     })
     .then(function(){ paint();
-      try{ var s0=stats(); var d0=new Date(); d0.setHours(0,0,0,0);
-        var t0=d0.toISOString().slice(0,10);
+      try{ var fdate=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}; var s0=stats(); var d0=new Date(); d0.setHours(0,0,0,0);
+        var t0=fdate(d0);
         fetch(SB+'/rest/v1/rpc/itqan_daily_upsert',{method:'POST',headers:Object.assign({},H,{'Content-Type':'application/json'}),body:JSON.stringify({p_day:t0,p_total:s0.total,p_done:s0.done,p_late:s0.late,p_rev:(S.rev==null?null:S.rev),p_rebuilt:false})}).then(function(r){if(!r.ok){var d=document.createElement('div');d.id='upserr';d.style.cssText='position:fixed;left:0;bottom:0;font-size:9px;opacity:.01';d.textContent='UPSERR '+r.status;document.body.appendChild(d)}}).catch(function(){});
         if(S.dsum&&S.dsum.available&&(!S.dsum.prev_day||S.dsum.prev_rebuilt===true)){
-          var y0=new Date(d0.getTime()-864e5).toISOString().slice(0,10); var it0=items();
+          var y0=fdate(new Date(d0.getTime()-864e5)); var it0=items();
           var t2=it0.filter(function(x){var dd=x.date?new Date(x.date).getTime():0;return !dd||dd<=d0.getTime()}).length;
           var d2=it0.filter(function(x){if(!isDone(x))return false;var da=x.done_at?new Date(x.done_at).getTime():0;return !!da&&da<=d0.getTime()}).length;
           var l2=it0.filter(function(x){if(isDone(x))return false;var dm=dueMs(x);return !isNaN(dm)&&dm<d0.getTime()}).length;
