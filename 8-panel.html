@@ -324,6 +324,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .more summary{cursor:pointer;list-style:none;font:600 13px/1.8 "Cairo Variable",Cairo,system-ui;color:#7a6a3f;padding:6px 0}
 .more summary::-webkit-details-marker{display:none}
 .more summary:before{content:"＋ "}
+@media (max-width:759px){.kb{padding-bottom:104px}}
 @media (max-width:759px){body{padding-bottom:calc(126px + env(safe-area-inset-bottom))}#toast{bottom:calc(124px + env(safe-area-inset-bottom))}}
 @media (min-width:760px){.fab{bottom:24px;inset-inline-end:260px}}
 </style>
@@ -367,7 +368,9 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function C(){return (S.doc&&S.doc.collections)||{}}
 function items(){var c=C();return (c.requests||[]).concat(c.tasks||[])}
 function isDone(x){return x&&x.status==='done'}
-function late(x){if(isDone(x))return false;var d=Date.parse(x.date||'');return !isNaN(d)&&d<Date.now()}
+function dueOf(x){return String((x&&(x.due||x.date))||'')}
+function dueMs(x){var s=dueOf(x);if(!s)return NaN;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);var d=m?new Date(+m[1],+m[2]-1,+m[3],23,59,59,999).getTime():Date.parse(s);return isNaN(d)?NaN:d}
+function late(x){if(isDone(x))return false;var d=dueMs(x);return !isNaN(d)&&d<Date.now()}
 function stats(){
   var it=items(),d=it.filter(isDone).length,o=it.length-d,l=it.filter(late).length;
   var pr={};(C().tasks||[]).forEach(function(t){var p=t.project||'بدون مشروع';pr[p]=pr[p]||{n:0,d:0,l:0,last:''};pr[p].n++;if(isDone(t))pr[p].d++;if(late(t))pr[p].l++;var dd=t.date||'';if(dd>pr[p].last)pr[p].last=dd});
@@ -438,7 +441,7 @@ function hitField(x,q){
   return '';
 }
 function ageOf(x){
-  var d=Date.parse(x.date||''); if(isNaN(d))return 'مش متاح';
+  var d=Date.parse(x.created_at||x.date||''); if(isNaN(d))return 'مش متاح';
   var h=(Date.now()-d)/36e5;
   if(h<24)return Math.max(1,Math.round(h))+' س';
   var dd=Math.round(h/24); return dd+' ي';
@@ -486,8 +489,8 @@ function coverage(){
     '</div></section>';
 }
 function overdueList(){
-  return (C().tasks||[]).filter(function(x){return x.due&&!isNaN(Date.parse(x.due))&&Date.parse(x.due)<Date.now()&&!isDone(x)})
-    .sort(function(a,b){return Date.parse(a.due)-Date.parse(b.due)});
+  return (C().tasks||[]).filter(function(x){var d=dueMs(x);return !isNaN(d)&&d<Date.now()&&!isDone(x)})
+    .sort(function(a,b){return dueMs(a)-dueMs(b)});
 }
 function overdueCard(){
   var l=overdueList();
@@ -497,12 +500,12 @@ function overdueCard(){
 function todayDue(){
   var out=overdueList().slice(), d=new Date(); d.setHours(0,0,0,0);
   var t0=d.getTime(), t1=t0+864e5;
-  (C().tasks||[]).forEach(function(x){ if(!x.due)return; var q=Date.parse(x.due); if(isNaN(q))return; if(q>=t0&&q<t1&&!isDone(x)&&out.indexOf(x)<0)out.push(x) });
+  (C().tasks||[]).forEach(function(x){ var q=dueMs(x); if(isNaN(q))return; if(q>=t0&&q<t1&&!isDone(x)&&out.indexOf(x)<0)out.push(x) });
   return out;
 }
 function todayCount(){return todayDue().length}
 function todaySheet(){
-  var l=todayDue(), withDue=(C().tasks||[]).filter(function(x){return nz(x.due)}).length;
+  var l=todayDue(), withDue=(C().tasks||[]).filter(function(x){return nz(dueOf(x))}).length;
   sheet('<h3>النهاردة</h3>'+
     '<div class="kv"><span>فات معاده أو مستحق النهاردة</span><b>'+l.length+'</b></div>'+
     (l.length?l.map(function(x){return '<div class="kv"><span>'+esc(String(x.task||x.title||'').slice(0,70))+'</span><b style="font-weight:500;font-size:12px;color:var(--muted)">'+esc(String(x.due||'').slice(0,10))+'</b></div>'}).join(''):'<div class="state empty">مفيش حاجة مستحقة النهاردة</div>')+
@@ -606,7 +609,7 @@ function view(){
         '<div data-vol="open" role="button" tabindex="0"><span>مفتوحة</span><b>'+st.open+'</b></div>'+
         '<div data-vol="late" role="button" tabindex="0"><span>متأخرة</span><b>'+st.late+'</b></div>'+
         '<div data-vol="proj" role="button" tabindex="0"><span>مشاريع نشطة</span><b>'+st.activeProjects+' من '+st.allProjects+'</b></div>'+
-        '<div data-vol="agents" role="button" tabindex="0"><span>وكلاء مسجّلين</span><b>'+agentStats().all+' وكيل</b></div>'+
+        '<div data-vol="agents" role="button" tabindex="0"><span>صفوف الوكلاء</span><b>'+agentStats().all+' صف</b><i class="na2">'+agentStats().taskRows+' سجل مهام + '+agentStats().mainRows+' رئيسي</i></div>'+
         '<div><span>معدل الإنجاز اليومي</span><b class="na">مش متاح</b><i class="na2">'+st.done+' منجز ÷ '+st.total+' بند</i></div></div></section>'+
       coverage()+
       achCard()+
@@ -668,7 +671,7 @@ function view(){
   if(S.tab==='cmds'){
     if(S.cmdsErr) return '<div class="wrap"><h1 class="h1">سجل التنفيذ</h1><div class="state err"><b>تعذر قراءة السجل</b><p>'+esc(S.cmdsErr)+'</p></div></div>';
     if(!S.cmds) return '<div class="wrap">'+skel(4)+'</div>';
-    var isTest=function(c){var s=(String(c.command_id||'')+' '+(c.row_id||'')+' '+(c.result||'')+' '+(c.type||'')).toLowerCase();return s.indexOf('test')>=0};
+    var isTest=function(c){var s=(String(c.command_id||"")+" "+String(c.row_id||"")+" "+String(c.result||"")+" "+String(c.type||"")).toLowerCase();if(s.indexOf("test")>=0)return true;var t=String((c.payload&&c.payload.title)||"").trim();return /^\[?اختبار/.test(t)||/(^|\s)test(\s|$)/i.test(t)};
     var hiddenN=S.cmds.filter(isTest).length;
     var nowT=Date.now();
     var winT={all:0,h1:36e5,day:864e5,week:6048e5}[S.ctf]||0;
@@ -775,7 +778,8 @@ function agentList(){
 }
 function agentStats(){
   var a=agentList(), act=a.filter(function(x){return String(x.status||'')==='شغال'}).length;
-  return {all:a.length, act:act};
+  var tRows=a.filter(function(x){return String(x.kind||'')==='task'}).length;
+  return {all:a.length, act:act, taskRows:tRows, mainRows:a.length-tRows};
 }
 function agentsCard(){
   var a=agentList(); if(!a.length)return '';
@@ -1082,7 +1086,7 @@ function detailSheet(id){
     '<div class="kv"><span>الحالة</span><b>'+st+'</b></div>'+
     '<div class="kv"><span>المالك</span><b>'+esc(x.owner||'بدون مالك')+'</b></div>'+
     '<div class="kv"><span>المشروع</span><b>'+esc(x.project||'—')+'</b></div>'+
-    '<div class="kv"><span>آخر حركة</span><b>'+rel(x.date)+'</b></div>'+
+    '<div class="kv"><span>آخر حركة</span><b>'+rel(x.updated_at||x.created_at||'')+'</b></div>'+
     (nz(x.due)?'<div class="kv"><span>الموعد النهائي</span><b>'+esc(String(x.due).slice(0,16).replace('T',' '))+'</b></div>':'')+
     (stp.length?'<div class="kv"><span>الخطوات</span><b>'+doneN+'/'+stp.length+'</b></div>'+
       '<div class="steps">'+stp.map(function(s){return '<div class="stp'+(s.done?' d':'')+'"><i>'+(s.done?'✓':'○')+'</i><span>'+esc(s.text||'')+'</span></div>'}).join('')+'</div>':'')+
@@ -1094,7 +1098,7 @@ function detailSheet(id){
     (nz(x.notes)?'<div class="kv"><span>ملاحظات</span><b style="font-weight:500;text-align:right;max-width:70%">'+esc(x.notes)+'</b></div>':'')+
     '<p class="hero-s" style="margin-top:10px">المصدر: itqan_state · '+esc(ROW)+'</p>');
   var cf=$('#cmdsFor'); if(cf)cf.onclick=function(){ S.cmdItem=id; S.tab='cmds'; closeSheet(); paint(); };
-  fetch(SB+'/rest/v1/itqan_commands?select=type,status,created_at,result&payload->>itemId=eq.'+encodeURIComponent(id)+'&order=created_at.desc&limit=1',{headers:H})
+  fetch(SB+'/rest/v1/itqan_commands?select=type,status,created_at,result&payload->>itemId=eq.'+encodeURIComponent(id)+'&created_at=gte.'+encodeURIComponent(x.created_at||'1970-01-01T00:00:00Z')+'&order=created_at.desc&limit=1',{headers:H})
     .then(function(r){return r.json()}).then(function(a){
       var el=$('#lastcmd'); if(!el)return;
       var c=a&&a[0];
