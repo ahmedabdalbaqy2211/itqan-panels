@@ -191,6 +191,13 @@ html.dark .card,html.dark .hero,html.dark .vol{border-color:rgba(240,234,217,.10
 .att.sel .chk{background:var(--gold);color:#fff;border-color:var(--gold)}
 #sheet .btn.q{display:block;width:100%;margin-top:8px;text-align:center}
 
+/* round4: activity diff */
+.dff{display:flex;align-items:center;gap:6px;margin:6px 0 2px;font-size:12.5px;flex-wrap:wrap}
+.dff-o{color:#9A9284;text-decoration:line-through}
+.dff-ar{color:#C9A227;font-size:11px}
+.dff-n{color:#1F6B4A;font-weight:600}
+.dff-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#8C8578;direction:ltr;unicode-bidi:embed}
+
 </style>
 </head>
 <body>
@@ -356,9 +363,18 @@ function view(){
       }).join(''):'<div class="state empty">مفيش أوامر في الفلتر ده</div>')+'</div></div>';
   }
   var act=(S.doc.activity||[]).slice(0,40);
-  return '<div class="wrap"><h1 class="h1">النشاط والحوكمة</h1>'+(act.length?'<div class="card">'+act.map(function(a){
-    var ttl=a.field||a.title||a.to||''; var who=a.by||(a.from?a.from+(a.to?' ← '+a.to:''):''); var when=rel(a.ts||a.at||a.date); return '<div class="act"><div class="att-t"><i class="dot a"></i><span>'+esc(ttl)+'</span></div><div class="att-m"><span>'+esc(who||'—')+'</span><span class="sep">·</span><span>'+esc(when)+'</span></div></div>';
-  }).join('')+'</div>':'<div class="state empty">مفيش نشاط مسجل</div>')+'</div>';
+  return '<div class="wrap"><h1 class="h1">النشاط والحوكمة</h1>'+(act.length?'<div class="card">'+act.map(actRow).join('')+'</div>':'<div class="state empty">مفيش نشاط مسجل</div>')+'</div>';
+}
+function actRow(a){
+  var ttl=a.field||a.title||a.to||'';
+  var from=a.from, to=a.to, dff='';
+  if(from&&to&&String(from)!==String(to)){
+    dff='<div class="dff"><span class="dff-o">'+esc(from)+'</span><span class="dff-ar">←</span><span class="dff-n">'+esc(to)+'</span></div>';
+  }
+  var id=a.id?('<span class="dff-id">'+esc(String(a.id))+'</span>'):'';
+  var when=rel(a.ts||a.at||a.date);
+  return '<div class="act"><div class="att-t"><i class="dot a"></i><span>'+esc(ttl)+'</span></div>'+dff+
+    '<div class="att-m">'+id+(id?'<span class="sep">·</span>':'')+'<span>'+esc(when)+'</span></div></div>';
 }
 function countUp(el){
   var target=parseInt(el.getAttribute('data-num'),10); if(isNaN(target))return;
