@@ -241,7 +241,19 @@ var KEY=document.documentElement.getAttribute('data-anon')||'';
 var H={apikey:KEY,Authorization:'Bearer '+KEY};
 var qs=new URLSearchParams(location.search);
 var ROW=qs.get('row')==='staging'?'staging':'main';
-var SUBMIT=qs.get('w')||'';
+var SUBMIT=(function(){
+  try{
+    var stored=sessionStorage.getItem('itqan_w')||'';
+    var u=qs.get('w')||'';
+    if(u){
+      sessionStorage.setItem('itqan_w',u);
+      try{var q2=new URLSearchParams(location.search);q2.delete('w');
+        history.replaceState(null,'',location.pathname+(q2.toString()?'?'+q2.toString():'')+location.hash);}catch(e){}
+      return u;
+    }
+    return stored;
+  }catch(e){ return qs.get('w')||''; }
+})();
 var S={doc:null,rev:null,tab:'home',err:null,busy:false,projOpen:false,attnAll:false,cmds:null,cmdsErr:null,cf:'all',when:'all',q:'',board:false,editing:null,cur:-1,prev:null,pins:[],sel:false,selected:{},lastClosed:null,loadedAt:null};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
