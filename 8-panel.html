@@ -989,13 +989,13 @@ function saveNewTask(){
     .then(function(r){return r.json()})
     .then(function(res){
       if(!res||!res.ok){ S.busy=false; if(btn){btn.disabled=false;btn.textContent='أضف المهمة'} toast('فشل الإرسال: '+((res&&res.error)||'خطأ'),true); paint(); return }
-      closeSheet(); toast('اتبعتت: '+title);
+      S.busy=false; closeSheet(); toast('اتضافت: '+title); load();
       var n=0;
       var iv=setInterval(function(){
         n++; load();
         var found=items().filter(function(x){return String(x.task||x.title||'')===title})[0];
         if(found){ clearInterval(iv); S.busy=false; toast('اتضافت: '+title); detailSheet(found.id); paint(); return }
-        if(n>12){ clearInterval(iv); S.busy=false; toast('الأمر اتبعت بس المهمة مش ظاهرة — راجع السجل',true); paint() }
+        if(n>10){ clearInterval(iv); toast('المهمة اتسجلت — اضغط تحديث لو مش ظاهرة',false); paint() }
       },1500);
     })
     .catch(function(e){ S.busy=false; if(btn){btn.disabled=false;btn.textContent='أضف المهمة'} toast('فشل الإرسال: '+(e.message||e),true); paint() });
