@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتقان — بيفتح</title>
+<style>
+  html,body{height:100%;margin:0;background:#F3EADA;color:#2B2A26;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    display:flex;align-items:center;justify-content:center;text-align:center}
+  .b{max-width:320px;padding:24px}
+  .d{width:34px;height:34px;border-radius:50%;border:2px solid #C9A227;
+    border-top-color:transparent;margin:0 auto 16px;animation:s .9s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  p{margin:0;font-size:15px;line-height:1.7}
+  a{color:#8A6D1F}
+</style>
+</head>
+<body>
+<div class="b">
+  <div class="d" id="sp"></div>
+  <p id="msg">بيفتح آخر نسخة من لوحة إتقان…</p>
+</div>
+<script>
+(function(){
+  var OWNER='ahmedabdalbaqy2211', REPO='itqan-panels', BASE='https://'+OWNER+'.github.io/'+REPO+'/';
+  var msg=document.getElementById('msg');
+  function fail(t){document.getElementById('sp').style.display='none';msg.innerHTML=t}
+  fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/?ref=main')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(list){
+      var best=null,bestN=-1;
+      list.forEach(function(f){
+        var m=/^(\d+)-panel\.html$/.exec(f.name)||(/^panel\.html$/.test(f.name)?[f.name,'0']:null);
+        if(!m)return;
+        var n=parseInt(m[1]||'0',10);
+        if(n>bestN){bestN=n;best=f.name}
+      });
+      if(!best)return fail('مفيش نسخة منشورة دلوقتي. <a href="https://github.com/'+OWNER+'/'+REPO+'">الريبو</a>');
+      location.replace(BASE+best);
+    })
+    .catch(function(e){fail('مش قادر أوصل لقائمة النسخ ('+e.message+'). <a href="https://github.com/'+OWNER+'/'+REPO+'">افتح الريبو</a>')});
+})();
+</script>
+</body>
+</html>
