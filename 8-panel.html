@@ -319,6 +319,10 @@ select.srch{width:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fab{position:fixed;inset-inline-end:14px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:45;height:46px;padding:0 18px;border:0;border-radius:23px;background:var(--ink);color:#fff;font:600 15px/1 "Cairo Variable",Cairo,system-ui;box-shadow:0 8px 20px rgba(31,61,43,.28);display:flex;align-items:center;gap:6px;cursor:pointer}
 .fab:active{transform:scale(.97)}
+.more{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+.more summary{cursor:pointer;list-style:none;font:600 13px/1.8 "Cairo Variable",Cairo,system-ui;color:#7a6a3f;padding:6px 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary:before{content:"＋ "}
 @media (max-width:759px){body{padding-bottom:calc(126px + env(safe-area-inset-bottom))}#toast{bottom:calc(124px + env(safe-area-inset-bottom))}}
 @media (min-width:760px){.fab{bottom:24px;inset-inline-end:260px}}
 </style>
@@ -978,13 +982,15 @@ function newTaskSheet(){
   var projs=(C().projects||[]).map(function(p){return String(p.name||p.title||'')}).filter(Boolean);
   var opts='<option value="">بدون مشروع</option>'+projs.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
   sheet('<h3>مهمة جديدة</h3>'+
-    '<label class="small">العنوان (إلزامي)</label><input class="srch" id="nt-t" placeholder="اسم المهمة">'+
+    '<label class="small">الفكرة</label><input class="srch" id="nt-t" placeholder="عنوان المهمة" autofocus>'+
     '<label class="small">المشروع</label><select class="srch" id="nt-p">'+opts+'</select>'+
-    '<label class="small">المالك</label><input class="srch" id="nt-o">'+
+    '<label class="small">المسؤول</label><input class="srch" id="nt-o" placeholder="اسم المسؤول">'+
+    '<details class="more"><summary>تفاصيل أكثر</summary>'+
     '<label class="small">التاريخ</label><input class="srch" id="nt-d" placeholder="YYYY-MM-DD">'+
     '<label class="small">الأولوية</label><input class="srch" id="nt-pr" placeholder="عالية / متوسطة / منخفضة">'+
     '<label class="small">الخطوة الجاية</label><input class="srch" id="nt-n">'+
     '<label class="small">ملاحظات</label><input class="srch" id="nt-no">'+
+    '</details>'+
     '<div class="nterr" id="nt-err"></div>'+
     '<button class="btn q" id="nt-save" type="button">أضف المهمة</button>'+
     '<p class="small">الإضافة بتمر عبر bridge كأمر <span dir="ltr">task.create</span> على الصف <span dir="ltr">'+esc(ROW)+'</span>.</p>');
