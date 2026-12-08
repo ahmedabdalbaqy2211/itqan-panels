@@ -378,7 +378,7 @@ function view(){
         '<div><span>معدل الإنجاز اليومي</span><b class="na">مش متاح</b></div></div></section>'+
       (la?'<section class="card"><div class="ch"><h2>آخر إنجاز</h2></div><div class="ach"><i class="hp g"></i><span>'+esc(String(la.field||la.title||''))+' · '+esc(rel(la.ts||la.at))+'</span></div></section>':'')+
       agentsCard()+
-      '<section class="card"><div class="ch"><h2>يحتاج انتباهك</h2><span class="pill">'+at.length+'</span></div>'+
+      '<section class="card"><div class="ch"><h2>يحتاج انتباهك</h2><span class="pill">'+at.length+'</span>'+srcBtn('attention')+'</div>'+
         '<div class="fchips" style="margin-bottom:10px"><button class="fchip '+(S.when==='all'?'on':'')+'" data-when="all" type="button">الكل</button><button class="fchip '+(S.when==='day'?'on':'')+'" data-when="day" type="button">النهاردة</button><button class="fchip '+(S.when==='week'?'on':'')+'" data-when="week" type="button">الأسبوع ده</button></div>'+
         (at.length?shown.map(row).join('')+(at.length>3?'<button class="more" id="allattn" type="button">'+(S.attnAll?'أقل':'شوف الكل ('+at.length+')')+'</button>':''):'<div class="state empty">مفيش حاجة محتاجة انتباهك</div>')+'</section>'+
       '<section class="card"><button class="ch asbtn" id="projT" type="button"><h2>المشاريع</h2><span class="caret">'+(S.projOpen?'▲':'▼')+'</span></button>'+
@@ -665,7 +665,9 @@ function detailSheet(id){
 }
 function sourceSheet(what){
   var st=stats();
-  var rows= what==='hero'
+  var rows= what==='attention'
+    ? [['البنود المتأخرة',st.late,'status ≠ done و date < الآن'],['الترتيب','متأخر → أولوية → الأقدم تاريخ','نفس فلتر الكارت'],['الجدول','itqan_state','collections.requests + collections.tasks']]
+    : what==='hero'
     ? [['النسبة','منجز ÷ إجمالي × 100','doc.collections.requests + doc.collections.tasks، status = done'],
        ['منجز',st.done,'نفس المصدر، status = done'],['إجمالي',st.total,'نفس المصدر، كل الصفوف']]
     : [['إجمالي البنود',st.total,'requests + tasks'],
