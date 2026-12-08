@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3ECDA">
-<meta name="build" content="2026-12-08T1515">
+<meta name="build" content="2026-12-08T1520">
 <title>لوحة القيادة</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE9klEQVR42qVWW2tUVxRea+19zpk5mVtiMmOunYqxRqFib0KLvVCkYNsfUKiv/WEKvvpWkEJT0VKqRghp1WqNmYk6MZlL5nou+7L6MKlYnMmtGw4c9sNa+1vf+r61sFN7BHsfBn7jDne+3Y/cR3AGEiQcAODXQrJVzGbPHHslYIvSM9F20FxDJAZGAABkNm6mKL1RNhEg7RKA9oyuw1pz/SagBHKBHCYHhAskWs9u6rBGMgFsD4WALcqE7lW3yzeyM5+4mRm2BpEAgNkiCSdR2C79kpv7XPrjrMNhOHAIyUzCU72tRmkxO/upl5q0OrAmtDpEAJRJEh7JRNypNMo3R9/6wh2ZsCYayAcNZBVJxkG1traYnT3vpSat6qFwSbg6qMZBDYWDwjUqcFPTubnz9dJi3KshSWDeVwIGJuF2N+8nR+cT2aJRXRSuVp3q08VuY73bKFefLpq4Q8I1qpvIzvlj852tP4lcAN43yQyMKKTLNkIUgFhbXUykpydOXMzPX0ykp6tPfwZERGKjULh9AvgAXYRg2VpjABCFE3Uqljk79aFRgdFBbvoDZog6FRQOILIx1tphehjWRcjWvpIvWwMWEKHfkQhoGdmaV2iZzSF0wMAMDGxUIj1ldNDcWHH9Mdcfa26sGNVNpKfYKGAABmAeJumhCIxS7BoSjlFdQid//MvKo+vNl/cZwMTdyRNfIQrDsZSOtUYrBYj7R4DWROn8wlb5dtCuCGfE6MhLjhfPfu/4o54/WnzvkuePGx1KZyRsV6rrv2cKC1bH+9UBIloTp8aKR+cvrN27GveqwvG1DgDQT88k0zMAoHUgHD/uVVeXrh6dv5AafduaCAeBGFwiRNJxN1s4CcBP7l459v6lZG4KjElmJ4GBhHRHxoLmi9U7V6ZPf5PNn1RRB4dYxVAvQhQqbGcLC8z8ZOlK4dh5Iqf/Rq6z1erl6q2ZUxdzhQUVtRDFYewaSaiwnTt6CknUy3dJOjtmgGi1mj39bSY/r8IWktgtyK4TjQGAmYX0hPSY+bUqo9GR1REQ/WvXeFAEjCQBiE1kdGytZauBzY6+iAgFswVjSHo7YjxIAibhtTf/iDob+fmvdbS9+fDaWPEzAGyUb5F0U/kzbML2y2UgCWwT6ens9EdGhW82Eu1SHW8kn0hPVUs3VNjafnZbh03HTQNg1KubuJXMFZ3EeOrIO3Gn2tl6QOJAboqkw7r0sn6u+Hz5qgobIDzpZTYe/9iuPuxsPmhtLPvZ2caLe53a38LLWD7YTGYSXune5Y3H11FIYALGqNdsbqzU1+84ybz0851aqfH8btCusLEqaOuoh0gDEcghVqq6288yhXeFTIZBiwH98ZNba7eEk+pulxEJENeWLjNKLzOF7ojVIVs1sJHkwJFJ5GQKZ8or1zZXfxXJsWR26vi5H5gtAAL+56Ek3cpfP0kvZ62B/VoFotFR8ex36YkTUbc6UfxYOD6wAUBEZLaIyMz9NcnqoFr6LXXk2PjcORyEYDehCSdJJOOwBcBx1HM9X6vYcT2jNQlhTEwoSUhrFLMWMnngxUtFHa26rfoLHUftxqaKw7VHd1QclB4vRUF7fXW5vlUW0iXhSid1OKsARNQqJiGYmUi0tzf91KgxWkhpjQZA10vucHO4BP0czAyIwExCsjXQ5wCwv+X93+2a+w7KDABGK0Ts/zPwPvZ++AcRRcTvCSqNPwAAAABJRU5ErkJggg==">
 <!-- سلم الخط: 11 · 12.5 · 14 · 16 · 20 · 24 · 44 (الأساسي: 16) -->
@@ -610,7 +610,7 @@ function view(){
         '<div class="hero-s">'+st.done+' من '+st.total+'</div></section>'+
       '<section class="vol">'+srcBtn('vol')+'<h2>حجم الشغل</h2><div class="vol-n" data-num="'+st.done+'">0</div><div class="vol-l">بند منجز لحد دلوقتي</div><div class="vol-g">'+
         '<div data-vol="all" role="button" tabindex="0"><span>بنود النظام</span><b>'+st.total+'</b><i class="na2">طلبات + مهام</i></div>'+
-        '<div><span>المهام</span><b>'+((C().tasks||[]).length)+'</b><i class="na2">collections.tasks</i></div>'+
+        '<div><span>المهام</span><b>'+((C().tasks||[]).length)+'</b><i class="na2">المصدر: collections.tasks</i></div>'+
         '<div data-vol="open" role="button" tabindex="0"><span>مفتوحة</span><b>'+st.open+'</b></div>'+
         '<div data-vol="late" role="button" tabindex="0"><span>متأخرة</span><b>'+st.late+'</b></div>'+
         '<div data-vol="proj" role="button" tabindex="0"><span>مشاريع نشطة</span><b>'+st.activeProjects+' من '+st.allProjects+'</b></div>'+
@@ -698,7 +698,7 @@ function view(){
       (hiddenN?'<div class="hidden-note">مخفي: صفوف اختبار ('+hiddenN+')</div>':'')+
       (order.length?order.map(function(k){
         var g=groups[k], ok=g.last.status==='completed', dup=(cmdState(g.last)==='dup');
-        return '<div class="cmd"><div class="att-t">'+(ok?'<i class="dot g"></i>':(dup?'<i class="dot k"></i>':'<i class="dot r"></i>'))+'<span>'+esc(g.last.type)+'</span>'+(g.n>1?'<span class="corner">'+g.n+' محاولات</span>':'')+'</div>'+
+        return '<div class="cmd"><div class="att-t">'+(ok?'<i class="dot g"></i>':(dup?'<i class="dot k"></i>':'<i class="dot r"></i>'))+'<span>'+esc(ARTYPE[g.last.type]||g.last.type)+'</span>'+(g.n>1?'<span class="corner">'+g.n+' محاولات</span>':'')+'</div>'+
           '<div class="att-m">'+(g.title?'<span>'+esc(g.title.slice(0,44))+'</span><span class="sep">·</span>':'')+'<span>'+esc(String(g.last.command_id).slice(0,14))+'</span><span class="sep">·</span><span>'+rel(g.last.created_at)+'</span></div>'+
           (g.bad?'<div class="cmd-r">'+g.bad+' محاولة فاشلة</div>':(dup?'<div class="cmd-r dup">مكرر — اتجاهل (مش فشل)</div>':''))+
           (g.id?'<button class="retry" data-openitem="'+esc(g.id)+'" type="button">افتح البند</button>':'')+
@@ -708,9 +708,11 @@ function view(){
   var act=(S.doc.activity||[]).slice(0,40);
   return '<div class="wrap"><h1 class="h1">النشاط والحوكمة</h1>'+(act.length?'<div class="card">'+act.map(actRow).join('')+'</div>':'<div class="state empty">مفيش نشاط مسجل</div>')+'</div>';
 }
+var ARTYPE={'decision.apply':'تطبيق قرار','task.close':'إغلاق مهمة','task.reopen':'إعادة فتح مهمة','task.update':'تعديل مهمة','task.create':'إنشاء مهمة'};
 function actRow(a){
   var ttl=a.field||a.title||a.to||'';
-  var from=a.from, to=a.to, dff='';
+  var ARST={waiting:'منتظر',progress:'شغال',done:'خلصان',blocked:'متوقف',open:'مفتوح',closed:'مغلق'};
+  var from=ARST[a.from]||a.from, to=ARST[a.to]||a.to, dff='';
   if(from&&to&&String(from)!==String(to)){
     dff='<div class="dff"><span class="dff-o">'+esc(from)+'</span><span class="dff-ar">←</span><span class="dff-n">'+esc(to)+'</span></div>';
   }
@@ -795,7 +797,7 @@ function agentsCard(){
       return '<div class="act"><div class="att-t"><i class="dot '+(on?'a':'g')+'"></i><span>'+esc(x.name||x.id||'')+'</span></div>'+
         '<div class="att-m"><span>'+esc(x.role||'—')+'</span><span class="sep">·</span><span>'+esc(x.status||'—')+'</span><span class="sep">·</span><span>'+esc(String(x.src||'').slice(0,26))+'</span></div></div>';
     }).join('')+
-    '<div class="kb-hint">سجل الوكلاء من <span dir="ltr">collections.agents</span> · إجمالي '+a.length+' وكيل · حالتهم «شغال» في السجل: '+agentStats().act+' من '+a.length+' · الأحدث أولًا · الرقم ده حالة مسجّلة مش نبضة حيّة.</div></section>';
+    '<div class="kb-hint">سجل الوكلاء · <span dir="ltr">المصدر: collections.agents</span> · إجمالي '+a.length+' وكيل · حالتهم «شغال» في السجل: '+agentStats().act+' من '+a.length+' · الأحدث أولًا · الرقم ده حالة مسجّلة مش نبضة حيّة.</div></section>';
 }
 function editSheet(id){
   var x=items().filter(function(i){return i.id===id})[0]; if(!x)return;
@@ -1112,7 +1114,7 @@ function detailSheet(id){
       var el=$('#lastcmd'); if(!el)return;
       var c=a&&a[0];
       if(!c){ el.textContent='مفيش أمر مسجل'; return }
-      el.textContent=c.type+' · '+(c.status==='completed'?'نجح':(cmdState(c)==='dup'?'مكرر (اتجاهل)':'فشل'))+' · '+rel(c.created_at);
+      el.textContent=(ARTYPE[c.type]||c.type)+' · '+(c.status==='completed'?'نجح':(cmdState(c)==='dup'?'مكرر (اتجاهل)':'فشل'))+' · '+rel(c.created_at);
     }).catch(function(){ var el=$('#lastcmd'); if(el)el.textContent='مش متاح'; });
 }
 function sourceSheet(what){
