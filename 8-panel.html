@@ -610,7 +610,7 @@ function view(){
         (at.length?shown.map(row).join('')+(at.length>3?'<button class="more" id="allattn" type="button">'+(S.attnAll?'أقل':'شوف الكل ('+at.length+')')+'</button>':''):'<div class="state empty">مفيش حاجة محتاجة انتباهك</div>')+'</section>'+
       '<section class="card"><button class="ch asbtn" id="projT" type="button"><h2>المشاريع</h2><span class="caret">'+(S.projOpen?'▲':'▼')+'</span></button>'+
         (S.projOpen?'<div class="pbs">'+bars()+'</div>':'')+'</section>'+
-      '<div class="stamp" style="padding:4px 2px 0">آخر تحديث للبيانات: '+stamp()+' · الرقم حالة مسجّلة مش نبضة حيّة · نسخة '+esc(BUILD)+' · جسر '+esc(String(((S.doc||{}).bridge||{}).self_rev||'—'))</div></div>';
+      '<div class="stamp" style="padding:4px 2px 0">آخر تحديث للبيانات: '+stamp()+' · الرقم حالة مسجّلة مش نبضة حيّة · نسخة '+esc(BUILD)+' · جسر '+esc(String(((S.doc||{}).bridge||{}).self_rev||'—'))+'</div></div>';
   }
   if(S.tab==='tasks'){
     var t=sortPins(C().tasks||[]);
