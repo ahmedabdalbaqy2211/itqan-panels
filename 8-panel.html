@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3ECDA">
+<meta name="build" content="2026-12-08T0725">
 <title>لوحة القيادة</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE9klEQVR42qVWW2tUVxRea+19zpk5mVtiMmOunYqxRqFib0KLvVCkYNsfUKiv/WEKvvpWkEJT0VKqRghp1WqNmYk6MZlL5nou+7L6MKlYnMmtGw4c9sNa+1vf+r61sFN7BHsfBn7jDne+3Y/cR3AGEiQcAODXQrJVzGbPHHslYIvSM9F20FxDJAZGAABkNm6mKL1RNhEg7RKA9oyuw1pz/SagBHKBHCYHhAskWs9u6rBGMgFsD4WALcqE7lW3yzeyM5+4mRm2BpEAgNkiCSdR2C79kpv7XPrjrMNhOHAIyUzCU72tRmkxO/upl5q0OrAmtDpEAJRJEh7JRNypNMo3R9/6wh2ZsCYayAcNZBVJxkG1traYnT3vpSat6qFwSbg6qMZBDYWDwjUqcFPTubnz9dJi3KshSWDeVwIGJuF2N+8nR+cT2aJRXRSuVp3q08VuY73bKFefLpq4Q8I1qpvIzvlj852tP4lcAN43yQyMKKTLNkIUgFhbXUykpydOXMzPX0ykp6tPfwZERGKjULh9AvgAXYRg2VpjABCFE3Uqljk79aFRgdFBbvoDZog6FRQOILIx1tphehjWRcjWvpIvWwMWEKHfkQhoGdmaV2iZzSF0wMAMDGxUIj1ldNDcWHH9Mdcfa26sGNVNpKfYKGAABmAeJumhCIxS7BoSjlFdQid//MvKo+vNl/cZwMTdyRNfIQrDsZSOtUYrBYj7R4DWROn8wlb5dtCuCGfE6MhLjhfPfu/4o54/WnzvkuePGx1KZyRsV6rrv2cKC1bH+9UBIloTp8aKR+cvrN27GveqwvG1DgDQT88k0zMAoHUgHD/uVVeXrh6dv5AafduaCAeBGFwiRNJxN1s4CcBP7l459v6lZG4KjElmJ4GBhHRHxoLmi9U7V6ZPf5PNn1RRB4dYxVAvQhQqbGcLC8z8ZOlK4dh5Iqf/Rq6z1erl6q2ZUxdzhQUVtRDFYewaSaiwnTt6CknUy3dJOjtmgGi1mj39bSY/r8IWktgtyK4TjQGAmYX0hPSY+bUqo9GR1REQ/WvXeFAEjCQBiE1kdGytZauBzY6+iAgFswVjSHo7YjxIAibhtTf/iDob+fmvdbS9+fDaWPEzAGyUb5F0U/kzbML2y2UgCWwT6ens9EdGhW82Eu1SHW8kn0hPVUs3VNjafnZbh03HTQNg1KubuJXMFZ3EeOrIO3Gn2tl6QOJAboqkw7r0sn6u+Hz5qgobIDzpZTYe/9iuPuxsPmhtLPvZ2caLe53a38LLWD7YTGYSXune5Y3H11FIYALGqNdsbqzU1+84ybz0851aqfH8btCusLEqaOuoh0gDEcghVqq6288yhXeFTIZBiwH98ZNba7eEk+pulxEJENeWLjNKLzOF7ojVIVs1sJHkwJFJ5GQKZ8or1zZXfxXJsWR26vi5H5gtAAL+56Ek3cpfP0kvZ62B/VoFotFR8ex36YkTUbc6UfxYOD6wAUBEZLaIyMz9NcnqoFr6LXXk2PjcORyEYDehCSdJJOOwBcBx1HM9X6vYcT2jNQlhTEwoSUhrFLMWMnngxUtFHa26rfoLHUftxqaKw7VHd1QclB4vRUF7fXW5vlUW0iXhSid1OKsARNQqJiGYmUi0tzf91KgxWkhpjQZA10vucHO4BP0czAyIwExCsjXQ5wCwv+X93+2a+w7KDABGK0Ts/zPwPvZ++AcRRcTvCSqNPwAAAABJRU5ErkJggg==">
 <!-- سلم الخط: 11 · 12.5 · 14 · 16 · 20 · 24 · 44 (الأساسي: 16) -->
@@ -195,7 +196,7 @@ button:focus-visible,.att-t:focus-visible{outline:2px solid var(--gold);outline-
 .srcb{position:absolute;inset-inline-start:10px;top:8px;font:inherit;font-size:10px;color:var(--muted);
   background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 7px;min-height:22px;cursor:pointer}
 .hero,.vol,.card{position:relative}
-.fchips{display:flex;gap:6px;padding:10px 0}
+.fchips{display:flex;gap:6px;padding:10px 0;position:relative}
 .fchips button{font:inherit;font-size:12px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
 .fchips button.on{border-color:var(--ink);color:var(--ink);font-weight:700}
 .retry{margin-top:6px;min-height:34px;font:inherit;font-size:12px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--ivory);color:var(--ink);cursor:pointer}
@@ -314,6 +315,13 @@ html.dark body::before{opacity:.015}
 .nterr{color:var(--redt);font-size:12px;margin-top:6px;min-height:14px}
 select.srch{width:100%}
 </style>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.fab{position:fixed;inset-inline-end:14px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:45;height:46px;padding:0 18px;border:0;border-radius:23px;background:var(--ink);color:#fff;font:600 15px/1 "Cairo Variable",Cairo,system-ui;box-shadow:0 8px 20px rgba(31,61,43,.28);display:flex;align-items:center;gap:6px;cursor:pointer}
+.fab:active{transform:scale(.97)}
+@media (max-width:759px){body{padding-bottom:calc(126px + env(safe-area-inset-bottom))}#toast{bottom:calc(124px + env(safe-area-inset-bottom))}}
+@media (min-width:760px){.fab{bottom:24px;inset-inline-end:260px}}
+</style>
 </head>
 <body>
 <header class="hdr">
@@ -330,6 +338,7 @@ select.srch{width:100%}
 <main id="view"></main>
 <div id="pull">اسحب للتحديث</div>
 <div id="sheet"></div>
+<button class="fab" id="fabnew" data-newtask="1" type="button" aria-label="إضافة مهمة">+ مهمة</button>
 <nav class="tabs"><button class="tab" type="button" data-tab="home"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></i><span>الرئيسية</span></button><button class="tab" type="button" data-tab="tasks"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h10M4 12h10M4 17h7"/><path d="M17 15.5l2 2 3.5-4"/></svg></i><span>المهام</span></button><button class="tab" type="button" data-tab="projects"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="4" rx="1.5"/><rect x="3" y="14" width="12" height="4" rx="1.5"/></svg></i><span>المشاريع</span></button><button class="tab" type="button" data-tab="cmds"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 8l4 4-4 4"/><path d="M13 16h5"/><rect x="3" y="3" width="20" height="20" rx="4"/></svg></i><span>الأوامر</span><b class="tbadge" id="cmdbadge"></b></button><button class="tab" type="button" data-tab="act"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h4l3 6 4-14 3 8h4"/></svg></i><span>النشاط</span></button></nav>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
@@ -344,6 +353,8 @@ var H={apikey:KEY,Authorization:'Bearer '+KEY};
 var qs=new URLSearchParams(location.search);
 var ROW=qs.get('row')==='staging'?'staging':'main';
 var SUBMIT='panel-open-mode-000000';
+var BUILD=(document.querySelector('meta[name="build"]')||{}).content||'dev';
+try{document.documentElement.style.zoom='';localStorage.removeItem('itqan.zoom');localStorage.removeItem('itqan_zoom')}catch(e){}
 var S={doc:null,rev:null,tab:'home',err:null,busy:false,projOpen:false,attnAll:false,cmds:null,cmdsErr:null,cf:'all',when:'all',q:'',board:false,editing:null,cur:-1,prev:null,pins:[],sel:false,selected:{},lastClosed:null,loadedAt:null,cov:true,nod:'all',over:false,pj:null,pjMode:'all',pjOpenOnly:false,ctf:'all',corner:'',ord:'',projs:[],pord:'n',kbc:false,st:'',cmdItem:'',_fm:null,_list:null,forceClose:0};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -599,7 +610,7 @@ function view(){
         (at.length?shown.map(row).join('')+(at.length>3?'<button class="more" id="allattn" type="button">'+(S.attnAll?'أقل':'شوف الكل ('+at.length+')')+'</button>':''):'<div class="state empty">مفيش حاجة محتاجة انتباهك</div>')+'</section>'+
       '<section class="card"><button class="ch asbtn" id="projT" type="button"><h2>المشاريع</h2><span class="caret">'+(S.projOpen?'▲':'▼')+'</span></button>'+
         (S.projOpen?'<div class="pbs">'+bars()+'</div>':'')+'</section>'+
-      '<div class="stamp" style="padding:4px 2px 0">آخر تحديث للبيانات: '+stamp()+' · الرقم حالة مسجّلة مش نبضة حيّة</div></div>';
+      '<div class="stamp" style="padding:4px 2px 0">آخر تحديث للبيانات: '+stamp()+' · الرقم حالة مسجّلة مش نبضة حيّة · نسخة '+esc(BUILD)+' · جسر '+esc(String(((S.doc||{}).bridge||{}).self_rev||'—'))</div></div>';
   }
   if(S.tab==='tasks'){
     var t=sortPins(C().tasks||[]);
@@ -711,27 +722,32 @@ function board(list){
   return out+'</div><div class="kbdots" id="kbdots">'+KBCOLS.map(function(c,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join('')+'</div><div class="kb-hint">اسحب البطاقة لعمود «خلصان» تقفلها، ومنه لأي عمود ترجّعها.</div>';
 }
 function boardDrag(){
-  var ghost=null,cur=null;
+  var ghost=null,cur=null,sx0=0,sy0=0;
   $$('.kb-card').forEach(function(card){
     card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); detailSheet(card.getAttribute('data-id')) } });
     card.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
-      cur=card; var r=card.getBoundingClientRect();
-      ghost=card.cloneNode(true); ghost.className='kb-card kb-ghost';
-      ghost.style.width=r.width+'px'; ghost.style.left=r.left+'px'; ghost.style.top=r.top+'px';
-      document.body.appendChild(ghost);
-      card.classList.add('kb-drag');
+      cur=card; sx0=e.clientX; sy0=e.clientY;
       card.setPointerCapture&&card.setPointerCapture(e.pointerId);
     });
     card.addEventListener('pointermove',function(e){
-      if(!ghost||cur!==card)return;
+      if(cur!==card)return;
+      if(!ghost){
+        if(Math.abs(e.clientX-sx0)<10&&Math.abs(e.clientY-sy0)<10)return;
+        var r0=card.getBoundingClientRect();
+        ghost=card.cloneNode(true); ghost.className='kb-card kb-ghost';
+        ghost.style.width=r0.width+'px'; ghost.style.left=r0.left+'px'; ghost.style.top=r0.top+'px';
+        document.body.appendChild(ghost);
+        card.classList.add('kb-drag');
+      }
       ghost.style.left=(e.clientX-40)+'px'; ghost.style.top=(e.clientY-20)+'px';
       var el=document.elementFromPoint(e.clientX,e.clientY);
       var col=el&&el.closest?el.closest('.kb-col'):null;
       $$('.kb-col').forEach(function(c){c.classList.toggle('kb-over',c===col)});
     });
     card.addEventListener('pointerup',function(e){
-      if(!ghost||cur!==card)return;
+      if(cur!==card)return;
+      if(!ghost){ cur=null; detailSheet(card.getAttribute('data-id')); return; }
       var el=document.elementFromPoint(e.clientX,e.clientY);
       var col=el&&el.closest?el.closest('.kb-col'):null;
       var to=col?col.getAttribute('data-st'):null;
@@ -787,7 +803,7 @@ function saveEdit(id,x){
   closeSheet();
   var idem='edit-'+id+'-'+Math.floor(Date.now()/5000);
   fetch(SB+'/rest/v1/rpc/itqan_cmd_submit',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
-    body:JSON.stringify({p_key:SUBMIT,p_type:'task.update',p_payload:{itemId:id,fields:f},p_source:'panel',p_idem:idem,p_actor:'panel',p_row:ROW})})
+    body:JSON.stringify({p_key:SUBMIT,p_type:'task.update',p_payload:{itemId:id,fields:f},p_source:'panel',p_idem:idem,p_actor:BUILD,p_row:ROW})})
     .then(function(r){return r.json()})
     .then(function(res){
       if(!res||!res.ok){toast('التعديل مرفوض: '+((res&&res.error)||'غير معروف'),true);return}
@@ -985,7 +1001,7 @@ function saveNewTask(){
   var btn=$('#nt-save'); if(btn){btn.disabled=true;btn.textContent='بيتبعت…'}
   S.busy=true;
   fetch(SB+'/rest/v1/rpc/itqan_cmd_submit',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
-    body:JSON.stringify({p_key:SUBMIT,p_type:'task.create',p_payload:payload,p_source:'panel',p_idem:idem,p_actor:'panel',p_row:ROW})})
+    body:JSON.stringify({p_key:SUBMIT,p_type:'task.create',p_payload:payload,p_source:'panel',p_idem:idem,p_actor:BUILD,p_row:ROW})})
     .then(function(r){return r.json()})
     .then(function(res){
       if(!res||!res.ok){ S.busy=false; if(btn){btn.disabled=false;btn.textContent='أضف المهمة'} toast('فشل الإرسال: '+((res&&res.error)||'خطأ'),true); paint(); return }
@@ -1001,8 +1017,16 @@ function saveNewTask(){
     .catch(function(e){ S.busy=false; if(btn){btn.disabled=false;btn.textContent='أضف المهمة'} toast('فشل الإرسال: '+(e.message||e),true); paint() });
 }
 function toast(msg,bad){
-  var t=$('#toast'); t.textContent=msg; t.className='show'+(bad?' bad':'');
-  clearTimeout(t._h); t._h=setTimeout(function(){t.className=''},5000);
+  var t=$('#toast'); clearTimeout(t._h);
+  if(bad){
+    t.innerHTML='<span>'+esc(msg)+'</span><button id="tupd" type="button">حدّث</button><button id="tx" type="button" aria-label="إغلاق">×</button>';
+    t.className='show bad';
+    var u=$('#tupd',t); if(u)u.onclick=function(){location.replace(location.pathname+'?v='+Date.now())};
+    var x=$('#tx',t); if(x)x.onclick=function(){t.className='';t.innerHTML=''};
+    return;
+  }
+  t.textContent=msg; t.className='show';
+  t._h=setTimeout(function(){t.className=''},5000);
 }
 function toastUndo(msg,fn){
   var t=$('#toast');
@@ -1127,7 +1151,7 @@ function retryCmd(cid,btn){
       var c=a&&a[0]; if(!c)throw new Error('الأمر مش موجود');
       var idem='retry-'+cid+'-'+Date.now();
       return fetch(SB+'/rest/v1/rpc/itqan_cmd_submit',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
-        body:JSON.stringify({p_key:SUBMIT,p_type:c.type,p_payload:c.payload,p_source:'panel',p_idem:idem,p_actor:'panel',p_row:c.row_id||ROW})}).then(function(r){return r.json()});
+        body:JSON.stringify({p_key:SUBMIT,p_type:c.type,p_payload:c.payload,p_source:'panel',p_idem:idem,p_actor:BUILD,p_row:c.row_id||ROW})}).then(function(r){return r.json()});
     })
     .then(function(res){
       if(res&&res.ok){toast('اترسل أمر جديد · '+String(res.command_id||'').slice(0,16));loadCmds()}
@@ -1189,7 +1213,7 @@ function reopenItem(id,title){
   S.busy=true; paint();
   var idem='undo-'+id+'-'+Math.floor(Date.now()/5000);
   fetch(SB+'/rest/v1/rpc/itqan_cmd_submit',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
-    body:JSON.stringify({p_key:SUBMIT,p_type:'task.reopen',p_payload:{itemId:id},p_source:'panel',p_idem:idem,p_actor:'panel',p_row:ROW})})
+    body:JSON.stringify({p_key:SUBMIT,p_type:'task.reopen',p_payload:{itemId:id},p_source:'panel',p_idem:idem,p_actor:BUILD,p_row:ROW})})
     .then(function(r){return r.json()})
     .then(function(res){
       if(!res||!res.ok){ toast('الرجوع مرفوض: '+((res&&res.error)||'غير معروف'),true); S.busy=false; paint(); return; }
@@ -1215,7 +1239,7 @@ function closeItem(id){
   var prev=it.status; it.status='done'; S.busy=true; paint();
   var idem='panel-'+id+'-'+Math.floor(Date.now()/5000);
   fetch(SB+'/rest/v1/rpc/itqan_cmd_submit',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
-    body:JSON.stringify({p_key:SUBMIT,p_type:'decision.apply',p_payload:{itemId:id,verdict:'approved',title:title},p_source:'panel',p_idem:idem,p_actor:'panel',p_row:ROW})})
+    body:JSON.stringify({p_key:SUBMIT,p_type:'decision.apply',p_payload:{itemId:id,verdict:'approved',title:title},p_source:'panel',p_idem:idem,p_actor:BUILD,p_row:ROW})})
     .then(function(r){return r.json()})
     .then(function(res){
       if(!res||!res.ok){ it.status=prev; toast('الأمر مرفوض: '+((res&&res.error)||'غير معروف'),true); S.busy=false; paint(); return; }
@@ -1308,7 +1332,20 @@ function boot(){
   addEventListener('beforeunload',function(e){ if(S.busy){ e.preventDefault(); e.returnValue=''; } });
   var it=qs.get('item');
   if(it){ var tries=0; var iv=setInterval(function(){ tries++; if(S.doc){clearInterval(iv); detailSheet(it); $$('.att').forEach(function(a){if(a.getAttribute('data-id')===it)a.style.outline='2px solid var(--gold)'})} if(tries>20)clearInterval(iv); },400); }
-  setInterval(function(){ if(!S.busy)load(); },25000);
+  function checkBuild(){
+  fetch(location.pathname,{headers:{Range:'bytes=0-2000'},cache:'no-store'}).then(function(r){return r.text()}).then(function(txt){
+    var m=/name="build" content="([^"]+)"/.exec(txt);
+    if(m&&m[1]!==BUILD&&!document.getElementById('stalebar')){
+      var d=document.createElement('div'); d.id='stalebar';
+      d.style.cssText='position:fixed;inset-inline:0;top:0;z-index:90;background:#B4472F;color:#fff;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:13px/1.4 system-ui';
+      d.innerHTML='<span>فيه نسخة أحدث من اللوحة ('+esc(m[1])+') — اضغط تحديث</span><button type="button" style="font:inherit;padding:4px 10px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff">حدّث</button>';
+      d.querySelector('button').onclick=function(){location.replace(location.pathname+'?v='+Date.now())};
+      document.body.insertBefore(d,document.body.firstChild);
+    }
+  }).catch(function(){});
+}
+checkBuild();
+setInterval(function(){ if(!S.busy)load(); },25000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
