@@ -882,7 +882,7 @@ function pullRefresh(){
 }
 function boot(){
   var tb=qs.get('tab'); if(tb)S.tab=tb;
-  loadPins(); clock(); headerScroll(); pullRefresh(); keys(); load();
+  loadPins(); clock(); headerScroll(); pullRefresh(); keys(); paint(); load();
   var it=qs.get('item');
   if(it){ var tries=0; var iv=setInterval(function(){ tries++; if(S.doc){clearInterval(iv); detailSheet(it); $$('.att').forEach(function(a){if(a.getAttribute('data-id')===it)a.style.outline='2px solid var(--gold)'})} if(tries>20)clearInterval(iv); },400); }
   setInterval(function(){ if(!S.busy)load(); },25000);
