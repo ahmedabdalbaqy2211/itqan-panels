@@ -289,7 +289,7 @@ svg [stroke]{stroke-width:1.5}
   #today.zero{padding:0 10px}
   .kb{scroll-snap-type:x mandatory}
   .kb-col{flex:0 0 100%;min-width:100%;scroll-snap-align:center}
-  .fchips{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px!important}
+  .fchips{flex-wrap:wrap!important;overflow-x:visible!important;padding-bottom:2px!important;row-gap:6px!important}
   .fchips::-webkit-scrollbar{display:none}
   .fchips button{flex:0 0 auto}
 }
@@ -600,7 +600,8 @@ function view(){
         '<div class="hero-b"><i style="width:'+Math.round(st.done/(st.total||1)*100)+'%"></i></div>'+
         '<div class="hero-s">'+st.done+' من '+st.total+'</div></section>'+
       '<section class="vol">'+srcBtn('vol')+'<h2>حجم الشغل</h2><div class="vol-n" data-num="'+st.done+'">0</div><div class="vol-l">بند منجز لحد دلوقتي</div><div class="vol-g">'+
-        '<div data-vol="all" role="button" tabindex="0"><span>إجمالي البنود</span><b>'+st.total+'</b></div>'+
+        '<div data-vol="all" role="button" tabindex="0"><span>بنود النظام</span><b>'+st.total+'</b><i class="na2">طلبات + مهام</i></div>'+
+        '<div><span>المهام</span><b>'+((C().tasks||[]).length)+'</b><i class="na2">collections.tasks</i></div>'+
         '<div data-vol="open" role="button" tabindex="0"><span>مفتوحة</span><b>'+st.open+'</b></div>'+
         '<div data-vol="late" role="button" tabindex="0"><span>متأخرة</span><b>'+st.late+'</b></div>'+
         '<div data-vol="proj" role="button" tabindex="0"><span>مشاريع نشطة</span><b>'+st.activeProjects+' من '+st.allProjects+'</b></div>'+
@@ -1113,7 +1114,7 @@ function sourceSheet(what){
     : what==='hero'
     ? [['النسبة','منجز ÷ إجمالي × 100','doc.collections.requests + doc.collections.tasks، status = done'],
        ['منجز',st.done,'نفس المصدر، status = done'],['إجمالي',st.total,'نفس المصدر، كل الصفوف']]
-    : [['إجمالي البنود',st.total,'requests + tasks'],
+    : [['بنود النظام',st.total,'requests + tasks'],
        ['منجز',st.done,'status = done'],
        ['مفتوحة',st.open,'إجمالي − منجز'],
        ['متأخرة',st.late,'status ≠ done و date < الآن'],
