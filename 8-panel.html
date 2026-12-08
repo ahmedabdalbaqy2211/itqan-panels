@@ -690,10 +690,10 @@ function load(){
     .catch(function(e){ S.err=e.message||String(e); })
     .then(function(){
       var t=new Date(); t.setHours(0,0,0,0);
-      var d=new Date(t.getTime()-864e5).toISOString().slice(0,10);
-      return fetch(SB+'/rest/v1/itqan_daily?day=eq.'+d+'&select=day,done,total',{headers:H})
+      var td=t.toISOString().slice(0,10);
+      return fetch(SB+'/rest/v1/itqan_daily?select=day,done,total&order=day.desc&limit=5',{headers:H})
         .then(function(r){return r.ok?r.json():null})
-        .then(function(a){ S.prev=(a&&a[0])?a[0]:null; })
+        .then(function(a){ S.prev=null; (a||[]).forEach(function(x){ if(!S.prev&&String(x.day)<td)S.prev=x; }); })
         .catch(function(){ S.prev=null; });
     })
     .then(function(){ paint(); });
