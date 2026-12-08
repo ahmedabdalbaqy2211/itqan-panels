@@ -889,5 +889,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<script>
+/* type scale: 6 steps, fixed ratio 1.355 (12 / 16.3 / 22 / 29.8 / 40.4 / 54.7) */
+(function(){
+ var STEPS=[12,16.3,22,29.8,40.4,54.7];
+ function snap(px){var b=STEPS[0],d=1e9;for(var i=0;i<STEPS.length;i++){var dd=Math.abs(STEPS[i]-px);if(dd<d){d=dd;b=STEPS[i]}}return b}
+ function fix(){
+  var els=document.body.querySelectorAll('*');
+  for(var i=0;i<els.length;i++){
+   var e=els[i];
+   if(e.tagName==='svg'||e.tagName==='SVG')continue;
+   if(e.closest&&e.closest('svg'))continue;
+   if(e.getAttribute('data-ts'))continue;
+   if(!(e.textContent||'').trim())continue;
+   var px=parseFloat(getComputedStyle(e).fontSize);
+   if(!px)continue;
+   var s=snap(px);
+   if(Math.abs(s-px)>0.15)e.style.fontSize=s+'px';
+   e.setAttribute('data-ts','1');
+  }
+ }
+ var t=null;
+ function sched(){clearTimeout(t);t=setTimeout(fix,80)}
+ document.addEventListener('DOMContentLoaded',sched);
+ window.addEventListener('load',sched);
+ try{new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+ sched();
+})();
+</script>
 </body>
 </html>
