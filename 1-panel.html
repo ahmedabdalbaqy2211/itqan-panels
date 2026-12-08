@@ -370,6 +370,15 @@ function toast(msg,bad){
   var t=$('#toast'); t.textContent=msg; t.className='show'+(bad?' bad':'');
   clearTimeout(t._h); t._h=setTimeout(function(){t.className=''},5000);
 }
+function toastUndo(msg,fn){
+  var t=$('#toast');
+  t.innerHTML='<span>'+esc(msg)+'</span><button id="undo" type="button">رجّعها</button>';
+  t.className='show';
+  clearTimeout(t._h);
+  t._h=setTimeout(function(){t.className='';t.innerHTML=''},5000);
+  var b=$('#undo',t);
+  if(b)b.onclick=function(ev){ev.stopPropagation();clearTimeout(t._h);t.className='';t.innerHTML='';fn()};
+}
 function sheet(html){
   var s=$('#sheet');
   s.innerHTML='<div class="mask"></div><div class="body">'+html+'</div>';
@@ -438,6 +447,30 @@ function retryCmd(cid,btn){
     })
     .catch(function(e){btn.disabled=false;btn.textContent='أعد المحاولة';toast('فشل: '+(e.message||e),true)});
 }
+function reopenItem(id,title){
+  if(!SUBMIT){ toast('الرجوع محتاج مفتاح التنفيذ',true); return; }
+  S.busy=true; paint();
+  var idem='undo-'+id+'-'+Math.floor(Date.now()/5000);
+  fetch(SB+'/rest/v1/rpc/itqan_cmd_submit',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H),
+    body:JSON.stringify({p_key:SUBMIT,p_type:'task.reopen',p_payload:{itemId:id},p_source:'panel',p_idem:idem,p_actor:'panel',p_row:ROW})})
+    .then(function(r){return r.json()})
+    .then(function(res){
+      if(!res||!res.ok){ toast('الرجوع مرفوض: '+((res&&res.error)||'غير معروف'),true); S.busy=false; paint(); return; }
+      toast('رجعت · '+String(title||'').slice(0,30));
+      var cid=res.command_id,n=0;
+      var iv=setInterval(function(){
+        n++;
+        fetch(SB+'/rest/v1/itqan_commands?command_id=eq.'+encodeURIComponent(cid)+'&select=status',{headers:H})
+          .then(function(r){return r.json()})
+          .then(function(a){
+            var st=(a&&a[0]&&a[0].status)||'';
+            if(st==='completed'||st==='failed'){clearInterval(iv);S.busy=false;load();if(st==='failed')toast('الرجوع فشل',true)}
+          }).catch(function(){});
+        if(n>30){clearInterval(iv);S.busy=false;paint()}
+      },1500);
+    })
+    .catch(function(e){ S.busy=false; toast('فشل الرجوع: '+(e.message||e),true); paint(); });
+}
 function closeItem(id){
   var it=items().filter(function(x){return x.id===id})[0]; if(!it)return;
   var title=it.task||it.title||it.name||'';
@@ -449,7 +482,7 @@ function closeItem(id){
     .then(function(r){return r.json()})
     .then(function(res){
       if(!res||!res.ok){ it.status=prev; toast('الأمر مرفوض: '+((res&&res.error)||'غير معروف'),true); S.busy=false; paint(); return; }
-      toast('اتقفلت · '+title.slice(0,34));
+      toastUndo('اتقفلت · '+title.slice(0,34),function(){reopenItem(id,title)});
       var cid=res.command_id,n=0;
       var iv=setInterval(function(){
         n++;
