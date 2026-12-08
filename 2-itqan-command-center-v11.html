@@ -106,6 +106,20 @@ html.dark .logo{box-shadow:0 0 0 1px var(--line)}
        opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .15s,transform .15s}
 #toast.show{opacity:1;transform:none}
 #toast.bad{background:var(--red);color:#fff}
+@media (min-width:720px){
+  .tabs{position:fixed;inset-inline:auto 0;inset-block:0;width:236px;display:flex;flex-direction:column;
+        gap:4px;padding:84px 14px 22px;border-top:0;border-inline-start:1px solid var(--line);
+        background:var(--surface);grid-template-columns:none}
+  .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;
+       border-radius:10px;font-size:14px}
+  .tab i{font-size:18px}
+  .tab.on{background:var(--ivory);font-weight:700}
+  .tab.on:before{display:none}
+  body{padding-inline-end:236px}
+  .wrap{padding-inline:34px}
+  #pull{display:none}
+  #toast{inset-inline:auto;inset-inline-end:260px;bottom:24px;width:360px}
+}
 @media print{.tabs,.hdr{display:none}}
 
 .att.crit{background:rgba(180,87,78,.04)}
