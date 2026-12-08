@@ -1025,6 +1025,7 @@ function sheet(html){
   s._key=key;
   s.innerHTML='<div class="mask"></div><div class="body"><div class="grab" id="grab" aria-hidden="true"></div>'+html+'</div>';
   s.classList.add('on');
+  s.style.display='';
   var b=$('.body',s);
   b.style.height='60vh'; b.scrollTop=prev; s._scroll=prev;
   $('.mask',s).onclick=closeSheet;
@@ -1037,7 +1038,7 @@ function sheetDrag(s,b){
   g.addEventListener('pointerup',function(){ if(!dragging)return; dragging=false; var h=b.getBoundingClientRect().height, vh=innerHeight; if(h<vh*0.5){ closeSheet(); return } b.style.height=(h>vh*0.78?'95vh':'60vh'); });
   g.addEventListener('pointercancel',function(){dragging=false});
 }
-function closeSheet(){var s=$('#sheet'); var b=$('.body',s); if(b)s._scroll=b.scrollTop; s.classList.remove('on'); s.innerHTML=''}
+function closeSheet(){var s=$('#sheet'); var b=$('.body',s); if(b)s._scroll=b.scrollTop; s.innerHTML=''; s.classList.remove('on'); s.style.display='none'}
 function detailSheet(id){
   var x=items().filter(function(i){return i.id===id})[0]; if(!x)return;
   var t=x.task||x.title||x.name||x.request||'';
