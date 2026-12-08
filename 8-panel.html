@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3ECDA">
-<meta name="build" content="2026-12-08T1530">
+<meta name="build" content="2026-12-08T1600">
 <title>لوحة القيادة</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAE9klEQVR42qVWW2tUVxRea+19zpk5mVtiMmOunYqxRqFib0KLvVCkYNsfUKiv/WEKvvpWkEJT0VKqRghp1WqNmYk6MZlL5nou+7L6MKlYnMmtGw4c9sNa+1vf+r61sFN7BHsfBn7jDne+3Y/cR3AGEiQcAODXQrJVzGbPHHslYIvSM9F20FxDJAZGAABkNm6mKL1RNhEg7RKA9oyuw1pz/SagBHKBHCYHhAskWs9u6rBGMgFsD4WALcqE7lW3yzeyM5+4mRm2BpEAgNkiCSdR2C79kpv7XPrjrMNhOHAIyUzCU72tRmkxO/upl5q0OrAmtDpEAJRJEh7JRNypNMo3R9/6wh2ZsCYayAcNZBVJxkG1traYnT3vpSat6qFwSbg6qMZBDYWDwjUqcFPTubnz9dJi3KshSWDeVwIGJuF2N+8nR+cT2aJRXRSuVp3q08VuY73bKFefLpq4Q8I1qpvIzvlj852tP4lcAN43yQyMKKTLNkIUgFhbXUykpydOXMzPX0ykp6tPfwZERGKjULh9AvgAXYRg2VpjABCFE3Uqljk79aFRgdFBbvoDZog6FRQOILIx1tphehjWRcjWvpIvWwMWEKHfkQhoGdmaV2iZzSF0wMAMDGxUIj1ldNDcWHH9Mdcfa26sGNVNpKfYKGAABmAeJumhCIxS7BoSjlFdQid//MvKo+vNl/cZwMTdyRNfIQrDsZSOtUYrBYj7R4DWROn8wlb5dtCuCGfE6MhLjhfPfu/4o54/WnzvkuePGx1KZyRsV6rrv2cKC1bH+9UBIloTp8aKR+cvrN27GveqwvG1DgDQT88k0zMAoHUgHD/uVVeXrh6dv5AafduaCAeBGFwiRNJxN1s4CcBP7l459v6lZG4KjElmJ4GBhHRHxoLmi9U7V6ZPf5PNn1RRB4dYxVAvQhQqbGcLC8z8ZOlK4dh5Iqf/Rq6z1erl6q2ZUxdzhQUVtRDFYewaSaiwnTt6CknUy3dJOjtmgGi1mj39bSY/r8IWktgtyK4TjQGAmYX0hPSY+bUqo9GR1REQ/WvXeFAEjCQBiE1kdGytZauBzY6+iAgFswVjSHo7YjxIAibhtTf/iDob+fmvdbS9+fDaWPEzAGyUb5F0U/kzbML2y2UgCWwT6ens9EdGhW82Eu1SHW8kn0hPVUs3VNjafnZbh03HTQNg1KubuJXMFZ3EeOrIO3Gn2tl6QOJAboqkw7r0sn6u+Hz5qgobIDzpZTYe/9iuPuxsPmhtLPvZ2caLe53a38LLWD7YTGYSXune5Y3H11FIYALGqNdsbqzU1+84ybz0851aqfH8btCusLEqaOuoh0gDEcghVqq6288yhXeFTIZBiwH98ZNba7eEk+pulxEJENeWLjNKLzOF7ojVIVs1sJHkwJFJ5GQKZ8or1zZXfxXJsWR26vi5H5gtAAL+56Ek3cpfP0kvZ62B/VoFotFR8ex36YkTUbc6UfxYOD6wAUBEZLaIyMz9NcnqoFr6LXXk2PjcORyEYDehCSdJJOOwBcBx1HM9X6vYcT2jNQlhTEwoSUhrFLMWMnngxUtFHa26rfoLHUftxqaKw7VHd1QclB4vRUF7fXW5vlUW0iXhSid1OKsARNQqJiGYmUi0tzf91KgxWkhpjQZA10vucHO4BP0czAyIwExCsjXQ5wCwv+X93+2a+w7KDABGK0Ts/zPwPvZ++AcRRcTvCSqNPwAAAABJRU5ErkJggg==">
 <!-- سلم الخط: 11 · 12.5 · 14 · 16 · 20 · 24 · 44 (الأساسي: 16) -->
@@ -340,7 +340,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="hdr-r">
     <span id="busy" title="أمر بينفذ"></span>
     <button id="refresh" type="button" title="تحديث الآن">↻</button>
-    <button id="today" type="button" title="بنود فات معادها أو مستحقة النهاردة">النهاردة <b id="todayn">0</b></button>
     <b id="clock">--:--</b>
     <span id="live" title="متصل"></span>
     <button id="theme" type="button" aria-label="تبديل الوضع">◐</button>
@@ -377,7 +376,7 @@ function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
 function C(){return (S.doc&&S.doc.collections)||{}}
-function items(){var c=C();return (c.requests||[]).concat(c.tasks||[])}
+function items(){var c=C();return (c.requests||[]).filter(function(x){return !x||x.provenance!=='unknown-seed'}).concat(c.tasks||[])}
 function isDone(x){return x&&x.status==='done'}
 function dueOf(x){return String((x&&(x.due||x.date))||'')}
 function dueMs(x){var s=dueOf(x);if(!s)return NaN;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);var d=m?new Date(+m[1],+m[2]-1,+m[3],23,59,59,999).getTime():Date.parse(s);return isNaN(d)?NaN:d}
@@ -489,13 +488,13 @@ function covStat(){
 }
 function coverage(){
   var c=covStat();
-  return '<section class="card">'+srcBtn('coverage')+'<div class="ch"><h2>تغطية البيانات</h2><span class="pill">'+(c.tn+c.rn)+'</span></div>'+
+  return '<section class="card">'+srcBtn('coverage')+'<div class="ch"><h2>تغطية البيانات</h2></div>'+
     '<div class="covg">'+
     '<div><span>مهام عندها تاريخ</span><b>'+c.tDate+'/'+c.tn+'</b></div>'+
     '<div><span>مهام بدون تاريخ</span><b'+(c.tn-c.tDate?' class="na"':'')+'>'+(c.tn-c.tDate)+'</b></div>'+
     '<div><span>مهام بدون مالك</span><b'+(c.tn-c.tOwner?' class="na"':'')+'>'+(c.tn-c.tOwner)+'</b></div>'+
     '<div><span>مهام بدون أولوية</span><b'+(c.tn-c.tPri?' class="na"':'')+'>'+(c.tn-c.tPri)+'</b></div>'+
-    '<div><span>طلبات بأولوية</span><b>'+c.rPri+'/'+c.rn+'</b></div>'+
+    '<div><span>طلبات مصدرها مش معروف — مستثناة من كل عد</span><b class="na">'+(C().requests||[]).filter(function(x){return x&&x.provenance==='unknown-seed'}).length+' صف</b></div>'+
     '<div><span>مهام بموعد نهائي</span><b>'+c.tDue+'/'+c.tn+'</b></div>'+
     '</div></section>';
 }
@@ -596,6 +595,9 @@ function cmdState(c){
   if(/مكرر|duplicate|already|idem/i.test(s))return 'dup';
   return 'bad';
 }
+/* قاعدة الأرقام (قرار أحمد، 2026-12-08): ممنوع رقم يظهر في الواجهة قبل ما يجاوب على التلاتة دول:
+   1) مصدره إيه بالظبط (جدول/حقل) · 2) آخر تحديث إمتى من الداتا نفسها مش من وقت فتح الصفحة · 3) حقيقي ولا مزروع/تجريبي.
+   وممنوع رقم تراكمي يظهر باسم يومي. الصفوف اللي provenance = unknown-seed مستثناة من كل عد ونسبة. */
 function view(){
   var st=stats();
   S._fm=failMap();
@@ -607,21 +609,9 @@ function view(){
       at=at.filter(function(x){var d=Date.parse(x.date||'');return !isNaN(d)&&(now-d)<=win})}
     at=sortPins(at); var shown=S.attnAll?at:at.slice(0,3);
     var la=lastAch(), mv=moved24();
-    var banner=S.err?'<div class="state err" style="padding:10px;margin-bottom:10px"><b>مفيش اتصال بالداتا</b><p>آخر قراءة ناجحة '+stamp()+' · '+esc(S.err)+'</p></div>':'';
+    var banner=S.err?'<div class="state err" style="padding:10px;margin-bottom:10px"><b>مفيش اتصال بالداتا</b><p>'+esc(S.err)+'</p></div>':'';
     return '<div class="wrap'+(S.err?' stale':'')+'">'+banner+
-      '<div class="stat-line">'+(st.late?st.late+' بند متأخر':'مفيش متأخر')+' · '+st.open+' مفتوح · اتحرك '+mv+' بند آخر 24 ساعة</div>'+
-      '<section class="hero">'+srcBtn('hero')+'<div class="hero-n" data-num="'+Math.round(st.done/(st.total||1)*100)+'">0%</div>'+
-        '<div class="hero-s">'+delta(st)+'</div>'+'<div class="stamp">آخر تحديث '+stamp()+'</div>'+
-        '<div class="hero-b"><i style="width:'+Math.round(st.done/(st.total||1)*100)+'%"></i></div>'+
-        '<div class="hero-s">'+st.done+' من '+st.total+'</div></section>'+
-      '<section class="vol">'+srcBtn('vol')+'<h2>حجم الشغل</h2><div class="vol-n" data-num="'+st.done+'">0</div><div class="vol-l">بند منجز لحد دلوقتي</div><div class="vol-g">'+
-        '<div data-vol="all" role="button" tabindex="0"><span>بنود النظام</span><b>'+st.total+'</b><i class="na2">طلبات + مهام</i></div>'+
-        '<div><span>المهام</span><b>'+((C().tasks||[]).length)+'</b><i class="na2">المصدر: collections.tasks</i></div>'+
-        '<div data-vol="open" role="button" tabindex="0"><span>مفتوحة</span><b>'+st.open+'</b></div>'+
-        '<div data-vol="late" role="button" tabindex="0"><span>متأخرة</span><b>'+st.late+'</b></div>'+
-        '<div data-vol="proj" role="button" tabindex="0"><span>مشاريع نشطة</span><b>'+st.activeProjects+' من '+st.allProjects+'</b></div>'+
-        '<div data-vol="agents" role="button" tabindex="0"><span>صفوف الوكلاء</span><b>'+agentStats().all+' صف</b><i class="na2">'+agentStats().taskRows+' سجل مهام + '+agentStats().mainRows+' رئيسي</i></div>'+
-        '<div><span>معدل الإنجاز اليومي</span><b>'+(st.total?Math.round(st.done/st.total*100)+'%':'مش متاح')+'</b><i class="na2">'+st.done+' منجز ÷ '+st.total+' بند</i></div></div></section>'+
+      '<div class="stat-line">'+st.open+' مفتوح · اتحرك '+mv+' بند آخر 24 ساعة</div>'
       coverage()+
       achCard()+
       agentsCard()+
@@ -630,7 +620,7 @@ function view(){
         (at.length?shown.map(row).join('')+(at.length>3?'<button class="more" id="allattn" type="button">'+(S.attnAll?'أقل':'شوف الكل ('+at.length+')')+'</button>':''):'<div class="state empty">مفيش حاجة محتاجة انتباهك</div>')+'</section>'+
       '<section class="card"><button class="ch asbtn" id="projT" type="button"><h2>المشاريع</h2><span class="caret">'+(S.projOpen?'▲':'▼')+'</span></button>'+
         (S.projOpen?'<div class="pbs">'+bars()+'</div>':'')+'</section>'+
-      '<div class="stamp" style="padding:4px 2px 0">آخر تحديث للبيانات: '+stamp()+' · الرقم حالة مسجّلة مش نبضة حيّة · نسخة '+esc(BUILD)+' · جسر '+esc(String(((S.doc||{}).bridge||{}).self_rev||'—'))+'</div></div>';
+      '<div class="stamp" style="padding:4px 2px 0">نسخة '+esc(BUILD)+' · جسر '+esc(String(((S.doc||{}).bridge||{}).self_rev||'—'))+' · آخر كتابة للجسر: '+esc(String(((S.doc||{}).bridge||{}).self_write_at||'—').slice(0,16).replace('T',' '))+'</div></div>';
   }
   if(S.tab==='tasks'){
     var t=sortPins(C().tasks||[]);
@@ -1133,26 +1123,37 @@ function sourceSheet(what){
        ['مهام بموعد نهائي',covStat().tDue+' / '+covStat().tn,'tasks.due موجود']]
     : what==='attention'
     ? [['البنود المتأخرة',st.late,'status ≠ done و date < الآن'],['الترتيب','متأخر → أولوية → الأقدم تاريخ','نفس فلتر الكارت'],['الجدول','itqan_state','collections.requests + collections.tasks']]
-    : what==='hero'
-    ? [['النسبة','منجز ÷ إجمالي × 100','doc.collections.requests + doc.collections.tasks، status = done'],
-       ['منجز',st.done,'نفس المصدر، status = done'],['إجمالي',st.total,'نفس المصدر، كل الصفوف']]
-    : [['بنود النظام',st.total,'requests + tasks'],
-       ['منجز',st.done,'status = done'],
-       ['مفتوحة',st.open,'إجمالي − منجز'],
-       ['متأخرة',st.late,'status ≠ done و date < الآن'],
-       ['مشاريع نشطة',st.activeProjects+' من '+st.allProjects,'tasks مجمّعة على project (فيها بند مفتوح) · الإجمالي من collections.projects'],
-       ['وكلاء شغالين','مش متاح','collections.agents فيه 67 صف، 66 منهم kind=task (سجلات مهام وكلاء مش وكلاء متمايزين)، فمفيش عدّ صادق'],
-       ['معدل الإنجاز اليومي','مش متاح','مفيش حقل done_at على أي بند (0 من 26 مهمة)']];
+    : [['مهام',st.total,'collections.tasks من الصفين main وstaging مدمجة بالـid، وصفوف الاختبار مستثناة'],
+       ['مفتوحة',st.open,'tasks.status ≠ done'],
+       ['طلبات unknown-seed',(C().requests||[]).filter(function(x){return x&&x.provenance==='unknown-seed'}).length+' صف','مستثناة من كل عد ونسبة · provenance = unknown-seed'],
+       ['اتحرك N بند',moved24(),'doc.activity: field فيها إغلاق/رجوع/قرار خلال 24 ساعة بمعرّف فريد'],
+       ['وكلاء',agentStats().all+' صف · '+agentStats().act+' شغال','collections.agents · status = شغال'],
+       ['جسر',String(((S.doc||{}).bridge||{}).self_rev||'—'),'doc.bridge.self_rev · آخر كتابة '+String(((S.doc||{}).bridge||{}).self_write_at||'—')]];
   sheet('<h3>مصدر الأرقام</h3><div class="kv"><span>الجدول</span><b>itqan_state</b></div>'+
     '<div class="kv"><span>الصف</span><b>'+esc(ROW)+'</b></div>'+
     '<div class="kv"><span>الإصدار</span><b>'+esc(S.rev==null?'—':S.rev)+'</b></div>'+
     rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+' = '+esc(r[1])+'</span><b style="font-weight:500;font-size:12px;color:var(--muted);text-align:left;direction:ltr">'+esc(r[2])+'</b></div>'}).join('')+
     '<p class="hero-s" style="margin-top:10px;direction:ltr;text-align:left">select doc from itqan_state where id = \''+esc(ROW)+'\'</p>');
 }
+function mergeDocs(rows){
+  var by={}; (rows||[]).forEach(function(r){ if(r&&r.id) by[r.id]=r });
+  var A=by[ROW]||by.main||(rows||[])[0]; if(!A||!A.doc) return null;
+  var otherId=(ROW==='main')?'staging':'main';
+  var D=(by[otherId]&&by[otherId].doc&&by[otherId].doc.collections)||{};
+  var out=JSON.parse(JSON.stringify(A.doc));
+  var C2=out.collections=out.collections||{};
+  var isTest=function(x){return /test|اختبار|تجريب/i.test(String((x&&x.id)||'')+' '+String((x&&(x.task||x.title))||''))};
+  var seen={},tasks=[];
+  ((C2.tasks||[]).concat(D.tasks||[])).forEach(function(t){ if(!t||isTest(t))return; var k=String(t.id||JSON.stringify(t)); if(seen[k])return; seen[k]=1; tasks.push(t); });
+  C2.tasks=tasks;
+  (C2.requests||[]).forEach(function(r){ if(r&&r.provenance==null) r.provenance='unknown-seed'; });
+  out._src={primary:ROW,otherTasks:(D.tasks||[]).length};
+  return {doc:out,rev:A.rev};
+}
 function load(){
-  return fetch(SB+'/rest/v1/itqan_state?id=eq.'+ROW+'&select=doc,rev',{headers:H})
+  return fetch(SB+'/rest/v1/itqan_state?select=id,doc,rev',{headers:H})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(a){ if(!a||!a[0])throw new Error('لا يوجد صف'); S.doc=a[0].doc;S.rev=a[0].rev;S.err=null;S.loadedAt=Date.now(); })
+    .then(function(a){ var m=mergeDocs(a); if(!m)throw new Error('لا يوجد صف'); S.doc=m.doc;S.rev=m.rev;S.err=null;S.loadedAt=Date.now(); })
     .catch(function(e){ S.err=e.message||String(e); })
     .then(function(){
       var t=new Date(); t.setHours(0,0,0,0);
