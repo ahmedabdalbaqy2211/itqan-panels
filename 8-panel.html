@@ -152,6 +152,9 @@ html.dark .logo{box-shadow:0 0 0 1px var(--line)}
 .kb.tight .kb-card{padding:6px 8px}
 .kb.tight .kb-x{display:none}
 .kb.tight .kb-m{font-size:10px}
+.na2{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.vol-g>div[data-vol]{cursor:pointer}
+.dup{color:var(--muted)}
 @media print{.tabs,.hdr{display:none}}
 
 .att.crit{background:rgba(180,87,78,.04)}
@@ -299,7 +302,7 @@ var SUBMIT=(function(){
     return stored;
   }catch(e){ return qs.get('w')||''; }
 })();
-var S={doc:null,rev:null,tab:'home',err:null,busy:false,projOpen:false,attnAll:false,cmds:null,cmdsErr:null,cf:'all',when:'all',q:'',board:false,editing:null,cur:-1,prev:null,pins:[],sel:false,selected:{},lastClosed:null,loadedAt:null,cov:true,nod:'all',over:false,pj:null,pjMode:'all',pjOpenOnly:false,ctf:'all',corner:'',ord:'',projs:[],pord:'n',kbc:false};
+var S={doc:null,rev:null,tab:'home',err:null,busy:false,projOpen:false,attnAll:false,cmds:null,cmdsErr:null,cf:'all',when:'all',q:'',board:false,editing:null,cur:-1,prev:null,pins:[],sel:false,selected:{},lastClosed:null,loadedAt:null,cov:true,nod:'all',over:false,pj:null,pjMode:'all',pjOpenOnly:false,ctf:'all',corner:'',ord:'',projs:[],pord:'n',kbc:false,st:'',cmdItem:''};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
@@ -500,6 +503,12 @@ function syncURL(){
     history.replaceState(null,'',location.pathname+(q?'?'+q:''));
   }catch(e){}
 }
+function cmdState(c){
+  if(c.status==='completed')return 'ok';
+  var s=String(c.result||'')+' '+String(c.error||'');
+  if(/مكرر|duplicate|already|idem/i.test(s))return 'dup';
+  return 'bad';
+}
 function view(){
   var st=stats();
   if(S.err) return '<div class="wrap"><div class="state err"><b>تعذر قراءة البيانات</b><p>'+esc(S.err)+'</p><button class="btn" id="retry" type="button">جرّب تاني</button></div></div>';
@@ -517,12 +526,12 @@ function view(){
         '<div class="hero-b"><i style="width:'+Math.round(st.done/(st.total||1)*100)+'%"></i></div>'+
         '<div class="hero-s">'+st.done+' من '+st.total+'</div></section>'+
       '<section class="vol">'+srcBtn('vol')+'<h2>حجم الشغل</h2><div class="vol-n" data-num="'+st.done+'">0</div><div class="vol-l">بند منجز لحد دلوقتي</div><div class="vol-g">'+
-        '<div><span>إجمالي البنود</span><b>'+st.total+'</b></div>'+
-        '<div><span>مفتوحة</span><b>'+st.open+'</b></div>'+
-        '<div><span>متأخرة</span><b>'+st.late+'</b></div>'+
-        '<div><span>مشاريع نشطة</span><b>'+st.activeProjects+' من '+st.allProjects+'</b></div>'+
-        '<div><span>وكلاء مسجّلين</span><b>'+agentStats().all+' وكيل</b></div>'+
-        '<div><span>معدل الإنجاز اليومي</span><b class="na">مش متاح</b></div></div></section>'+
+        '<div data-vol="all" role="button" tabindex="0"><span>إجمالي البنود</span><b>'+st.total+'</b></div>'+
+        '<div data-vol="open" role="button" tabindex="0"><span>مفتوحة</span><b>'+st.open+'</b></div>'+
+        '<div data-vol="late" role="button" tabindex="0"><span>متأخرة</span><b>'+st.late+'</b></div>'+
+        '<div data-vol="proj" role="button" tabindex="0"><span>مشاريع نشطة</span><b>'+st.activeProjects+' من '+st.allProjects+'</b></div>'+
+        '<div data-vol="agents" role="button" tabindex="0"><span>وكلاء مسجّلين</span><b>'+agentStats().all+' وكيل</b></div>'+
+        '<div><span>معدل الإنجاز اليومي</span><b class="na">مش متاح</b><i class="na2">'+st.done+' منجز ÷ '+st.total+' بند</i></div></div></section>'+
       coverage()+
       achCard()+
       agentsCard()+
@@ -540,6 +549,8 @@ function view(){
         _no=(C().tasks||[]).filter(function(x){return !nz(x.owner)}).length,_np=(C().tasks||[]).filter(function(x){return !nz(x.priority)}).length;
     if(S.ord==='attn'){ var _a=attention(); t=_a.filter(function(x){return (C().tasks||[]).indexOf(x)>=0}); }
     if(S.projs.length)t=t.filter(function(x){return S.projs.indexOf(x.project||'بدون مشروع')>=0});
+    if(S.st==='open')t=t.filter(function(x){return !isDone(x)});
+    else if(S.st==='late')t=t.filter(late);
     if(S.corner)t=t.filter(function(x){return String(x.corner||'')===S.corner});
     if(S.nod==='date')t=t.filter(function(x){return !nz(x.date)});
     else if(S.nod==='owner')t=t.filter(function(x){return !nz(x.owner)});
@@ -555,6 +566,7 @@ function view(){
         '<button data-over="1" class="'+(S.over?'on':'')+'" type="button">فات معاده ('+overdueList().length+')</button>'+
         (S.corner?'<button data-cornerx="1" class="on" type="button">كورنر: '+esc(S.corner)+' ✕</button>':'')+
         (S.ord==='attn'?'<button data-ordx="1" class="on" type="button">ترتيب: انتباه ✕</button>':'')+
+        (S.st?'<button data-stx="1" class="on" type="button">'+(S.st==='open'?'مفتوحة':'متأخرة')+' ✕</button>':'')+
         '<button data-kbc="1" class="'+(S.kbc?'on':'')+'" type="button">'+(S.kbc?'مضغوط':'مريح')+'</button>'+
         '<button id="cpf" type="button">انسخ لينك الفلتر</button>'+
         Object.keys((function(){var o={};(C().tasks||[]).forEach(function(x){o[x.project||'بدون مشروع']=1});return o})()).map(function(n){
@@ -582,25 +594,27 @@ function view(){
     var winT={all:0,h1:36e5,day:864e5,week:6048e5}[S.ctf]||0;
     var list=S.cmds.filter(function(c){return !isTest(c)})
       .filter(function(c){return !winT||(nowT-Date.parse(c.created_at||''))<=winT})
-      .filter(function(c){return S.cf==='all'||(S.cf==='ok'&&c.status==='completed')||(S.cf==='bad'&&c.status!=='completed')});
+      .filter(function(c){return !S.cmdItem||String((c.payload||{}).itemId||'')===S.cmdItem})
+      .filter(function(c){return S.cf==='all'||(S.cf==='ok'&&c.status==='completed')||(S.cf==='bad'&&cmdState(c)==='bad')});
     var groups={},order=[];
     list.forEach(function(c){
       var p=c.payload||{}, k=String(p.itemId||('cmd:'+c.command_id));
       if(!groups[k]){groups[k]={id:p.itemId||'',title:String(p.title||''),n:0,bad:0,last:c};order.push(k)}
-      var g=groups[k]; g.n++; if(c.status!=='completed')g.bad++;
+      var g=groups[k]; g.n++; var _cs=cmdState(c); if(_cs==='bad')g.bad++; if(_cs==='dup')g.dup=(g.dup||0)+1;
       if(String(c.created_at||'')>String(g.last.created_at||''))g.last=c;
     });
     return '<div class="wrap"><h1 class="h1">سجل التنفيذ</h1><div class="card">'+
+      (S.cmdItem?'<div class="sres"><span>مفلتر على البند: '+esc(S.cmdItem)+'</span><button id="cmdclr" type="button">شيل الفلتر</button></div>':'')+
       '<div class="fchips"><button data-f="all" class="'+(S.cf==='all'?'on':'')+'" type="button">الكل</button><button data-f="ok" class="'+(S.cf==='ok'?'on':'')+'" type="button">نجح</button><button data-f="bad" class="'+(S.cf==='bad'?'on':'')+'" type="button">فشل</button></div>'+
       '<div class="fchips" style="padding-top:0"><button data-ctf="all" class="'+(S.ctf==='all'?'on':'')+'" type="button">كل الوقت</button><button data-ctf="h1" class="'+(S.ctf==='h1'?'on':'')+'" type="button">آخر ساعة</button><button data-ctf="day" class="'+(S.ctf==='day'?'on':'')+'" type="button">النهاردة</button><button data-ctf="week" class="'+(S.ctf==='week'?'on':'')+'" type="button">الأسبوع</button></div>'+
       (hiddenN?'<div class="hidden-note">مخفي: صفوف اختبار ('+hiddenN+')</div>':'')+
       (order.length?order.map(function(k){
-        var g=groups[k], ok=g.last.status==='completed';
-        return '<div class="cmd"><div class="att-t">'+(ok?'<i class="dot g"></i>':'<i class="dot r"></i>')+'<span>'+esc(g.last.type)+'</span>'+(g.n>1?'<span class="corner">'+g.n+' محاولات</span>':'')+'</div>'+
+        var g=groups[k], ok=g.last.status==='completed', dup=(cmdState(g.last)==='dup');
+        return '<div class="cmd"><div class="att-t">'+(ok?'<i class="dot g"></i>':(dup?'<i class="dot k"></i>':'<i class="dot r"></i>'))+'<span>'+esc(g.last.type)+'</span>'+(g.n>1?'<span class="corner">'+g.n+' محاولات</span>':'')+'</div>'+
           '<div class="att-m">'+(g.title?'<span>'+esc(g.title.slice(0,44))+'</span><span class="sep">·</span>':'')+'<span>'+esc(String(g.last.command_id).slice(0,14))+'</span><span class="sep">·</span><span>'+rel(g.last.created_at)+'</span></div>'+
-          (g.bad?'<div class="cmd-r">'+g.bad+' محاولة فاشلة</div>':'')+
+          (g.bad?'<div class="cmd-r">'+g.bad+' محاولة فاشلة</div>':(dup?'<div class="cmd-r dup">مكرر — اتجاهل (مش فشل)</div>':''))+
           (g.id?'<button class="retry" data-openitem="'+esc(g.id)+'" type="button">افتح البند</button>':'')+
-          (ok?'':'<button class="retry" data-retry="'+esc(g.last.command_id)+'" type="button">أعد المحاولة</button>')+'</div>';
+          ((ok||dup)?'':'<button class="retry" data-retry="'+esc(g.last.command_id)+'" type="button">أعد المحاولة</button>')+'</div>';
       }).join(''):'<div class="state empty">مفيش أوامر في الفلتر ده</div>')+'</div></div>';
   }
   var act=(S.doc.activity||[]).slice(0,40);
@@ -773,6 +787,15 @@ function paint(){
   $$('[data-num]').forEach(countUp);
   var t=$('#allattn'); if(t)t.onclick=function(){S.ord='attn';S.tab='tasks';S.attnAll=false;paint()};
   var qc=$('#qclr'); if(qc)qc.onclick=function(){S.q='';paint()};
+  $$('[data-vol]').forEach(function(v){
+    v.onclick=function(){
+      var k=v.getAttribute('data-vol');
+      if(k==='proj'){S.tab='projects';paint();return}
+      if(k==='agents'){S.tab='act';paint();return}
+      S.tab='tasks';S.st=(k==='all'?'':k);S.over=false;S.nod='all';S.corner='';S.projs=[];paint();
+    };
+  });
+  var cc=$('#cmdclr'); if(cc)cc.onclick=function(){S.cmdItem='';paint()};
   var cpf=$('#cpf'); if(cpf)cpf.onclick=function(){ try{navigator.clipboard.writeText(location.href);toast('اتنسخ لينك الفلتر')}catch(e){toast(location.href,true)} };
   var p=$('#projT'); if(p)p.onclick=function(){S.projOpen=!S.projOpen;paint()};
   var r=$('#retry'); if(r)r.onclick=function(){load()};
@@ -787,6 +810,7 @@ function paint(){
       if(b.hasAttribute('data-kbc')){S.kbc=!S.kbc;paint();return}
       if(b.hasAttribute('data-pj')){var _v=b.getAttribute('data-pj'),_i=S.projs.indexOf(_v);if(_i>=0)S.projs.splice(_i,1);else S.projs.push(_v);paint();return}
       if(b.hasAttribute('data-pord')){S.pord=b.getAttribute('data-pord');paint();return}
+      if(b.hasAttribute('data-stx')){S.st='';paint();return}
       S.cf=b.getAttribute('data-f');paint();
     }});
   var bb2=$('#brdbtn'); if(bb2)bb2.onclick=function(){S.board=!S.board;S.sel=false;S.selected={};paint()};
@@ -827,7 +851,7 @@ function paint(){
     },true);
   });
   var bd=$('#cmdbadge');
-  if(bd){ var f24=0; (S.cmds||[]).forEach(function(c){ if(c.status!=='completed'&&(Date.now()-Date.parse(c.created_at||''))<864e5&&!/test/i.test(String(c.command_id)+String(c.result||'')))f24++ }); bd.textContent=f24?String(f24):''; bd.className='tbadge'+(f24?' on':''); }
+  if(bd){ var f24=0; (S.cmds||[]).forEach(function(c){ if(cmdState(c)==='bad'&&(Date.now()-Date.parse(c.created_at||''))<864e5&&!/test/i.test(String(c.command_id)+String(c.result||'')))f24++ }); bd.textContent=f24?String(f24):''; bd.className='tbadge'+(f24?' on':''); }
   var tdy=$('#today'); if(tdy){ var tn=$('#todayn'); if(tn)tn.textContent=todayCount(); tdy.onclick=todaySheet; }
   $$('.pb[data-proj]').forEach(function(p){
     p.onclick=function(){ projectSheet(p.getAttribute('data-proj'),'all',false) };
@@ -872,9 +896,21 @@ function detailSheet(id){
     (nz(x.due)?'<div class="kv"><span>الموعد النهائي</span><b>'+esc(String(x.due).slice(0,16).replace('T',' '))+'</b></div>':'')+
     (stp.length?'<div class="kv"><span>الخطوات</span><b>'+doneN+'/'+stp.length+'</b></div>'+
       '<div class="steps">'+stp.map(function(s){return '<div class="stp'+(s.done?' d':'')+'"><i>'+(s.done?'✓':'○')+'</i><span>'+esc(s.text||'')+'</span></div>'}).join('')+'</div>':'')+
+    (x.auto?'<div class="kv"><span>المصدر</span><b><span class="corner">تلقائي: '+esc(x.auto)+'</span></b></div>':'')+
+    (x.statusBlockedAt?'<div class="kv"><span>متوقف من</span><b>'+esc(rel(x.statusBlockedAt))+' · الحالة اللي قبلها: '+esc(x.statusBlockedFrom||'—')+'</b></div>':'')+
+    '<div class="kv"><span>آخر أمر عليه</span><b id="lastcmd">بيتحمّل…</b></div>'+
+    '<button class="btn q" id="cmdsFor" type="button">اعرض أوامره في السجل</button>'+
     (function(){var lk=(x.links&&x.links.length)?x.links:[];return lk.length?'<div class="kv"><span>المراجع</span><b class="refs">'+lk.map(function(l){return '<a class="refb" href="'+esc(l.url||'')+'" target="_blank" rel="noopener">'+esc(l.label||'افتح المرجع')+'</a>'}).join('')+'</b></div>':''})()+
     (nz(x.notes)?'<div class="kv"><span>ملاحظات</span><b style="font-weight:500;text-align:right;max-width:70%">'+esc(x.notes)+'</b></div>':'')+
     '<p class="hero-s" style="margin-top:10px">المصدر: itqan_state · '+esc(ROW)+'</p>');
+  var cf=$('#cmdsFor'); if(cf)cf.onclick=function(){ S.cmdItem=id; S.tab='cmds'; closeSheet(); paint(); };
+  fetch(SB+'/rest/v1/itqan_commands?select=type,status,created_at,result&payload->>itemId=eq.'+encodeURIComponent(id)+'&order=created_at.desc&limit=1',{headers:H})
+    .then(function(r){return r.json()}).then(function(a){
+      var el=$('#lastcmd'); if(!el)return;
+      var c=a&&a[0];
+      if(!c){ el.textContent='مفيش أمر مسجل'; return }
+      el.textContent=c.type+' · '+(c.status==='completed'?'نجح':(cmdState(c)==='dup'?'مكرر (اتجاهل)':'فشل'))+' · '+rel(c.created_at);
+    }).catch(function(){ var el=$('#lastcmd'); if(el)el.textContent='مش متاح'; });
 }
 function sourceSheet(what){
   var st=stats();
