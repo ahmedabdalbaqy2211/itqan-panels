@@ -1245,6 +1245,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.tab'):null;
   if(!b)return;
   S.tab=b.getAttribute('data-tab');
+  closeSheet();
   try{var u=new URL(location.href);u.searchParams.set('tab',S.tab);history.replaceState(null,'',u.toString())}catch(x){}
   paint();
   if(S.tab==='cmds')loadCmds();
