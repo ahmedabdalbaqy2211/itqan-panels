@@ -12,8 +12,14 @@
   "theme_color": "#1b3a5b",
   "icons": [
     {
-      "src": "lockup-hero-horizontal-gold.png",
-      "sizes": "950x450",
+      "src": "octagon-240.png",
+      "sizes": "240x240",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "octagon-200.png",
+      "sizes": "200x200",
       "type": "image/png",
       "purpose": "any"
     }
