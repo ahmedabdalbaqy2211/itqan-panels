@@ -73,7 +73,7 @@ footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:18px}
       <a href="8-panel.html?tab=tasks">المهام</a>
       <a href="9-performance.html" class="on">الأداء</a>
     </nav>
-    <div class="stamp">نسخة <span id="build">—</span></div>
+    <div class="stamp">نسخة <span id="build" dir="ltr" style="display:inline-block">—</span></div>
   </header>
 
   <h1>الأداء</h1>
@@ -98,6 +98,7 @@ footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:18px}
       <h2>أداء كل مالك</h2>
       <div class="hint">المهام المسجّلة باسم كل شخص/جهة، ونسبة الإنجاز، ومتوسط زمن الإنجاز بالأيام، والواقف دلوقتي عند مين.</div>
       <table id="ownersTable"><thead><tr><th>المالك</th><th>مهام</th><th>خلصت</th><th>شغّالة</th><th>واقفة</th><th>متوسط الإنجاز</th><th>الواقف عليه</th></tr></thead><tbody></tbody></table>
+      <div class="hint" style="margin-top:8px">«غير محدد» = مهمة مالهاش مالك مسجّل في اللوحة.</div>
     </section>
 
     <section class="box">
@@ -202,7 +203,7 @@ function render(tasks,auto,runs){
   if(auto){
     as='<div style="font-size:13.5px;margin-bottom:8px"><span class="dot'+(auto.last_run?'':' off')+'"></span>'
       +'آخر تشغيل: <b>'+(auto.last_run?new Date(auto.last_run).toLocaleString('ar-EG',{hour12:true}):'—')+'</b>'
-      +' · إجمالي التشغيلات: <b>'+num(auto.runs)+'</b>'
+      +' · مرات اشتغل وغيّر حاجة: <b>'+num(auto.runs)+'</b>'
       +' · العتبة: <b>'+num(auto.threshold_hours||THR)+' ساعة</b>'
       +' · آخر مرة: قفل <b>'+num(auto.last_closed||0)+'</b>، علّم <b>'+num(auto.last_stalled_new||0)+'</b> واقف</div>';
   }else{as='<div class="empty">مفيش سجل أوتوبايلوت لسه.</div>'}
