@@ -101,6 +101,7 @@ html.dark .logo{box-shadow:none}
 .state{padding:18px;border-radius:var(--r2);background:var(--surface);border:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
 .state.err{border-color:rgba(180,87,78,.4)}
 .state.err b{display:block;color:var(--redt);margin-bottom:4px}
+.reffail{font-size:11px;font-weight:600;color:var(--redt);cursor:pointer;text-decoration:underline}
 .sk{height:64px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
 .tabs{position:fixed;inset-inline:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
@@ -342,6 +343,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="hdr-r">
     <span id="busy" title="أمر بينفذ"></span>
     <button id="refresh" type="button" title="تحديث الآن">↻</button>
+    <span id="reffail" class="reffail" role="status" hidden>آخر تحديث فشل — حاول تاني</span>
     <b id="clock">--:--</b>
     <span id="live" title="متصل"></span>
     <button id="theme" type="button" aria-label="تبديل الوضع">◐</button>
@@ -964,7 +966,8 @@ function paint(){
   });
   var bd=$('#cmdbadge');
   if(bd){ var f24=0; (S.cmds||[]).forEach(function(c){ if(cmdState(c)==='bad'&&(Date.now()-Date.parse(c.created_at||''))<864e5&&!/test/i.test(String(c.command_id)+String(c.result||'')))f24++ }); bd.textContent=f24?String(f24):''; bd.className='tbadge'+(f24?' on':''); }
-  var rf=$('#refresh'); if(rf)rf.onclick=function(){ rf.textContent='…'; Promise.all([load(),loadCmds()]).then(function(){ rf.textContent='↻'; toast('اتحدّث') }).catch(function(){ rf.textContent='↻'; toast('التحديث فشل',true) }) };
+  var rf=$('#refresh'); if(rf)rf.onclick=function(){ doRefresh(rf) };
+  var rfx=$('#reffail'); if(rfx){ rfx.hidden=!S.refErr; rfx.onclick=function(){ doRefresh(rf) } }
   var lv=$('#live'); if(lv){ lv.style.background=S.err?'var(--red)':'var(--green)'; lv.title=S.err?('آخر خطأ: '+S.err+' · '+stamp()):('متصل · آخر قراءة '+stamp()); }
   var tdy=$('#today'); if(tdy){ var tn=$('#todayn'); if(tn)tn.textContent=todayCount(); tdy.onclick=todaySheet; }
   $$('.pb[data-proj]').forEach(function(p){
@@ -1163,6 +1166,14 @@ function mergeDocs(rows){
   return {doc:out,rev:A.rev};
 }
 function fto(url,opt,ms){var c=new AbortController(),id=setTimeout(function(){c.abort()},ms||12000);var o=Object.assign({},opt||{},{signal:c.signal});return fetch(url,o).then(function(r){clearTimeout(id);return r},function(e){clearTimeout(id);throw e})}
+function doRefresh(rf){
+  if(!rf||rf.__busy)return;
+  rf.__busy=1; rf.textContent='…'; S.refErr=null;
+  var done=false;
+  var timer=setTimeout(function(){ if(done)return; done=true; rf.__busy=0; rf.textContent='↻'; S.refErr='آخر تحديث فشل — حاول تاني'; paint(); },15000);
+  var fin=function(){ if(done)return; done=true; clearTimeout(timer); rf.__busy=0; rf.textContent='↻'; if(S.err||S.cmdsErr){ S.refErr='آخر تحديث فشل — حاول تاني'; } else { S.refErr=null; toast('اتحدّث') } paint(); };
+  Promise.all([load(),loadCmds()]).then(fin,function(){ if(done)return; done=true; clearTimeout(timer); rf.__busy=0; rf.textContent='↻'; S.refErr='آخر تحديث فشل — حاول تاني'; paint(); });
+}
 function loadWatch(){clearTimeout(window.__itqW);window.__itqW=setTimeout(function(){if(!S.doc&&!S.err){S.err='مهلة التحميل خلصت (13 ثانية) — الشبكة مقطوعة أو بطيئة';paint()}},13000)}
 if(!window.__itqOn){window.__itqOn=1;window.addEventListener('online',function(){if(!S.doc){S.err=null;load();loadCmds()}})}
 function load(){
