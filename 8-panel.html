@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3ECDA">
-<meta name="build" content="2026-12-09T0900">
+<meta name="build" content="2026-12-09T0930">
 <title>لوحة القيادة</title>
 <link rel="icon" type="image/png" href="lockup-hero-horizontal-gold.png">
 <!-- سلم الخط: 11 · 12.5 · 14 · 16 · 20 · 24 · 44 (الأساسي: 16) -->
@@ -40,7 +40,7 @@ h1,h2,h3,p{margin:0}
      padding:calc(8px + env(safe-area-inset-top)) var(--s3) 8px;background:var(--ivory);
      border-bottom:1px solid var(--line)}
 .logo{width:auto;height:44px;border-radius:0;object-fit:contain;flex:0 0 auto;background:transparent}
-html.dark .logo{box-shadow:0 0 0 1px var(--line)}
+html.dark .logo{box-shadow:none}
 .hdr-r{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
 #clock{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.3px}
 #live{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
@@ -124,6 +124,7 @@ html.dark .logo{box-shadow:0 0 0 1px var(--line)}
   .tab.on{background:var(--ivory);font-weight:700}
   .tab.on:before{display:none}
   body{padding-inline-start:236px}
+  .logo{height:64px}
   .wrap{padding-inline:34px}
   #pull{display:none}
   #toast{inset-inline:auto;inset-inline-end:260px;bottom:24px;width:360px}
@@ -231,7 +232,7 @@ html.dark .card,html.dark .hero,html.dark .vol{border-color:rgba(240,234,217,.10
 .pb-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
 .tabs{transition:transform .15s ease-out}
 .tabs.hide{transform:translateY(115%)}
-.hdr.small .logo{height:34px}
+.hdr.small .logo{height:44px}
 .hdr.small{padding-block:4px}
 .fchip{font-size:12px;padding:5px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
 .fchip.on{background:var(--ivory);color:var(--ink);font-weight:600}
