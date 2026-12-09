@@ -200,6 +200,17 @@ select.sm{appearance:none;-webkit-appearance:none;padding-inline-end:12px}
  .card{padding:14px}
 }
 @media (max-width:420px){.kpi{min-height:128px}.kpi .row{gap:8px}.kpi .lb{font-size:13px}.kpi .num{font-size:34px}.kpi .sub{font-size:11px;line-height:1.35;align-items:flex-start;padding-bottom:6px}.kpi svg.wv{height:36px}.perf{grid-template-columns:1fr 1fr}.ring svg{width:112px;height:112px}}
+.kpi{padding:16px 18px 66px;min-height:190px;display:flex;flex-direction:column}
+.kpi .num{position:relative;z-index:1}
+.kpi .sub{margin-top:auto;padding-top:6px}
+.kpi svg.wv{height:52px;opacity:.7;z-index:0}
+.sbox{margin:14px 14px 10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(190,149,54,.28);background:rgba(190,149,54,.05);display:flex;flex-direction:column;gap:9px}
+.sbox h4{margin:0 0 2px;font-size:13px;color:var(--gold,#BE9536);font-weight:700}
+.sbox div{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--tx2)}
+.sbox b{color:var(--tx);font-weight:700;text-align:left}
+.sbox b.g{color:#2fd27a}.sbox b.w{color:#f2b84b}.sbox b.r{color:#ff5d5d}
+@media (max-width:900px){.kpi{padding:12px 12px 48px;min-height:150px}.kpi svg.wv{height:36px}}
+@media (max-width:420px){.kpi{padding:12px 12px 44px;min-height:146px}.kpi .sub{padding-bottom:0}.kpi svg.wv{height:32px}}
 </style>
 </head>
 <body>
@@ -226,6 +237,7 @@ select.sm{appearance:none;-webkit-appearance:none;padding-inline-end:12px}
     <a href="#automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>التكاملات</a>
     <a href="#settings" id="navSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</a>
   </nav>
+  <div class="sbox" id="sbox"><h4>الحالة دلوقتي</h4><div><span>مستني منك</span><b id="sbW">—</b></div><div><span>بنود متتبَّعة</span><b id="sbT">—</b></div><div><span>الاتصال</span><b id="sbC">—</b></div><div><span>آخر تحديث</span><b id="sbU">—</b></div></div>
   <div class="city">
     <svg class="sky" viewBox="0 0 236 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
@@ -468,6 +480,10 @@ function paint(){
   paintRc(d,now);
   var upd=hf.format(new Date(D.loaded));
   $('#bar2t').textContent=(okAll?'مركز القيادة شغال وكل الأنظمة سليمة':'فيه '+n(h.total-h.ok)+' فحص محتاج نظر')+' · '+n(d.clean.length)+' بند شغل متابَع';
+  var sw=apN+extN;$('#sbW').textContent=sw?n(sw)+' بند':'مفيش حاجة';$('#sbW').className=sw?'w':'g';
+  $('#sbT').textContent=n(d.clean.length)+' بند';
+  $('#sbC').textContent=okAll?'سليم':n(h.ok)+' من '+n(h.total);$('#sbC').className=okAll?'g':'w';
+  $('#sbU').textContent=upd;
   $('#bar2d').textContent='آخر تحديث للبيانات '+upd+' · بيتحدّث تلقائيًا كل دقيقة';
 }
 function actor(a){var k=String(a.key||'');
