@@ -4,7 +4,7 @@
   "description": "تصميم وتوزيع بانوهات الحوائط على صورة الحيطة مع المقايسات والسعر وملف التنفيذ.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "app/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
