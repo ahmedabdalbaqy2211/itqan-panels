@@ -360,6 +360,7 @@ function get(p){return fetch(SB+p,{headers:H,cache:'no-store'}).then(function(r)
 var TESTRE=/test|اختبار|تجريب|QA|probe/i;
 function isTest(t){return t.owner==='QA'||TESTRE.test(String(t.id||'')+' '+String(t.task||''))}
 function isDone(t){var s=String(t.status||'').toLowerCase();return s==='done'||s==='closed'||s==='archived'||s==='خلصان'}
+function isCanc(t){return String(t.status||'').toLowerCase()==='canceled'}
 function ts(x){var d=x?new Date(x).getTime():NaN;return isNaN(d)?0:d}
 function lastTs(t){return Math.max(ts(t.done_at),ts(t.updatedAt),ts(t.last_move_at),ts(t.created_at))}
 function ago(ms){var m=Math.round(ms/60000);if(m<1)return 'دلوقتي';if(m<60)return 'من '+n(m)+' دقيقة';var h=Math.round(m/60);if(h<48)return 'من '+n(h)+' ساعة';return 'من '+n(Math.round(h/24))+' يوم'}
@@ -393,7 +394,7 @@ function derive(){
   var doc=D.doc||{},c=doc.collections||{};
   var all=c.tasks||[];
   var clean=all.filter(function(t){return SHOWQA||!isTest(t)});
-  var open=clean.filter(function(t){return !isDone(t)});
+  var open=clean.filter(function(t){return !isDone(t)&&!isCanc(t)});
   var done=clean.filter(isDone);
   var stalledOpen=open.filter(function(t){return t.stalled===true||t.stalled==='true'||String(t.status)==='blocked'});
   var progress=open.filter(function(t){return t.status==='progress'||t.status==='open'});
@@ -475,6 +476,7 @@ function badge(a){var t=String(a.to||'');
   if(t==='خلصان'||/^approved|موافقة/.test(t))return ['نجح','ok','#2fd27a'];
   if(t==='progress'||t==='شغال')return ['شغال','run','#3b9cff'];
   if(t==='open'||t==='waiting'||t==='محتاج قرارك')return ['جاري','prog','#a56bff'];
+  if(/canceled|rejected|ملغ/.test(t))return ['اترفض','bad','#ff5d5d'];
   if(/واقفة|متوقف|blocked/.test(t))return ['واقف','warn','#ffb347'];
   return ['معلومة','inf','#9FA8B8']}
 function paintStream(d,now){
@@ -491,7 +493,7 @@ var OW=[['المساعد',['#5bf0a0','#1fa862'],'#2fd27a'],['أحمد',['#7cc0ff
 function paintPerf(d){
   var per=parseInt($('#perfSel').value,10)||7;
   $('#rings').innerHTML=OW.map(function(o,i){
-    var all=d.clean.filter(function(t){return t.owner===o[0]}),dn=all.filter(isDone);
+    var all=d.clean.filter(function(t){return t.owner===o[0]&&!isCanc(t)}),dn=all.filter(isDone);
     var p=all.length?Math.round(dn.length/all.length*100):0;
     var av=avg(dn.map(function(t){return days(t.done_at||t.updatedAt,t.created_at||t.createdAt||t.date)}));
     var st=all.filter(function(t){return !isDone(t)&&(t.stalled===true||t.stalled==='true')}).length;
@@ -519,13 +521,14 @@ function paintPerf(d){
 }
 $('#perfSel').onchange=function(){if(D.d)paintPerf(D.d)};
 
-var OVC=[['خلصت','#2fd27a'],['شغالة','#3b9cff'],['متوقفة','#ff5d5d'],['منتظرة','#a56bff']];
+var OVC=[['خلصت','#2fd27a'],['شغالة','#3b9cff'],['متوقفة','#ff5d5d'],['منتظرة','#a56bff'],['ملغية','#6F7A8E']];
 function paintOv(d){
   var p=$('#ovSel').value,cut=p==='all'?0:Date.now()-parseInt(p,10)*86400000;
   var L=d.clean.filter(function(t){return p==='all'||lastTs(t)>=cut});
-  var cnt=[0,0,0,0];
+  var cnt=[0,0,0,0,0];
   L.forEach(function(t){
     if(isDone(t))cnt[0]++;
+    else if(isCanc(t))cnt[4]++;
     else if(t.stalled===true||t.stalled==='true'||t.status==='blocked')cnt[2]++;
     else if(t.status==='waiting')cnt[3]++;
     else cnt[1]++;
