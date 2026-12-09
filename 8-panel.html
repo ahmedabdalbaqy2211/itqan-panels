@@ -941,10 +941,11 @@ function paint(){
     a.onkeydown=function(e){if(S.sel)return;if(e.key==='Enter')detailSheet(a.getAttribute('data-id'))};
   });
   $$('.att').forEach(function(a){
-    var id=a.getAttribute('data-id'), tmr=null, sx=0, sy=0, moved=false;
+    if(a.__itqB)return; a.__itqB=1;
+    var tmr=null, sx=0, sy=0, moved=false;
     a.addEventListener('touchstart',function(e){
       var t=e.touches[0]; sx=t.clientX; sy=t.clientY; moved=false;
-      tmr=setTimeout(function(){ if(!moved){ quickSheet(id) } },600);
+      tmr=setTimeout(function(){ if(!moved){ quickSheet(a.getAttribute('data-id')) } },600);
     },{passive:true});
     a.addEventListener('touchmove',function(e){
       var t=e.touches[0];
@@ -955,10 +956,10 @@ function paint(){
       clearTimeout(tmr); a.style.transform='';
       var t=e.changedTouches[0], dx=t.clientX-sx;
       if(dx>70){ if(S.lastClosed) reopenItem(S.lastClosed.id,S.lastClosed.title); else toast('مفيش حاجة تت رجّعها',true) }
-      else if(dx<-70){ closeItem(id) }
+      else if(dx<-70){ closeItem(a.getAttribute('data-id')) }
     },{passive:true});
     a.addEventListener('click',function(ev){
-      if(S.sel){ ev.stopPropagation(); S.selected[id]=!S.selected[id]; paint(); }
+      if(S.sel){ ev.stopPropagation(); var cid=a.getAttribute('data-id'); if(cid){ S.selected[cid]=!S.selected[cid]; paint(); } }
     },true);
   });
   var bd=$('#cmdbadge');
