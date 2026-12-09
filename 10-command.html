@@ -212,6 +212,22 @@ select.sm{appearance:none;-webkit-appearance:none;padding-inline-end:12px}
 @media (max-width:900px){.kpi{padding:12px 12px 48px;min-height:150px}.kpi svg.wv{height:36px}}
 @media (max-width:420px){.kpi{padding:12px 12px 44px;min-height:146px}.kpi .sub{padding-bottom:0}.kpi svg.wv{height:32px}}
 @media (max-width:900px){.stat>div{white-space:nowrap;padding:2px 6px;gap:5px;min-width:0}.stat .t1{font-size:13px}.clock-d{font-size:10.5px;white-space:nowrap}.stat .clock{font-size:16px}.stat>div>svg{display:none}.stat .dot{display:block!important}}
+.gate input{width:100%;margin:6px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,11,24,.7);color:var(--tx);font:inherit;text-align:center}
+.gbtn{width:100%;margin-top:8px;padding:12px;border-radius:12px;background:linear-gradient(90deg,#BE9536,#E3C26E);color:#1a1405;font-weight:800;font-size:15px}
+.gbtn.alt{background:transparent;color:var(--goldl);border:1px solid var(--line)}
+.tp{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+.tp li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.tp li:last-child{border:0}
+.tp .m{flex:1;min-width:0}.tp .m b{display:block;font-size:14px;font-weight:600;color:var(--tx);line-height:1.5}
+.tp .m span{font-size:12px;color:var(--tx3)}
+.tp .st{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tp .st.ok{color:#2fd27a;border-color:rgba(47,210,122,.4)}.tp .st.wt{color:#f2b84b;border-color:rgba(242,184,75,.4)}.tp .st.cn{color:#8a94a8}
+.pj{display:flex;flex-direction:column;gap:10px}
+.pj>div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(5,11,24,.45)}
+.pj b{display:block;font-size:15px;color:var(--ivory)}.pj p{margin:4px 0 8px;font-size:12.5px;color:var(--tx2);line-height:1.6}
+.pj .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.pj .bar i{display:block;height:100%;background:linear-gradient(90deg,#2fd27a,#7be3ab)}
+.pj small{display:block;margin-top:6px;font-size:12px;color:var(--tx3)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -219,7 +235,12 @@ select.sm{appearance:none;-webkit-appearance:none;padding-inline-end:12px}
 <div id="gate" class="gate" hidden>
   <img src="octagon-240.png" alt="">
   <h2 style="margin-bottom:8px">لوحة إتقان خاصة</h2>
-  <p style="color:var(--tx2);line-height:1.8">الصفحة محتاجة تسجيل دخول مرة واحدة. افتح <a href="8-panel.html">لوحة القيادة</a> وسجّل دخولك، وبعدها ارجع هنا.</p>
+  <p style="color:var(--tx2);line-height:1.8;margin-bottom:12px">ادخل مرة واحدة بحسابك عشان تشوف أرقام شغلك الحقيقية.</p>
+  <input id="gEm" type="email" placeholder="البريد الإلكتروني" autocomplete="username" dir="ltr">
+  <input id="gPw" type="password" placeholder="كلمة السر" autocomplete="current-password" dir="ltr">
+  <button class="gbtn" id="gGo">دخول</button>
+  <button class="gbtn alt" id="gLink">ابعتلي لينك دخول على البريد</button>
+  <p id="gMsg" style="color:var(--tx2);font-size:13px;margin-top:10px;min-height:20px"></p>
 </div>
 
 <div class="app" id="app" hidden>
@@ -231,10 +252,10 @@ select.sm{appearance:none;-webkit-appearance:none;padding-inline-end:12px}
   <nav class="nav" id="nav">
     <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>لوحة القيادة</a>
     <a href="#perf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.4 5 5.8"/></svg>الأداء</a>
-    <a href="8-panel.html?tab=tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 11l1.8 1.8L14 9M8.5 17h7"/></svg>المهام</a>
+    <a href="#tasksCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 11l1.8 1.8L14 9M8.5 17h7"/></svg>المهام</a>
     <a href="#approvals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>الموافقات<span class="bd" id="bdAp" hidden>0</span></a>
-    <a href="8-panel.html?tab=projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>المشاريع</a>
-    <a href="9-performance.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>التقارير</a>
+    <a href="#projCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>المشاريع</a>
+    <a href="#rcCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>التقارير</a>
     <a href="#automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>التكاملات</a>
     <a href="#settings" id="navSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</a>
   </nav>
@@ -306,11 +327,23 @@ select.sm{appearance:none;-webkit-appearance:none;padding-inline-end:12px}
   </section>
 
   <section class="grid">
+    <div class="card c7" id="tasksCard">
+      <div class="hd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 11l1.8 1.8L14 9"/></svg>المهام</h2>
+        <select class="sm" id="tkSel"><option value="all">كل المهام</option><option value="open">المفتوحة</option><option value="done">المقفولة</option><option value="canceled">الملغية</option></select></div>
+      <ul class="tp" id="tkList"></ul>
+    </div>
+    <div class="card c5" id="projCard">
+      <div class="hd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>المشاريع</h2></div>
+      <div class="pj" id="pjList"></div>
+    </div>
+  </section>
+
+  <section class="grid">
     <div class="card c5" id="automation">
       <div class="hd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>حالة الأتمتة</h2></div>
       <div class="au" id="au"></div>
     </div>
-    <div class="card c7">
+    <div class="card c7" id="rcCard">
       <div class="hd"><h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z"/></svg>النشاط الأخير</h2><button class="sm" id="rcAll">عرض الكل ←</button></div>
       <ul class="rc" id="rc"><li class="skel">بيتحمّل…</li></ul>
     </div>
@@ -333,6 +366,7 @@ var ROW=qs.get('row')==='staging'?'staging':'main';
 var SHOWQA=qs.get('qa')==='1';
 var SUBMIT='panel-open-mode-000000';
 var TZ='Africa/Cairo';
+try{if(location.hash&&location.hash.indexOf('access_token=')>=0){var hp=new URLSearchParams(location.hash.slice(1));localStorage.setItem('itqan_sess',JSON.stringify({access_token:hp.get('access_token'),refresh_token:hp.get('refresh_token'),expires_at:Date.now()+(parseInt(hp.get('expires_in')||'3600',10)*1000)}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 var SESS=null;try{SESS=JSON.parse(localStorage.getItem('itqan_sess')||'null')}catch(e){SESS=null}
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -358,7 +392,13 @@ $('#nav').addEventListener('click',function(e){var a=e.target.closest('a');if(!a
 $('#sheet').onclick=function(e){if(e.target===$('#sheet'))$('#sheet').classList.remove('on')};
 function sheet(html){$('#sbx').innerHTML=html+'<button class="x" id="sx">إغلاق</button>';$('#sheet').classList.add('on');$('#sx').onclick=function(){$('#sheet').classList.remove('on')}}
 
-if(!SESS||!SESS.access_token){$('#gate').hidden=false;return}
+if(!SESS||!SESS.access_token){$('#gate').hidden=false;
+  var gm=$('#gMsg');
+  $('#gGo').onclick=function(){var e=($('#gEm').value||'').trim(),p=$('#gPw').value||'';if(!e||e.indexOf('@')<0){gm.textContent='اكتب بريد صحيح';return}if(!p){gm.textContent='اكتب كلمة السر أو استخدم لينك الدخول';return}gm.textContent='بندخل…';
+    fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(!x.ok||!x.j.access_token){gm.textContent='الدخول فشل: '+(x.j.error_description||x.j.msg||'تأكد من البيانات');return}localStorage.setItem('itqan_sess',JSON.stringify({access_token:x.j.access_token,refresh_token:x.j.refresh_token,expires_at:Date.now()+((x.j.expires_in||3600)*1000)}));location.reload()}).catch(function(){gm.textContent='مشكلة في الاتصال'})};
+  $('#gLink').onclick=function(){var e=($('#gEm').value||'').trim();if(!e||e.indexOf('@')<0){gm.textContent='اكتب بريدك الأول';return}gm.textContent='بنبعت…';
+    fetch(SB+'/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:e,create_user:false})}).then(function(r){gm.textContent=r.ok?'اتبعت اللينك على '+e+' — افتحه من نفس المتصفح.':'الإرسال فشل'}).catch(function(){gm.textContent='مشكلة في الاتصال'})};
+  return}
 $('#app').hidden=false;
 var H={apikey:KEY,Authorization:'Bearer '+SESS.access_token};
 function refreshToken(){
@@ -484,7 +524,7 @@ function paint(){
   var sw=apN+extN;$('#sbW').textContent=sw?n(sw)+' بند':'مفيش حاجة';$('#sbW').className=sw?'w':'g';
   $('#sbT').textContent=n(d.clean.length)+' بند';
   $('#sbC').textContent=okAll?'سليم':n(h.ok)+' من '+n(h.total);$('#sbC').className=okAll?'g':'w';
-  $('#sbU').textContent=upd;
+  $('#sbU').textContent=upd;paintTP(d);
   $('#bar2d').textContent='آخر تحديث للبيانات '+upd+' · بيتحدّث تلقائيًا كل دقيقة';
 }
 function actor(a){var k=String(a.key||'');
@@ -622,6 +662,15 @@ function paintRc(d,now){
 }
 $('#rcAll').onclick=function(){RCALL=!RCALL;if(D.d)paintRc(D.d,Date.now())};
 
+var TKS=null;
+function paintTP(d){
+  TKS=d;var sel=$('#tkSel');var v=sel.value||'all';
+  var L=d.clean.slice().sort(function(a,b){return lastTs(b)-lastTs(a)}).filter(function(t){return v==='all'||(v==='open'&&!isDone(t)&&!isCanc(t))||(v==='done'&&isDone(t))||(v==='canceled'&&isCanc(t))});
+  $('#tkList').innerHTML=L.length?L.slice(0,60).map(function(t){var c=isDone(t)?['ok','خلصت']:isCanc(t)?['cn','ملغية']:['wt',t.status==='waiting'?'منتظرة':'مفتوحة'];var w=lastTs(t);return '<li><div class="m"><b>'+esc(t.task||t.title||'')+'</b><span>'+esc(t.owner||'')+(t.project?' · '+esc(t.project):'')+(w?' · '+dayf.format(new Date(w)):'')+'</span></div><span class="st '+c[0]+'">'+c[1]+'</span></li>'}).join(''):'<li><div class="m"><b>مفيش مهام في القسم ده</b></div></li>';
+  var P=((d.doc.collections||{}).projects)||[];
+  $('#pjList').innerHTML=P.length?P.map(function(p){var ts_=d.clean.filter(function(t){return t.project===p.name&&!isCanc(t)});var dn=ts_.filter(isDone).length,pc=ts_.length?Math.round(dn*100/ts_.length):0;return '<div><b>'+esc(p.name)+'</b><p>'+esc(p.summary||'')+'</p><div class="bar"><i style="width:'+pc+'%"></i></div><small>'+n(dn)+' من '+n(ts_.length)+' مهمة خلصت</small></div>'}).join(''):'<div><b>مفيش مشاريع مسجّلة</b></div>';
+}
+$('#tkSel').onchange=function(){if(TKS)paintTP(TKS)};
 function showHealth(){var h=D.h;if(!h)return;
   sheet('<h3>صحة النظام: '+n(h.pct)+'%</h3><p style="color:var(--tx2);font-size:13.5px;margin-bottom:8px">النسبة = عدد الفحوصات السليمة ÷ كل الفحوصات. كل فحص بيتعمل لحظة التحميل.</p>'+h.checks.map(function(c){return '<div class="kv"><b>'+(c.ok?'✓ ':'✗ ')+c.n+'</b><span>'+esc(c.note)+'</span></div>'}).join(''))}
 function showSources(){
