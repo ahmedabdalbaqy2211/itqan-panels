@@ -367,7 +367,7 @@ var SHOWQA=qs.get('qa')==='1';
 var SUBMIT='panel-open-mode-000000';
 var TZ='Africa/Cairo';
 try{if(location.hash&&location.hash.indexOf('access_token=')>=0){var hp=new URLSearchParams(location.hash.slice(1));localStorage.setItem('itqan_sess',JSON.stringify({access_token:hp.get('access_token'),refresh_token:hp.get('refresh_token'),expires_at:Date.now()+(parseInt(hp.get('expires_in')||'3600',10)*1000)}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
-var SESS=null;try{SESS=JSON.parse(localStorage.getItem('itqan_sess')||'null')}catch(e){SESS=null}
+var SESS=null;try{if(sessionStorage.getItem('itqan_exp')){sessionStorage.removeItem('itqan_exp');setTimeout(function(){var m=document.getElementById('gMsg');if(m)m.textContent='الجلسة خلصت. ادخل تاني.'},0)}}catch(e){}try{SESS=JSON.parse(localStorage.getItem('itqan_sess')||'null')}catch(e){SESS=null}
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var AR=new Intl.NumberFormat('en-US');
@@ -386,7 +386,7 @@ $('#burger').onclick=function(){openSide(true)};$('#scrim').onclick=function(){o
 $('#nav').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;openSide(false);
   var h=a.getAttribute('href');
   if(h==='#settings'){e.preventDefault();showSources();return}
-  if(h&&h.charAt(0)==='#'){e.preventDefault();var el=h==='#top'?document.body:document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(h&&h.charAt(0)==='#'){e.preventDefault();var el=h==='#top'?document.body:document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'',h==='#top'?location.pathname+location.search:h)}catch(x){}
     Array.prototype.forEach.call(document.querySelectorAll('#nav a'),function(x){x.classList.toggle('on',x===a)})}
 });
 $('#sheet').onclick=function(e){if(e.target===$('#sheet'))$('#sheet').classList.remove('on')};
@@ -407,7 +407,7 @@ function refreshToken(){
   return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESS.refresh_token})})
    .then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.access_token)return;SESS.access_token=j.access_token;SESS.refresh_token=j.refresh_token||SESS.refresh_token;SESS.expires_at=Date.now()+((j.expires_in||3600)*1000);localStorage.setItem('itqan_sess',JSON.stringify(SESS));H.Authorization='Bearer '+SESS.access_token}).catch(function(){});
 }
-function get(p){return fetch(SB+p,{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function get(p){return fetch(SB+p,{headers:H,cache:'no-store'}).then(function(r){if(r.status===401||r.status===403){try{localStorage.removeItem('itqan_sess');sessionStorage.setItem('itqan_exp','1')}catch(e){}location.replace(location.pathname+location.search);throw new Error('انتهت الجلسة')}if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
 
 /* ---------- data helpers ---------- */
 var TESTRE=/test|اختبار|تجريب|QA|probe/i;
