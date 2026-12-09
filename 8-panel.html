@@ -71,7 +71,7 @@ html.dark .logo{box-shadow:none}
 .asbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;color:inherit;text-align:right;display:flex;align-items:center;justify-content:space-between}
 .caret{font-size:11px;color:var(--muted)}
 .pill{margin-inline-start:auto;font-size:11px;color:var(--redt);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 8px}
-.att{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t b" "m b";gap:2px 10px;
+.att{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t b" "m e";gap:2px 10px;
      padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
 .att:last-child{border-bottom:0}
 .att-t{grid-area:t;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.45;min-width:0}
@@ -83,6 +83,7 @@ html.dark .logo{box-shadow:none}
 .btn{grid-area:b;min-height:44px;min-width:74px;padding:0 14px;border-radius:var(--r2);
      border:1px solid var(--line);background:var(--ivory);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .btn:active{transform:scale(.98)}
+.att>.btn.ed{grid-area:e}
 .more{width:100%;min-height:44px;margin-top:6px;background:none;border:0;border-top:1px solid var(--line);color:var(--goldt);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 .pbs{display:flex;flex-direction:column;gap:11px;padding:12px 0 8px}
 .pb-h{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:5px}
@@ -514,7 +515,7 @@ function overdueList(){
 function overdueCard(){
   var l=overdueList();
   return '<div class="card"><div class="ch"><h2>فات معاده</h2><span class="pill">'+l.length+'</span></div>'+
-    (l.length?l.map(function(x){return row(x)+'<div class="pb-sub">الموعد: '+esc(String(x.due).slice(0,16).replace('T',' '))+'</div>'}).join(''):'<div class="state empty">مفيش بند فات معاده (الحقل: tasks.due)</div>')+'</div>';
+    (l.length?l.map(function(x){return row(x)+'<div class="pb-sub">الموعد: '+esc(String(x.due||x.date||'—').slice(0,16).replace('T',' '))+'</div>'}).join(''):'<div class="state empty">مفيش بند فات معاده (الحقل: tasks.due)</div>')+'</div>';
 }
 function todayDue(){
   var out=overdueList().slice(), d=new Date(); d.setHours(0,0,0,0);
@@ -610,7 +611,7 @@ function cmdState(c){
 function view(){
   var st=stats();
   S._fm=failMap();
-  if(S.err&&!S.doc) return '<div class="wrap"><div class="state err"><b>تعذر قراءة البيانات</b><p>'+esc(S.err)+'</p><button class="btn" id="retry" type="button">جرّب تاني</button></div></div>';
+  if(S.err&&!S.doc) return '<div class="wrap"><div class="state err"><b>تعذر قراءة البيانات</b><p>'+esc(S.err)+'</p><button class="btn" id="retry" type="button">حاول تاني</button></div></div>';
   if(!S.doc) return '<div class="wrap">'+skel(6)+'</div>';
   if(S.tab==='home'){
     var at=attention();
@@ -671,7 +672,8 @@ function view(){
       '</div>';
     S._list=t;
     if(S.board) return head+(S.over?overdueCard():'')+board(t)+'</div>';
-    return head+(S.over?overdueCard():'')+(t.length?'<div class="card">'+t.map(row).join('')+'</div>':'<div class="state empty">مفيش مهام مطابقة</div>')+'</div>';
+    if(S.over) return head+overdueCard()+'</div>';
+    return head+(t.length?'<div class="card">'+t.map(row).join('')+'</div>':'<div class="state empty">مفيش مهام مطابقة</div>')+'</div>';
   }
   if(S.tab==='projects'){
     return '<div class="wrap"><h1 class="h1">المشاريع</h1>'+
@@ -935,8 +937,8 @@ function paint(){
   $$('[data-src]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();sourceSheet(b.getAttribute('data-src'))}});
   $$('[data-close]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();closeItem(b.getAttribute('data-close'))}});
   $$('.att').forEach(function(a){
-    a.onclick=function(){detailSheet(a.getAttribute('data-id'))};
-    a.onkeydown=function(e){if(e.key==='Enter')detailSheet(a.getAttribute('data-id'))};
+    a.onclick=function(){if(S.sel)return;detailSheet(a.getAttribute('data-id'))};
+    a.onkeydown=function(e){if(S.sel)return;if(e.key==='Enter')detailSheet(a.getAttribute('data-id'))};
   });
   $$('.att').forEach(function(a){
     var id=a.getAttribute('data-id'), tmr=null, sx=0, sy=0, moved=false;
@@ -1159,10 +1161,13 @@ function mergeDocs(rows){
   out._src={primary:ROW,otherTasks:(D.tasks||[]).length};
   return {doc:out,rev:A.rev};
 }
+function fto(url,opt,ms){var c=new AbortController(),id=setTimeout(function(){c.abort()},ms||12000);var o=Object.assign({},opt||{},{signal:c.signal});return fetch(url,o).then(function(r){clearTimeout(id);return r},function(e){clearTimeout(id);throw e})}
+function loadWatch(){clearTimeout(window.__itqW);window.__itqW=setTimeout(function(){if(!S.doc&&!S.err){S.err='مهلة التحميل خلصت (13 ثانية) — الشبكة مقطوعة أو بطيئة';paint()}},13000)}
+if(!window.__itqOn){window.__itqOn=1;window.addEventListener('online',function(){if(!S.doc){S.err=null;load();loadCmds()}})}
 function load(){
-  return fetch(SB+'/rest/v1/itqan_state?select=id,doc,rev',{headers:H})
+  loadWatch();return fto(SB+'/rest/v1/itqan_state?select=id,doc,rev',{headers:H},12000)
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(a){ var m=mergeDocs(a); if(!m)throw new Error('لا يوجد صف'); S.doc=m.doc;S.rev=m.rev;S.err=null;S.loadedAt=Date.now(); })
+    .then(function(a){ var m=mergeDocs(a); if(!m)throw new Error('لا يوجد صف'); S.doc=m.doc;S.rev=m.rev;S.err=null;S.loadedAt=Date.now();clearTimeout(window.__itqW); })
     .catch(function(e){ S.err=e.message||String(e); })
     .then(function(){
       var t=new Date(); t.setHours(0,0,0,0);
@@ -1189,7 +1194,7 @@ function load(){
         } }catch(e){var _d=document.createElement('div');_d.id='upserr';_d.setAttribute('style','position:fixed;bottom:0;left:0;font-size:9px;opacity:.01;z-index:-1');_d.textContent='UPSERR '+String(e&&e.message||e);document.body.appendChild(_d)} });
 }
 function loadCmds(){
-  return fetch(SB+'/rest/v1/itqan_commands?row_id=eq.'+ROW+'&select=command_id,type,status,created_at,result,payload&order=created_at.desc&limit=20',{headers:H})
+  return fto(SB+'/rest/v1/itqan_commands?row_id=eq.'+ROW+'&select=command_id,type,status,created_at,result,payload&order=created_at.desc&limit=20',{headers:H},12000)
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
     .then(function(a){S.cmds=a;S.cmdsErr=null})
     .catch(function(e){S.cmdsErr=e.message||String(e)})
