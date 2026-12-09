@@ -12,12 +12,6 @@
   "theme_color": "#1b3a5b",
   "icons": [
     {
-      "src": "octagon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "octagon-240.png",
       "sizes": "240x240",
       "type": "image/png",
