@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-anon="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhpcm9yeXJ3emlvdmVqZnhsZ2hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTM5MDcsImV4cCI6MjExMjA4OTkwN30.jr4dzcjDuUGtueS6uDwAS4zohoJ7Je7LzUBGV-nkTas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3ECDA">
+<meta name="build" content="2026-12-09T1330">
+<title>الأداء · لوحة القيادة</title>
+<link rel="icon" type="image/png" href="lockup-hero-horizontal-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F3ECDA;--surface:#FFFFFF;--ink:#2B2F35;--ink2:#5B5F66;--muted:#6E675C;--gold:#C8A34C;--goldt:#8A6A1F;--redt:#A0453B;--green:#3E7A5E;--red:#B4574E;--line:rgba(43,47,53,.10);--track:#EDE7D8;--r:12px;--r2:8px;--sh:0 1px 1px rgba(43,47,53,.05),0 4px 10px rgba(43,47,53,.05),0 12px 28px rgba(43,47,53,.04)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font-family:'Cairo','Cairo Variable',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:34px;width:auto;border-radius:6px}
+.brand b{font-weight:900;font-size:20px}
+.brand span{color:var(--muted);font-size:12.5px;display:block;line-height:1.2}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;text-decoration:none;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stamp{font-size:11.5px;color:var(--muted)}
+h1{font-size:24px;font-weight:900;margin:6px 0 2px}
+.sub{color:var(--ink2);font-size:13.5px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.card .k{font-size:12px;color:var(--muted);margin-bottom:2px}
+.card .v{font-size:26px;font-weight:900;line-height:1.2}
+.card .n{font-size:11.5px;color:var(--muted)}
+.card.gold .v{color:var(--goldt)}
+.card.red .v{color:var(--redt)}
+.card.green .v{color:var(--green)}
+section.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:14px}
+section.box h2{font-size:16px;font-weight:900;margin:0 0 4px}
+section.box .hint{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--track);color:var(--ink2);white-space:nowrap}
+.pill.red{background:#FBEDEB;color:var(--redt);border-color:#F0D6D2}
+.pill.green{background:#EAF3EE;color:var(--green);border-color:#D3E6DB}
+.pill.gold{background:#F7F0DF;color:var(--goldt);border-color:#EADFC4}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.list li:last-child{border-bottom:0}
+.list .t{font-weight:700}
+.list .m{font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-inline-end:6px;vertical-align:middle}
+.dot.off{background:var(--red)}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.gate{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;font-size:14px}
+.gate a{color:var(--goldt);font-weight:700}
+footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:18px}
+@media(max-width:560px){.card .v{font-size:22px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="lockup-hero-horizontal-gold.png" alt="">
+      <div><b>إتقان</b><span>لوحة القيادة · الأداء</span></div>
+    </div>
+    <nav class="nav">
+      <a href="8-panel.html">الرئيسية</a>
+      <a href="8-panel.html?tab=tasks">المهام</a>
+      <a href="9-performance.html" class="on">الأداء</a>
+    </nav>
+    <div class="stamp">نسخة <span id="build">—</span></div>
+  </header>
+
+  <h1>الأداء</h1>
+  <div class="sub">كل رقم هنا محسوب من نفس بيانات اللوحة. الصفحة بتحدّث نفسها كل دقيقة، ومفيش أي إدخال يدوي.</div>
+
+  <div id="gate" class="gate" hidden>
+    <b>الصفحة محتاجة تسجيل دخول.</b><br>
+    افتح <a href="8-panel.html">لوحة القيادة</a> وسجّل الدخول مرة واحدة، وبعدها ارجع هنا.
+  </div>
+
+  <div id="main" hidden>
+    <div class="cards" id="cards"></div>
+
+    <section class="box">
+      <h2>الأوتوبايلوت</h2>
+      <div class="hint">وظيفة قاعدة بيانات شغالة لوحدها كل ٣ دقايق: بتقفل المهام اللي كل خطواتها خلصت، وبتعلّم أي مهمة مفتوحة عدّت <span id="thr">48</span> ساعة من غير حركة.</div>
+      <div id="autoStatus"></div>
+      <table id="runsTable" hidden><thead><tr><th>آخر التشغيلات</th><th>قفل</th><th>علّم واقف</th><th>شال الوقوف</th><th>غيّر حاجة</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="box">
+      <h2>أداء كل مالك</h2>
+      <div class="hint">المهام المسجّلة باسم كل شخص/جهة، ونسبة الإنجاز، ومتوسط زمن الإنجاز بالأيام، والواقف دلوقتي عند مين.</div>
+      <table id="ownersTable"><thead><tr><th>المالك</th><th>مهام</th><th>خلصت</th><th>شغّالة</th><th>واقفة</th><th>متوسط الإنجاز</th><th>الواقف عليه</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="box">
+      <h2>المهام الواقفة</h2>
+      <div class="hint">الواقف بيتحدد لوحده: مفيش حركة مسجّلة على المهمة من <span class="thrv">48</span> ساعة. «واقفة عند أحمد» يعني مستنية قراره، «واقفة عندنا» يعني مستنية شغلنا.</div>
+      <ul class="list" id="stalledList"></ul>
+    </section>
+
+    <section class="box">
+      <h2>مهام مفتوحة من غير تاريخ حركة</h2>
+      <div class="hint">دي مهام مفتوحة لكن مالها أي أثر في سجل النشاط، فمش ممكن نحسب لها وقت. تتعلّم واقفة لحد أول حركة.</div>
+      <ul class="list" id="nodataList"></ul>
+    </section>
+
+    <footer>الصفحة دي بتقرا من قاعدة اللوحة مباشرة · آخر تحديث <span id="ts">—</span> · <span id="src">—</span></footer>
+  </div>
+</div>
+<script>
+(function(){
+var SB='https://hiroryrwziovejfxlghb.supabase.co';
+var KEY=document.documentElement.getAttribute('data-anon')||'';
+var OWNER_UID='098e0c70-f8f1-447b-8dbc-9cc9c62e9888';
+var THR=48;
+var SESS=null; try{SESS=JSON.parse(localStorage.getItem('itqan_sess')||'null')}catch(e){SESS=null}
+document.getElementById('build').textContent=(document.querySelector('meta[name=build]')||{}).content||'—';
+document.getElementById('thr').textContent=THR;
+Array.prototype.forEach.call(document.querySelectorAll('.thrv'),function(e){e.textContent=THR});
+
+if(!SESS||!SESS.access_token){document.getElementById('gate').hidden=false;return}
+document.getElementById('main').hidden=false;
+var H={apikey:KEY,Authorization:'Bearer '+SESS.access_token};
+var TESTRE=/test|اختبار|تجريب/i;
+
+function refreshToken(){
+  if(!SESS||!SESS.refresh_token)return Promise.resolve();
+  if(SESS.expires_at&&Date.now()<SESS.expires_at-60000)return Promise.resolve();
+  return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESS.refresh_token})})
+    .then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.access_token)return;
+      SESS.access_token=j.access_token;SESS.refresh_token=j.refresh_token||SESS.refresh_token;
+      SESS.expires_at=Date.now()+((j.expires_in||3600)*1000);
+      localStorage.setItem('itqan_sess',JSON.stringify(SESS));
+      H.Authorization='Bearer '+SESS.access_token;
+    }).catch(function(){});
+}
+function get(path){return fetch(SB+path,{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+
+function num(x){return (x===null||x===undefined||x==='')?'—':x}
+function days(a,b){if(!a||!b)return null;var d=(new Date(a)-new Date(b))/86400000;return (d>=0&&d<3650)?d:null}
+function avg(arr){var s=arr.filter(function(x){return x!==null});if(!s.length)return null;return s.reduce(function(a,b){return a+b},0)/s.length}
+function fmtD(x){return x===null?'—':(x<1?Math.round(x*24)+' ساعة':(Math.round(x*10)/10)+' يوم')}
+function rel(iso){
+  if(!iso)return 'مفيش تاريخ';
+  var d=(Date.now()-new Date(iso))/3600000;
+  if(!(d>=0))return 'الوقت مش مضبوط';
+  if(d<1)return 'آخر حركة من '+Math.max(1,Math.round(d*60))+' دقيقة';
+  if(d<48)return 'آخر حركة من '+Math.round(d)+' ساعة';
+  return 'آخر حركة من '+Math.round(d/24)+' يوم';
+}
+function statusOf(t){return String(t.status||'').toLowerCase()}
+function isDone(t){var s=statusOf(t);return s==='done'||s==='خلصان'||s==='closed'||s==='archived'}
+function isOpen(t){return !isDone(t)&&statusOf(t)!=='archived'}
+function ownerOf(t){return (t.owner&&String(t.owner).trim())||'غير محدد'}
+function doneAt(t){return t.done_at||t.doneAt||t.updatedAt||t.last_move_at||t.archived_at||null}
+function created(t){return t.created_at||t.createdAt||t.date||null}
+
+function merge(rows){
+  var by={};
+  rows.forEach(function(r){
+    var d=r.doc||{};var ts=(d.collections&&d.collections.tasks)||[];
+    ts.forEach(function(t){
+      if(!t||!t.id)return;
+      var prev=by[t.id];
+      if(!prev){by[t.id]=t;return}
+      var a=prev.updatedAt||prev.last_move_at||'',b=t.updatedAt||t.last_move_at||'';
+      if(b>a)by[t.id]=t;
+    });
+  });
+  return Object.keys(by).map(function(k){return by[k]});
+}
+
+function render(tasks,auto,runs){
+  var clean=tasks.filter(function(t){return !TESTRE.test(String(t.task||'')+' '+String(t.id||''))});
+  var open=clean.filter(isOpen),done=clean.filter(isDone);
+  var stalled=open.filter(function(t){return t.stalled===true||t.stalled==='true'});
+  var nodata=open.filter(function(t){return !t.last_move_at&&!t.updatedAt&&!t.created_at&&!t.date});
+  var durs=done.map(function(t){return days(doneAt(t),created(t))});
+  var a=avg(durs);
+  var cards=[
+    {k:'إجمالي المهام',v:clean.length,n:'بعد استبعاد '+ (tasks.length-clean.length)+' صف اختباري',c:''},
+    {k:'خلصت',v:done.length,n:Math.round(done.length/Math.max(1,clean.length)*100)+'% من الإجمالي',c:'green'},
+    {k:'مفتوحة',v:open.length,n:'شغّالة أو مستنية',c:''},
+    {k:'واقفة',v:stalled.length,n:stalled.filter(function(t){return t.stalled_side==='ahmed'}).length+' عند أحمد · '+stalled.filter(function(t){return t.stalled_side!=='ahmed'}).length+' عندنا',c:stalled.length?'red':'green'},
+    {k:'متوسط الإنجاز',v:a===null?'—':(Math.round(a*10)/10),n:a===null?'مفيش بيانات كفاية':'يوم لكل مهمة خلصت',c:'gold'}
+  ];
+  document.getElementById('cards').innerHTML=cards.map(function(c){
+    return '<div class="card '+c.c+'"><div class="k">'+c.k+'</div><div class="v">'+c.v+'</div><div class="n">'+c.n+'</div></div>';
+  }).join('');
+
+  // autopilot
+  var as='';
+  if(auto){
+    as='<div style="font-size:13.5px;margin-bottom:8px"><span class="dot'+(auto.last_run?'':' off')+'"></span>'
+      +'آخر تشغيل: <b>'+(auto.last_run?new Date(auto.last_run).toLocaleString('ar-EG',{hour12:true}):'—')+'</b>'
+      +' · إجمالي التشغيلات: <b>'+num(auto.runs)+'</b>'
+      +' · العتبة: <b>'+num(auto.threshold_hours||THR)+' ساعة</b>'
+      +' · آخر مرة: قفل <b>'+num(auto.last_closed||0)+'</b>، علّم <b>'+num(auto.last_stalled_new||0)+'</b> واقف</div>';
+  }else{as='<div class="empty">مفيش سجل أوتوبايلوت لسه.</div>'}
+  document.getElementById('autoStatus').innerHTML=as;
+  if(runs&&runs.length){
+    var tb=document.querySelector('#runsTable tbody');
+    tb.innerHTML=runs.map(function(r){
+      return '<tr><td class="num">'+(r.run_at?new Date(r.run_at).toLocaleString('ar-EG',{hour12:true}):'—')+'</td>'
+        +'<td class="num">'+(r.closed||0)+'</td><td class="num">'+(r.stalled_new||0)+'</td>'
+        +'<td class="num">'+(r.unstalled||0)+'</td><td>'+(r.changed?'<span class="pill gold">غيّر</span>':'<span class="pill">مفيش تغيير</span>')+'</td></tr>';
+    }).join('');
+    document.getElementById('runsTable').hidden=false;
+  }
+
+  // owners
+  var by={};
+  clean.forEach(function(t){var o=ownerOf(t);(by[o]=by[o]||[]).push(t)});
+  var rows=Object.keys(by).map(function(o){
+    var arr=by[o],dn=arr.filter(isDone),op=arr.filter(isOpen),st=op.filter(function(t){return t.stalled===true||t.stalled==='true'});
+    var av=avg(dn.map(function(t){return days(doneAt(t),created(t))}));
+    return {o:o,n:arr.length,dn:dn.length,op:op.length,st:st.length,av:av,stl:st};
+  }).sort(function(x,y){return y.st-x.st||y.n-x.n});
+  document.querySelector('#ownersTable tbody').innerHTML=rows.map(function(r){
+    var names=r.stl.map(function(t){return (t.task||t.id)}).slice(0,4);
+    return '<tr><td><b>'+r.o+'</b></td><td class="num">'+r.n+'</td><td class="num">'+r.dn+'</td><td class="num">'+r.op+'</td>'
+      +'<td class="num">'+(r.st?'<span class="pill red">'+r.st+'</span>':'0')+'</td>'
+      +'<td class="num">'+fmtD(r.av)+'</td>'
+      +'<td>'+(names.length?names.join(' · ')+(r.stl.length>4?' · +'+(r.stl.length-4):''):'<span style="color:var(--muted)">—</span>')+'</td></tr>';
+  }).join('')||'<tr><td colspan="7" class="empty">مفيش مهام.</td></tr>';
+
+  // stalled list
+  var sl=stalled.slice().sort(function(x,y){return (x.last_move_at||'')<(y.last_move_at||'')?-1:1});
+  document.getElementById('stalledList').innerHTML=sl.length?sl.map(function(t){
+    var side=t.stalled_side==='ahmed'?'واقفة عند أحمد':'واقفة عندنا';
+    return '<li><div class="t">'+(t.task||t.id)+'</div><div class="m"><span class="pill '+(t.stalled_side==='ahmed'?'gold':'red')+'">'+side+'</span> '
+      +'<span class="pill">'+rel(t.last_move_at)+'</span> '
+      +(t.owner?'<span class="pill">المالك: '+t.owner+'</span> ':'')
+      +'<span style="color:var(--muted)">'+(t.stalled_reason||t.next||'')+'</span></div></li>';
+  }).join(''):'<div class="empty">مفيش مهام واقفة دلوقتي.</div>';
+
+  document.getElementById('nodataList').innerHTML=nodata.length?nodata.map(function(t){
+    return '<li><div class="t">'+(t.task||t.id)+'</div><div class="m">'+(t.owner||'غير محدد')+' · '+(t.project||'بدون مشروع')+'</div></li>';
+  }).join(''):'<div class="empty">كل المهام المفتوحة عندها تاريخ حركة.</div>';
+
+  document.getElementById('ts').textContent=new Date().toLocaleTimeString('ar-EG',{hour12:true});
+}
+
+function load(){
+  refreshToken().then(function(){
+    return Promise.all([
+      get('/rest/v1/itqan_state?select=id,doc,rev'),
+      get('/rest/v1/itqan_autopilot_runs?select=run_at,closed,stalled_new,unstalled,changed&order=id.desc&limit=10').catch(function(){return []})
+    ]);
+  }).then(function(res){
+    var rows=res[0]||[],runs=res[1]||[];
+    var tasks=merge(rows);
+    var main=rows.filter(function(r){return r.id==='main'})[0]||{};
+    var auto=((main.doc||{}).collections||{}).autopilot||null;
+    document.getElementById('src').textContent='مراجعة قاعدة البيانات '+num(main.rev);
+    render(tasks,auto,runs);
+  }).catch(function(e){
+    document.getElementById('src').textContent='مشكلة في التحميل: '+e.message;
+  });
+}
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
