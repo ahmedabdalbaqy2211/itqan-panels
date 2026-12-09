@@ -1,6 +1,6 @@
 /* إتقان بانوهات — service worker: التطبيق يفتح من غير نت */
 /* v53 · 2026-12-08 — يتغيّر اسم الكاش مع كل نشر */
-const VERSION = 'v53-20261208';
+const VERSION = 'v54-20261209';
 const CACHE = 'itqan-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png'];
 const OFFLINE_TEXT = 'مش متاح من غير إنترنت. جرّب تاني لما الشبكة ترجع.';
