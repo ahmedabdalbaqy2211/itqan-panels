@@ -335,7 +335,7 @@ var TZ='Africa/Cairo';
 var SESS=null;try{SESS=JSON.parse(localStorage.getItem('itqan_sess')||'null')}catch(e){SESS=null}
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var AR=new Intl.NumberFormat('en-US');
+var AR=new Intl.NumberFormat('ar-EG');
 function n(x){return AR.format(x)}
 function toast(m,bad){var t=$('#toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(toast._t);toast._t=setTimeout(function(){t.className='toast'},3800)}
 
@@ -376,8 +376,8 @@ function isCanc(t){return String(t.status||'').toLowerCase()==='canceled'}
 function ts(x){var d=x?new Date(x).getTime():NaN;return isNaN(d)?0:d}
 function lastTs(t){return Math.max(ts(t.done_at),ts(t.updatedAt),ts(t.last_move_at),ts(t.created_at))}
 function ago(ms){var m=Math.round(ms/60000);if(m<1)return 'دلوقتي';if(m<60)return 'من '+n(m)+' دقيقة';var h=Math.round(m/60);if(h<48)return 'من '+n(h)+' ساعة';return 'من '+n(Math.round(h/24))+' يوم'}
-var hf=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-var dayf=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:TZ,day:'numeric',month:'short'});
+var hf=new Intl.DateTimeFormat('ar-EG',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+var dayf=new Intl.DateTimeFormat('ar-EG',{timeZone:TZ,day:'numeric',month:'short'});
 var daykey=new Intl.DateTimeFormat('en-CA',{timeZone:TZ});
 function isToday(t){return daykey.format(new Date(t))===daykey.format(new Date())}
 function tmHTML(t){return hf.format(new Date(t))+(isToday(t)?'':'<em>'+dayf.format(new Date(t))+'</em>')}
