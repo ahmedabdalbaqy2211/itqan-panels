@@ -1,0 +1,65 @@
+name: itqan-video
+on:
+  workflow_dispatch:
+    inputs:
+      video_subject:
+        description: "موضوع الفيديو"
+        required: true
+      video_script:
+        description: "السكريبت المعتمد (سطر لكل مشهد)"
+        required: true
+      aspect:
+        description: "9:16 أو 16:9"
+        default: "9:16"
+        required: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MPT_REF: b70e72ce8a2e1952e67de190d739acfdd39d8078
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check secrets present
+        run: |
+          test -n "$PEXELS_API_KEY" || { echo "PEXELS_API_KEY secret missing"; exit 1; }
+          test -n "$GEMINI_API_KEY"  || { echo "GEMINI_API_KEY secret missing";  exit 1; }
+      - name: Get MoneyPrinterTurbo at pinned commit
+        run: |
+          git clone https://github.com/harry0703/MoneyPrinterTurbo.git mpt
+          cd mpt && git checkout "$MPT_REF"
+      - name: Install deps
+        working-directory: mpt
+        run: |
+          python -m pip install -U pip
+          pip install -r requirements.txt
+      - name: Inject keys into config.toml
+        working-directory: mpt
+        run: python "$GITHUB_WORKSPACE/tools/itqan-video/config_patch.py" config.example.toml config.toml
+      - name: Render
+        working-directory: mpt
+        env:
+          SUBJECT: ${{ inputs.video_subject }}
+          SCRIPT: ${{ inputs.video_script }}
+          ASPECT: ${{ inputs.aspect }}
+        run: |
+          python cli.py \
+            --video-subject "$SUBJECT" \
+            --video-script "$SCRIPT" \
+            --video-source pexels \
+            --video-aspect "$ASPECT" \
+            --video-concat-mode random \
+            --video-transition-mode FadeIn \
+            --subtitle-enabled true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itqan-video
+          path: |
+            mpt/storage/tasks/**/*.mp4
+            mpt/storage/tasks/**/*.srt
+          if-no-files-found: error
