@@ -184,7 +184,7 @@ function applyLayout(){
   var rows = Math.ceil(n/2);
   LP = narrow
     ? {narrow:true, vb:"0 0 780 "+(90+rows*150), w:780, h:(90+rows*150)}
-    : {narrow:false, vb:"0 0 1050 990", w:1050, h:990};
+    : {narrow:false, vb:"0 0 1050 1380", w:1050, h:1380};
   var svg=$("#scene"), st=$("#stage");
   svg.setAttribute("viewBox",LP.vb);
   if(narrow){ svg.style.height=Math.round((st.clientWidth||390)*LP.h/LP.w)+"px" }
@@ -205,7 +205,7 @@ function place(ags){
   } else {
     zs.forEach(function(z,zi){
       var x=95+zi*175;
-      z.items.forEach(function(i,k){ pos[i]={x:x, y:135+k*128, z:z.name} });
+      z.items.forEach(function(i,k){ pos[i]={x:x, y:150+k*200, z:z.name} });
     });
   }
   return {zs:zs, pos:pos};
