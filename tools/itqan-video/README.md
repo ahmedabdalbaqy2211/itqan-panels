@@ -3,7 +3,7 @@
 الريبو الأصلي ملك الغير، فمش منسوخ هنا. الووركفلو بيجيب نسخة مثبّتة على كوميت محدد
 (`MPT_REF` = b70e72ce…) وبيشتغل من جواها.
 
-- المفاتيح: GitHub Actions secrets باسم `PEXELS_API_KEY` و `GEMINI_API_KEY` بس.
+- المفاتيح: GitHub Actions secrets باسم `PIXABAY_API_KEY` و `GEMINI_API_KEY` بس.
   مفيش مفتاح في أي ملف ولا في الشات.
 - `config_patch.py` بيبني `config.toml` من `config.example.toml` ويحقن المفتاحين من env.
 - التشغيل: Actions → itqan-video → Run workflow، وتملا الموضوع والسكريبت والأبعاد.
