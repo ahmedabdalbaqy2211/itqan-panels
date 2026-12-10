@@ -1,0 +1,93 @@
+name: Refresh TikTok data
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout app repo
+        uses: actions/checkout@v4
+
+      - name: Checkout token state branch
+        uses: actions/checkout@v4
+        with:
+          ref: tiktok-state
+          path: state
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet cryptography
+
+      - name: Fetch data from TikTok API
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_TOKEN_KEY: ${{ secrets.TIKTOK_TOKEN_KEY }}
+          TIKTOK_TOKEN_FILE: state/tiktok_token.enc
+        run: python3 scripts/fetch_tiktok.py
+
+      - name: Save rotated token to state branch
+        if: always()
+        run: |
+          cd state
+          git config user.name "itqan-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tiktok_token.enc
+          if git diff --staged --quiet; then
+            echo "token unchanged"
+            exit 0
+          fi
+          git commit -m "state: rotate tiktok token $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            if git push origin HEAD:tiktok-state; then
+              echo "state pushed on attempt $i"
+              exit 0
+            fi
+            echo "state push rejected on attempt $i - rebasing on origin/tiktok-state"
+            git pull --rebase --autostash origin tiktok-state || true
+            sleep $((i * 3))
+          done
+          echo "state push failed after 4 attempts" >&2
+          exit 1
+
+      - name: Commit data file
+        if: always()
+        run: |
+          git config user.name "itqan-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/tiktok.json
+          if git diff --staged --quiet; then
+            echo "no data change"
+            exit 0
+          fi
+          git commit -m "data: refresh tiktok $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Other agents and workflows commit to main while this job runs, so a
+          # plain push is rejected ("remote contains work that you do not have
+          # locally"). Rebase onto origin/main and retry a few times before
+          # giving up.
+          for i in 1 2 3 4; do
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected on attempt $i - rebasing on origin/main"
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 3))
+          done
+          echo "push failed after 4 attempts" >&2
+          exit 1
