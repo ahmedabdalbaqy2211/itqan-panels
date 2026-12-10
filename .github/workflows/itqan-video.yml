@@ -12,6 +12,12 @@ on:
         description: "9:16 أو 16:9"
         default: "9:16"
         required: false
+      audio_file:
+        description: "مسار ملف صوت مسجّل (صوت أحمد) — لو موجود يتقدّم على أي TTS"
+        required: false
+      voice:
+        description: "اسم صوت TTS — يتقدّم على voice_name في config.toml"
+        required: false
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -47,8 +53,15 @@ jobs:
           SUBJECT: ${{ inputs.video_subject }}
           SCRIPT: ${{ inputs.video_script }}
           ASPECT: ${{ inputs.aspect }}
-          VOICE: ar-EG-ShakirNeural
+          VOICE: ${{ inputs.voice }}
+          AUDIO_FILE: ${{ inputs.audio_file }}
         run: |
+          AUDIO_ARG=""
+          if [ -n "$AUDIO_FILE" ]; then
+            AUDIO_ARG="--custom-audio-file $AUDIO_FILE"
+          elif [ -n "$VOICE" ]; then
+            AUDIO_ARG="--voice-name $VOICE"
+          fi
           python cli.py \
             --video-subject "$SUBJECT" \
             --video-script "$SCRIPT" \
@@ -57,7 +70,7 @@ jobs:
             --video-concat-mode random \
             --video-transition-mode fade-in \
             --subtitle-enabled \
-            --voice-name "$VOICE"
+            $AUDIO_ARG
       - uses: actions/upload-artifact@v4
         with:
           name: itqan-video
