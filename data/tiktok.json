@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-10T15:06:46Z",
+ "generated_at": "2026-12-10T16:08:53Z",
  "source": "tiktok-apis",
  "channel": {
   "id": "-000lSA6H1K8ah6wVpgkIlAufObtYS2jxmGW",
   "title": "إتقان | ITQAN",
   "handle": "itqan.finish",
   "created_at": null,
-  "avatar_url": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/f3fffcfe7ed0d991f1fa3a41d3cd3644~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=6442bbac&x-expires=1797087600&x-signature=XFiFjsNMQcUnsgWzNV4p%2Bd1jkDE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my2",
+  "avatar_url": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/f3fffcfe7ed0d991f1fa3a41d3cd3644~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=98a12934&x-expires=1797091200&x-signature=%2FdQSKHGctx2cwAl0hkoYXd%2Fn2uA%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my3",
   "profile_url": "https://www.tiktok.com/@itqan.finish",
   "followers": 29,
   "subscribers": 29,
   "following": 3,
   "likes": 44,
   "public_videos": 10,
-  "views": 1640
+  "views": 1641
  },
  "videos": [
   {
@@ -27,7 +27,7 @@
    "likes": 0,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oUBsArdCIfmECvFVktIAVcAc42gf03rVAAFEbD~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_6786875a&x-expires=1797001200&x-signature=F79n2Yefsx%2B%2FKkrZgdQlGAOYsmY%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oUBsArdCIfmECvFVktIAVcAc42gf03rVAAFEbD~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_60591768&x-expires=1797004800&x-signature=ITBbqLCcGU2ydoAPnuXykQ%2BzMW8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7716313694363241749?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -37,11 +37,11 @@
    "privacy": null,
    "publish_at": null,
    "duration": 61,
-   "views": 126,
+   "views": 127,
    "likes": 7,
    "comments": 0,
    "shares": 1,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/o0DYffAhEEyFi5AD73WERD9EIIM7oxAfAAHFAr~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_9ceb1856&x-expires=1797001200&x-signature=nqck8WonCIrYFd%2BpAGGUaklQzAw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/o0DYffAhEEyFi5AD73WERD9EIIM7oxAfAAHFAr~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_e92499f3&x-expires=1797004800&x-signature=ymzonO0IJiR6XojBFlWfMO3Ww%2Bw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7715194506412444980?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -55,7 +55,7 @@
    "likes": 5,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/owli3AazhhbAY3X60pEAAdPxAAQSidBAs6nCI~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_654b474b&x-expires=1797001200&x-signature=urdL%2B%2F%2FaHuH3kVLn%2F8eSaRyzsWE%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/owli3AazhhbAY3X60pEAAdPxAAQSidBAs6nCI~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_744a4460&x-expires=1797004800&x-signature=9Yj%2BCku%2F4FK%2FCGrf%2B7kQKP8gZOc%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&s=TIKTOK_FOR_DEVELOPER&sc=cover&biz_tag=tt_video",
    "url": "https://www.tiktok.com/@itqan.finish/video/7714864091034062087?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -69,7 +69,7 @@
    "likes": 8,
    "comments": 0,
    "shares": 1,
-   "cover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-i-photomode-sg/5fa043d58b1b43ba8e82003986e26144~tplv-photomode-image-cover:640:0:q70.webp?dr=17580&refresh_token=v3_8c8a8a9c&x-expires=1798210800&x-signature=Fh%2F%2BtTw0gM55QBd79APYUIW9X6E%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=my2&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-i-photomode-sg/5fa043d58b1b43ba8e82003986e26144~tplv-photomode-image-cover:640:0:q70.webp?dr=17580&refresh_token=v3_15489ec3&x-expires=1798214400&x-signature=x1N3a5BF4UDWOmj8bnAy5b%2FWjJg%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=my3&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7714419783256558856?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -83,7 +83,7 @@
    "likes": 1,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oAAoubRfDIARhN7kA6FApoVUzCfwrABEE1gFCD~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_448aaacb&x-expires=1797001200&x-signature=eiMbFYlPlxDPiv9iB936MoK8Qxw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0037/oAAoubRfDIARhN7kA6FApoVUzCfwrABEE1gFCD~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_ad7a4c02&x-expires=1797004800&x-signature=ecQ5eNEMb6vazr9Oqk45EmB%2F7qg%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7714025824114068756?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -97,7 +97,7 @@
    "likes": 7,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oAqeoLGUrEDnbQA5eWIIWDEAoApAPiAuFWe8LA~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_e4522a79&x-expires=1797001200&x-signature=NOryK2jA9e6kNGSO0YmhDEO4M2Q%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oAqeoLGUrEDnbQA5eWIIWDEAoApAPiAuFWe8LA~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_0f41dc36&x-expires=1797004800&x-signature=x9fcwp2Id8qDGw%2FAVLwPPu5ZnNw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7713347688095337735?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -111,7 +111,7 @@
    "likes": 3,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-i-photomode-sg/6288b37a0d3f43f5b0d9cf3e81633101~tplv-photomode-image-cover:640:0:q70.webp?dr=17580&refresh_token=v3_c660965e&x-expires=1798210800&x-signature=M3Af7amDj3DHCF%2F6FsFt2Gobe8Q%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=my2&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-i-photomode-sg/6288b37a0d3f43f5b0d9cf3e81633101~tplv-photomode-image-cover:640:0:q70.webp?dr=17580&refresh_token=v3_cbf8ea89&x-expires=1798214400&x-signature=HLRb2IkeRtoGF1o7qAw4%2BpZ5Ln0%3D&t=5897f7ec&ps=d5b8ac02&shp=d05b14bd&shcp=8aecc5ac&idc=my3&s=TIKTOK_FOR_DEVELOPER&biz_tag=tt_photomode&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7713584599062072594?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -125,7 +125,7 @@
    "likes": 2,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oIVAqBzwAoAIBAHrCpUFEhyCECefuAOK0gDmCn~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_376c7227&x-expires=1797001200&x-signature=ylOaYRSwKNhV0%2BdQnv4OYkCCDkk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&sc=cover&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oIVAqBzwAoAIBAHrCpUFEhyCECefuAOK0gDmCn~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_1ba468be&x-expires=1797004800&x-signature=7bkGkWg91OgId1CwrFToUrIIdzI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&s=TIKTOK_FOR_DEVELOPER&sc=cover&biz_tag=tt_video",
    "url": "https://www.tiktok.com/@itqan.finish/video/7713144943304297780?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -139,7 +139,7 @@
    "likes": 3,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/ocHvIcyp2DAfNyAbAZF0BVrAACggcCsCQgf0TE~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_a0ba9164&x-expires=1797001200&x-signature=Qt5CFsXTr%2B38tOFM0pcYb%2BMYyDg%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/ocHvIcyp2DAfNyAbAZF0BVrAACggcCsCQgf0TE~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_172b4a21&x-expires=1797004800&x-signature=OqFGLuVWS5GiSWzn2n3KJUDFv3U%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7712867342241369350?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -153,7 +153,7 @@
    "likes": 3,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oE05X8AWIEKLmaABH6rCQDfCCQh0UqAfgAvFAV~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_1d5537cb&x-expires=1797001200&x-signature=WxW6wphOWhZcAKZ6V6EMgQNrppQ%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oE05X8AWIEKLmaABH6rCQDfCCQh0UqAfgAvFAV~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_201c5788&x-expires=1797004800&x-signature=pSZlCIpj%2FHx4n3giWFuhiHoXgZ8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&s=TIKTOK_FOR_DEVELOPER&sc=cover&biz_tag=tt_video",
    "url": "https://www.tiktok.com/@itqan.finish/video/7712544066768096520?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -167,7 +167,7 @@
    "likes": 2,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0037/ocEernIA4DALyIPfANrtZDeUAxGYDEAQGAjWKM~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_8cb5e26a&x-expires=1797001200&x-signature=8ctXKdN%2B%2FxV2cdtwnhdgJrUSJ1Q%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/ocEernIA4DALyIPfANrtZDeUAxGYDEAQGAjWKM~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_00bd4973&x-expires=1797004800&x-signature=No0Qr0uY0HrryIhdL8NqvcaW7nU%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7711990705341598984?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -181,7 +181,7 @@
    "likes": 0,
    "comments": 0,
    "shares": 0,
-   "cover": "https://p19-common-sign.tiktokcdn.com/tos-alisg-p-0037/oMQQgkBI1iAlBErUbFk7CqEAMDrffvAvVACvAU~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_1d95d298&x-expires=1797001200&x-signature=Om4HMxgz0bcbY%2FXs%2BfnELx5U6uc%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/oMQQgkBI1iAlBErUbFk7CqEAMDrffvAvVACvAU~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_9c7a19d7&x-expires=1797004800&x-signature=QlMUJN0BddyCKOEG%2FEml2pKbStU%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7711935059330223368?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   },
   {
@@ -195,14 +195,14 @@
    "likes": 3,
    "comments": 0,
    "shares": 2,
-   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/o4KBCiANAlZfAxg4T1jvATKGlAEBIAgRBxIMiw~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_a89dab11&x-expires=1797001200&x-signature=PveFCxCHYFf%2FLUfBcbU%2FwM2zTxY%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my2&s=TIKTOK_FOR_DEVELOPER&sc=cover&biz_tag=tt_video",
+   "cover": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/o4KBCiANAlZfAxg4T1jvATKGlAEBIAgRBxIMiw~tplv-tiktokx-cropcenter-q:300:400:q70.webp?dr=14782&refresh_token=v3_563e7c5d&x-expires=1797004800&x-signature=ykxkvJIJPuI40rj77IEDHebhxq8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=my3&biz_tag=tt_video&s=TIKTOK_FOR_DEVELOPER&sc=cover",
    "url": "https://www.tiktok.com/@itqan.finish/video/7711887538545446145?utm_campaign=tt4d_open_api&utm_source=sbawa9uw4ttk1o289n"
   }
  ],
  "errors": [],
  "totals": {
   "videos": 13,
-  "views": 1640,
+  "views": 1641,
   "likes": 44,
   "comments": 0,
   "shares": 4
