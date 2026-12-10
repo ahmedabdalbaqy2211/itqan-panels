@@ -591,7 +591,7 @@ function renderChart(){
     data=agents().map(function(a){return {label:roleName(a.role),v:Number(a.open_todos)||0}});
     leg.innerHTML='<span><i style="background:#3E9C74"></i>مهام مفتوحة</span><span>المصدر: itqan_state.doc.agents[].open_todos</span>';
     $("#chartNote").textContent="عدد المهام المفتوحة لكل وكيل مسجل";
-    $("#chartTotal").textContent="الإجمالي "+nf(x.openTodos);
+    $("#chartTotal").textContent=S.ok?("الإجمالي "+nf(x.openTodos)):"—";
   }else{
     $("#chartTitle").textContent="أوامر منفذة يوميًا";
     var days=Object.keys(x.byDay).sort();
@@ -599,7 +599,7 @@ function renderChart(){
     leg.innerHTML='<span><i style="background:#D9B458"></i>أوامر</span><span>المصدر: itqan_commands · row_id=main</span>';
     var dd=S.daily&&S.daily.available?(' · ملخص اليوم: '+nf(S.daily.done)+' من '+nf(S.daily.total)+' منجزة، '+nf(S.daily.open)+' مفتوحة، '+nf(S.daily.late)+' متأخرة'):'';
     $("#chartNote").textContent="آخر "+nf(days.length)+" يوم فيه تنفيذ"+dd;
-    $("#chartTotal").textContent="الإجمالي "+nf(x.cmds);
+    $("#chartTotal").textContent=S.ok?("الإجمالي "+nf(x.cmds)):"—";
   }
   var max=Math.max.apply(null,data.map(function(d){return d.v}).concat([1]));
   box.innerHTML=data.map(function(d,i){
@@ -742,7 +742,7 @@ function renderOffices(){
           '<div class="ds">'+esc(h.job||"—")+'</div><div class="ds">'+roleName(h.from_role)+' ← '+roleName(h.to_role)+'</div>'+
           '<div class="ds num">'+hm(pdate(h.at))+' · '+dm(pdate(h.at))+'</div></div>';
       }).join(""):'<div style="color:var(--ink3);font-size:11px;font-weight:800">مفيش تسليم مسجل</div>')+'</div></div>';
-  $("#occBig").textContent=nf(busy.length)+" / "+nf(a.length);
+  $("#occBig").textContent=S.ok?(nf(busy.length)+" / "+nf(a.length)):"—";
   $("#occSub").textContent="مكتب مشغول من إجمالي المسجلين · المصدر agents[].status + open_todos";
   var max=Math.max.apply(null,a.map(function(r){return Number(r.open_todos)||0}).concat([1]));
   $("#occBars").innerHTML=a.map(function(r,i){
