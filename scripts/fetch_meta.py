@@ -372,6 +372,42 @@ def fetch_facebook(token, page_id, errors):
     }
 
 
+def export_fields(row, names):
+    return {k: row[k] for k in names.split() if k in row}
+
+
+def already_published(value, as_of):
+    try:
+        stamp = value.replace("Z", "+00:00")
+        if len(stamp) >= 5 and stamp[-5] in "+-" and stamp[-4:].isdigit():
+            stamp = stamp[:-2] + ":" + stamp[-2:]
+        return datetime.fromisoformat(stamp) <= datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
+def public_export(doc, platform):
+    d = export_fields(doc, "generated_at source connected")
+    if not d.get("connected"):
+        d["reason"] = "مفيش أرقام رسمية متاحة دلوقتي"
+    if platform == "instagram":
+        d["account"] = export_fields(doc.get("account", {}), "followers")
+        d["insights_daily"] = [export_fields(row, "date reach") for row in doc.get("insights_daily", [])]
+        d["media"] = [dict(export_fields(row, "caption timestamp likes comments views saved shares"),
+                           has_permalink=bool(row.get("permalink"))) for row in doc.get("media", [])
+                      if row.get("permalink") and already_published(row.get("timestamp"), doc["generated_at"])]
+    else:
+        d["page"] = export_fields(doc.get("page", {}), "followers")
+        d["insights_daily"] = [export_fields(row, "date page_media_view") for row in doc.get("insights_daily", [])
+                               if "page_media_view" in row]
+        d["posts"] = [export_fields(row, "message created_time likes comments shares views") for row in doc.get("posts", [])
+                      if row.get("permalink") and already_published(row.get("created_time"), doc["generated_at"])]
+        d["videos"] = [export_fields(row, "title created_time views") for row in doc.get("videos", [])
+                       if row.get("permalink") and row.get("published", True) is True
+                       and already_published(row.get("created_time"), doc["generated_at"])]
+    return d
+
+
 def main():
     errors = []
     page_token = os.environ.get("META_PAGE_TOKEN")
@@ -411,8 +447,8 @@ def main():
     if not fb_doc.get("connected") and fb_doc.get("reason") == "no credentials":
         fb_doc["reason"] = "META_PAGE_TOKEN missing"
 
-    write(OUT_IG, ig_doc)
-    write(OUT_FB, fb_doc)
+    write(OUT_IG, public_export(ig_doc, "instagram"))
+    write(OUT_FB, public_export(fb_doc, "facebook"))
 
     ok = bool(ig_doc.get("connected") or fb_doc.get("connected"))
     print("instagram connected=%s facebook connected=%s errors=%d"
