@@ -838,19 +838,21 @@ function paintChrome(){
 }
 function showLock(){
   var w=document.querySelector(".wrap");
-  var el=document.getElementById("lockBox");
-  if(!el){el=document.createElement("div");el.id="lockBox";el.className="lock";
-    el.innerHTML='<div class="li"><svg style="width:24px;height:24px"><use href="#i-lock"/></svg></div>'+
-      '<h2>الصفحة دي وراء تسجيل الدخول</h2>'+
-      '<p>الشكل بس هو اللي ظاهر للعامة. أرقام الوكلاء والمهام والتسليمات بتتقرأ من itqan_state وitqan_commands بجلستك بعد الدخول.</p>'+
-      '<button class="btn primary" id="lockGo" style="margin-top:14px">سجّل الدخول</button>';
+  var el=document.getElementById("pubBand");
+  if(!el){el=document.createElement("div");el.id="pubBand";
+    el.style.cssText="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:10px 13px;border:1px solid rgba(217,180,88,.35);background:rgba(217,180,88,.08);border-radius:12px;font-size:11.5px;font-weight:800;color:#F0E2BE";
+    el.innerHTML='<span>لوحة عامة: الشكل والتنقل شغالين، وكل رقم بيظهر «—» لحد ما تسجّل الدخول.</span>'+
+      '<button class="btn gold" id="pubGo" style="margin-inline-start:auto;padding:5px 11px;font-size:11px">سجّل الدخول</button>';
     w.insertBefore(el,w.firstChild)}
   el.classList.remove("hide");
-  $$(".page").forEach(function(p){p.classList.add("hide")});
-  var b=document.getElementById("lockGo"); if(b)b.onclick=openLogin;
+  var b=document.getElementById("pubGo");if(b)b.onclick=function(){beep("nav");openLogin()};
+  var q=document.getElementById("q");
+  if(q){q.disabled=true;q.placeholder="البحث شغال بعد تسجيل الدخول"}
 }
 function hideLock(){
-  var el=document.getElementById("lockBox"); if(el)el.classList.add("hide");
+  var el=document.getElementById("pubBand"); if(el)el.classList.add("hide");
+  var q=document.getElementById("q");
+  if(q){q.disabled=false;q.placeholder="ابحث في المهام والوكلاء…"}
   $$(".page").forEach(function(p){p.classList.remove("hide")});
 }
 function openLogin(){
@@ -913,14 +915,14 @@ function boot(){
   $("#lgGo").onclick=sendOtp;
   $("#lgEmail").onkeydown=function(e){if(e.key==="Enter")sendOtp()};
   $("#soundBtn").onclick=function(){S.sound=!S.sound;localStorage.setItem("itqan.sound",S.sound?"1":"0");paintSound();beep("nav");toast(S.sound?"الصوت شغال":"الصوت مقفول")};
-  $("#refreshBtn").onclick=function(){beep("nav");refreshData(true)};
+  $("#refreshBtn").onclick=function(){beep("nav");if(!(S.sess&&S.sess.access_token)){toast("سجّل الدخول الأول عشان تقرأ البيانات");openLogin();return}refreshData(true)};
   $("#q").oninput=function(){S.q=this.value.trim();renderAgents();renderTasks()};
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLogin()});
 
   var cameBack=catchHash();
   S.sess=loadSess();
   if(cameBack){toast("تم الدخول","ok")}
-  if(!S.sess){showLock();paintChrome();renderSources();return}
+  if(!S.sess){showLock();renderAll();paintChrome();return}
   if(S.sess.expires_at&&S.sess.expires_at<Date.now()+30000){
     refresh().catch(function(){}).then(function(){S.sess=loadSess();refreshData(false)});
   }else{refreshData(false)}
@@ -935,12 +937,12 @@ function refreshData(manual){
   if(manual)toast("بيحدّث…");
   return loadAll().then(function(){
     S.sess=loadSess();
-    if(!S.ok&&!S.sess){showLock();paintChrome();return}
+    if(!S.ok&&!S.sess){showLock();renderAll();paintChrome();return}
     hideLock();renderAll();
     if(manual)toast(S.ok?"اتحدّث":"مقدرتش أقرأ البيانات",S.ok?"ok":"err");
     beep(S.ok?"ok":"err");
   }).catch(function(e){
-    S.err=e&&e.message;showLock();paintChrome();
+    S.err=e&&e.message;if(!(S.sess&&S.sess.access_token)){showLock();renderAll();paintChrome();return}paintChrome();
     if(manual)toast("فشل: "+(e&&e.message||e),"err");
   });
 }
