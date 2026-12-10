@@ -59,6 +59,12 @@ text, n3 = re.subn(r'^gemini_api_key\s*=\s*""',
                    'gemini_api_key = "%s"' % gemini, text, count=1, flags=re.M)
 text, n4 = re.subn(r'^gemini_model_name\s*=\s*""',
                    'gemini_model_name = "%s"' % chosen, text, count=1, flags=re.M)
+voice = os.environ.get("ITQAN_VOICE_NAME", "").strip()
+if voice:
+    text, n5 = re.subn(r'^#?\s*voice_name\s*=\s*".*?"',
+                       'voice_name = "%s"' % voice, text, count=1, flags=re.M)
+    if n5 != 1:
+        sys.exit("voice_name replacement failed")
 if (n1, n2, n3, n4) != (1, 1, 1, 1):
     sys.exit("field replacement failed: %d %d %d %d" % (n1, n2, n3, n4))
 assert re.search(r"^api_key\s*=\s*\"\"", text, flags=re.M), "app api_key was touched"
