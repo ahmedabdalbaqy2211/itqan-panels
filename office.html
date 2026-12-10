@@ -155,14 +155,14 @@ main{display:grid;grid-template-columns:1fr 330px;gap:0;align-items:stretch;min-
 
 <main>
   <div id="stage">
-    <svg id="scene" viewBox="0 0 1580 950" preserveAspectRatio="xMidYMid meet" aria-label="مقر إتقان">
+    <svg id="scene" viewBox="0 0 1580 1080" preserveAspectRatio="xMidYMid meet" aria-label="مقر إتقان">
       <defs>
         <radialGradient id="floorGlow" cx="50%" cy="45%" r="60%">
           <stop offset="0%" stop-color="#16294a" stop-opacity=".85"/>
           <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <rect x="0" y="0" width="1500" height="950" fill="url(#floorGlow)"/>
+      <rect x="0" y="0" width="1580" height="1080" fill="url(#floorGlow)"/>
       <g id="grid"></g>
       <g id="leads"></g>
       <g id="envLayer">
@@ -235,11 +235,11 @@ function stLabel(st){
 var COLS=4;
 function iso(i){
   var c=i%COLS, r=Math.floor(i/COLS);
-  return {x: 790 + (c-r)*222, y: 165 + (c+r)*140, c:c, r:r};
+  return {x: 220 + c*360, y: 250 + r*330, c:c, r:r};
 }
 function deskSVG(a,i){
   var p=iso(i), cls=stClass(a.status);
-  return '<g class="desk st-'+cls+'" data-i="'+i+'" transform="translate('+p.x+','+p.y+') scale(1.26)">'+
+  return '<g class="desk st-'+cls+'" data-i="'+i+'" transform="translate('+p.x+','+p.y+') scale(1.35)">'+
     '<ellipse class="shadow" cx="0" cy="46" rx="92" ry="32"/>'+
     '<ellipse class="ring" cx="0" cy="18" rx="78" ry="30"/>'+
     '<g class="table">'+
