@@ -75,7 +75,7 @@ a{color:var(--gold);text-decoration:none}
   padding:10px 22px;background:rgba(11,16,13,.86);backdrop-filter:blur(14px) saturate(1.1);
   border-bottom:1px solid var(--line);
 }
-.search{display:flex;align-items:center;gap:8px;background:#101915;border:1px solid var(--line);border-radius:10px;padding:7px 11px;min-width:190px;flex:0 1 340px;color:var(--ink3);font-size:12px}
+.search{display:flex;align-items:center;gap:8px;background:#101915;border:1px solid var(--line);border-radius:10px;padding:7px 11px;min-width:160px;flex:1 1 320px;max-width:460px;color:var(--ink3);font-size:12px}
 .search input{background:none;border:0;outline:0;color:var(--ink);font-family:inherit;font-size:12px;width:100%}
 .search input::placeholder{color:var(--ink3)}
 .tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
@@ -113,7 +113,7 @@ a{color:var(--gold);text-decoration:none}
 }
 .card:hover{border-color:var(--line2);transform:translateY(-2px)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.card .ch{display:flex;align-items:center;gap:8px;padding:13px 15px 0}
+.card .ch{display:flex;align-items:center;gap:8px;padding:13px 15px 0;flex-wrap:wrap}
 .card .ch h3{font-size:12.5px;font-weight:900;color:var(--ink)}
 .card .ch .more{margin-inline-start:auto;color:var(--ink3);font-size:15px;line-height:1;background:none;border:0}
 .card .cb{padding:11px 15px 15px}
@@ -122,7 +122,7 @@ a{color:var(--gold);text-decoration:none}
 .kpi .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#18231D;border:1px solid var(--line2);color:var(--mint)}
 .kpi .kv{font-size:27px;font-weight:900;letter-spacing:-1px;margin-top:9px;line-height:1.1}
 .kpi .kv small{font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:0;margin-inline-start:4px}
-.kpi .kf{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10.5px;color:var(--ink3);font-weight:700}
+.kpi .kf{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10.5px;color:var(--ink3);font-weight:700;flex-wrap:wrap}
 .delta{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:900}
 .delta.up{background:var(--mintsoft);color:var(--mint)}
 .delta.dn{background:var(--redsoft);color:var(--red)}
@@ -254,7 +254,10 @@ a{color:var(--gold);text-decoration:none}
   .brand .bt,.brand .bs{display:none}
   .nav{flex-direction:row;gap:4px;overflow-x:auto;flex:1}
   .nav .grp{display:none}
-  .nav a{padding:7px 10px;white-space:nowrap;font-size:11.5px}
+  .nav a{padding:6px 9px;white-space:nowrap;font-size:11px;flex:0 0 auto}
+  .nav a .badge{display:none}
+  .nav{scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
   .nav a.on::after{inset-inline-start:auto;inset-inline-end:0;inset-inline-start:0;top:auto;bottom:-1px;left:8px;right:8px;width:auto;height:2px}
   .who{display:none}
   .topbar{padding:8px 12px;flex-wrap:wrap;gap:8px}
@@ -264,6 +267,10 @@ a{color:var(--gold);text-decoration:none}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi .kv{font-size:22px}
   .bars{height:160px;gap:8px}
+  .card .ch{padding:11px 12px 0}
+  .card .ch h3{font-size:11.5px}
+  .tabs{padding:2px}
+  .tabs button{padding:4px 8px;font-size:10.5px}
   .board{grid-template-columns:1fr}
   .desks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .donut{flex-direction:column;align-items:flex-start}
@@ -357,6 +364,11 @@ a{color:var(--gold);text-decoration:none}
         <div class="card" style="--d:300ms">
           <div class="ch"><h3>خط الإنتاج الحالي</h3><span class="src" id="pipeSrc">handoffs</span></div>
           <div class="cb"><div class="filters" id="pipelineMini"></div></div>
+        </div>
+        <div class="card" style="--d:360ms;margin-top:14px">
+          <div class="ch"><h3>آخر التنفيذ</h3><span class="src">itqan_commands · row_id=main</span>
+            <button class="more" id="allLog" title="السجل الكامل">‹</button></div>
+          <div class="cb" id="recentBox" style="display:flex;flex-direction:column;gap:7px"></div>
         </div>
       </section>
       <section class="page" id="p-agents">
@@ -752,6 +764,18 @@ function renderLog(){
         '<td class="num">'+dur(cmdDur(r))+'</td><td style="font-size:10.5px;color:var(--ink3)">'+esc(String(r.result||"—").slice(0,60))+'</td></tr>';
     }).join("");
 }
+function renderRecent(){
+  var box=$("#recentBox");if(!box)return;
+  var rows=S.cmds.slice(0,6);
+  if(!rows.length){box.innerHTML='<div style="color:var(--ink3);font-size:11.5px;font-weight:800">مفيش أوامر مسجلة في itqan_commands</div>';return}
+  box.innerHTML=rows.map(function(r,i){
+    var st=r.status==="completed"?'<span class="st ok">منجز</span>':(r.status==="failed"?'<span class="st fail">فشل</span>':'<span class="st wait">مهلة</span>');
+    return '<div style="display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:#121B16;animation:cardIn .35s both;animation-delay:'+(i*40)+'ms">'+
+      st+'<span style="color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">'+esc(String(taskTitle(r)).slice(0,64))+'</span>'+
+      '<span style="color:var(--ink3);font-size:10px;white-space:nowrap" class="num">'+hm(pdate(r.created_at))+' · '+dur(cmdDur(r))+'</span></div>';
+  }).join("");
+  var b=$("#allLog");if(b)b.onclick=function(){beep("nav");showPage("log")};
+}
 function renderSources(){
   var x=m();
   var rows=[
@@ -861,7 +885,7 @@ function showPage(name){
 }
 function renderAll(){
   renderKpis();renderChart();renderDonut();renderTimer();renderPipeline("#pipelineMini");
-  renderAgents();renderTasks();renderOffices();renderLog();renderSources();paintChrome();
+  renderAgents();renderTasks();renderOffices();renderLog();renderRecent();renderSources();paintChrome();
 }
 
 /* ---------- boot ---------- */
