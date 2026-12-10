@@ -212,8 +212,8 @@
     function newest(list) {
       return list.slice().sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); });
     }
-    var pub = newest(vids.filter(function (v) { return v.privacy === 'public'; }));
-    var hid = newest(vids.filter(function (v) { return v.privacy !== 'public'; })).slice(0, 5);
+    var pub = newest(vids.filter(function (v) { return data.public_only || v.privacy === 'public'; }));
+    var hid = newest(vids.filter(function (v) { return !data.public_only && v.privacy !== 'public'; })).slice(0, 5);
     function rowOf(v) {
       return '<tr><td class="title">' + esc(v.title) + '</td><td>' + arDate(v.published_at) + '</td><td class="num">' + n(v.views) + '</td></tr>';
     }
