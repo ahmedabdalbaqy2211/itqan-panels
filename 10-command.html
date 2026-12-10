@@ -255,46 +255,72 @@ function ttTable(tt){
    +'</tbody></table>';
 }
 var IDEAS=[{k:'دهانك بيقشر؟',re:/دهانك بيقشر/},{k:'كام إسبوت محتاجة أوضتك؟',re:/إسبوت/},{k:'درجة حرارة اللون',re:/درجة حرارة اللون/}];
+function igShape(ig){
+  if(!ig) return null;
+  return {gen:ig.generated_at,acc:ig.account||{},vids:(ig.media||[]).map(function(m){
+    return {raw:(m.caption||''),title:short(m.caption||'',58),views:(m.views!=null?m.views:null),likes:(m.likes!=null?m.likes:null),saves:(m.saved!=null?m.saved:null),at:m.timestamp};
+  })};
+}
+function fbShape(fb){
+  if(!fb) return null;
+  return {gen:fb.generated_at,acc:fb.page||{},vids:(fb.videos||[]).map(function(v){
+    return {raw:(v.title||''),title:short(v.title||'',58),views:(v.views!=null?v.views:null),at:v.created_time};
+  })};
+}
+function pickTop(list){var c=(list||[]).filter(function(x){return x&&x.views!=null});c.sort(function(a,b){return b.views-a.views});return c[0]||null}
 function best4(ch,vids,tt){
   var pub=(vids||[]).filter(function(v){return v.privacy==='public'});
   var sorted=pub.slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
   var best=sorted[0];
+  var IG=(window.META&&META.ig)?igShape(META.ig):null;
+  var FB=(window.META&&META.fb)?fbShape(META.fb):null;
   if(!best) return '<div class="t">الدرس</div><div class="a">مفيش فيديو منشور بأرقام لحد دلوقتي.</div>';
-  var share=ch.views?Math.round(best.views/ch.views*100):null;
   var tv=tt?tt.vids.slice().sort(function(a,b){return b.views-a.views}):[];
-  var ttBest=tv[0];
-  var ttShare=(ttBest&&tt.views)?Math.round(ttBest.views/tt.views*100):null;
+  var ttTop=tv[0]||null;
+  var igTop=IG?pickTop(IG.vids):null;
+  var cand=[{p:'يوتيوب',v:best.views,ex:n(best.likes)+' لايك',t:best.title}];
+  if(ttTop) cand.push({p:'تيك توك',v:ttTop.views,ex:n(ttTop.likes)+' لايك',t:ttTop.title});
+  if(igTop) cand.push({p:'إنستجرام',v:igTop.views,ex:n(igTop.likes)+' لايك و'+n(igTop.saves)+' حفظ',t:igTop.title});
+  cand.sort(function(a,b){return b.v-a.v});
+  var top=cand[0];
   function ytOf(re){return sorted.filter(function(v){return re.test(v.title)})[0]}
   function ttOf(re){return tv.filter(function(v){return re.test(v.title)})[0]}
-  var cmp='',rows=[],maxGap=null,featured=null;
+  function igOf(re){return IG?IG.vids.filter(function(v){return re.test(v.raw)})[0]:null}
+  function fbOf(re){return FB?FB.vids.filter(function(v){return re.test(v.raw)})[0]:null}
+  var rows=[],maxGap=null,featured=null;
   IDEAS.forEach(function(idea){
-    var y=ytOf(idea.re), t=ttOf(idea.re);
-    rows.push({k:idea.k,y:y?y.views:null,t:t?t.views:null});
-    if(y&&t&&y.views>0&&t.views>0){
-      var gap=Math.max(y.views,t.views)/Math.min(y.views,t.views);
-      if(!maxGap||gap>maxGap){maxGap=gap;featured={k:idea.k,y:y,t:t};}
-    }
+    var y=ytOf(idea.re),t=ttOf(idea.re),i=igOf(idea.re),f=fbOf(idea.re);
+    rows.push({k:idea.k,y:y?y.views:null,t:t?t.views:null,i:(i&&i.views!=null)?i.views:null,iHas:!!i,fHas:!!f});
+    if(y&&t&&y.views>0&&t.views>0){var gap=Math.max(y.views,t.views)/Math.min(y.views,t.views);if(!maxGap||gap>maxGap){maxGap=gap;featured={k:idea.k,y:y,t:t,i:(i&&i.views!=null)?i:null};}}
   });
-  if(tt) cmp='<table class="cmp"><thead><tr><th>نفس الفكرة</th><th>يوتيوب</th><th>تيك توك</th></tr></thead><tbody>'
+  function cellTxt(v,has){if(v!=null)return n(v);return has?'مفيش رقم':'مش منشور'}
+  var cmp='<table class="cmp"><thead><tr><th>نفس الفكرة</th><th>يوتيوب</th><th>تيك توك</th><th>إنستجرام</th><th>فيسبوك</th></tr></thead><tbody>'
    +rows.map(function(r){
-      var yw=(r.y!==null&&r.t!==null&&r.y>r.t), tw=(r.y!==null&&r.t!==null&&r.t>r.y);
-      return '<tr><td>'+esc(r.k)+'</td><td class="n'+(yw?' win':'')+'">'+(r.y===null?'—':n(r.y))+'</td><td class="n'+(tw?' win':'')+'">'+(r.t===null?'—':n(r.t))+'</td></tr>';
+      var vals=[r.y,r.t,r.i].filter(function(v){return v!=null});
+      var mx=vals.length>1?Math.max.apply(null,vals):null;
+      function cls(v){return (mx!==null&&v===mx)?' win':''}
+      return '<tr><td>'+esc(r.k)+'</td><td class="n'+cls(r.y)+'">'+cellTxt(r.y,true)+'</td><td class="n'+cls(r.t)+'">'+cellTxt(r.t,true)+'</td><td class="n'+cls(r.i)+'">'+cellTxt(r.i,r.iHas)+'</td><td class="n">'+cellTxt(null,r.fHas)+'</td></tr>';
     }).join('')+'</tbody></table>';
   var ideaLine='';
   if(featured){
-    var hi=(featured.t.views>featured.y.views)?'تيك توك':'يوتيوب';
-    var lo=(featured.t.views>featured.y.views)?'يوتيوب':'تيك توك';
-    var hiV=(featured.t.views>featured.y.views)?featured.t.views:featured.y.views;
-    var loV=(featured.t.views>featured.y.views)?featured.y.views:featured.t.views;
-    ideaLine='<div class="b idea">الفكرة دي: «'+esc(featured.k)+'» بتشتغل على '+hi+' ('+n(hiV)+' مشاهدة) وبتسكت على '+lo+' ('+n(loV)+') — ننقلها على '+hi+'، مش ندفنها.</div>';
+    var pool=[{p:'يوتيوب',v:featured.y.views},{p:'تيك توك',v:featured.t.views}];
+    if(featured.i) pool.push({p:'إنستجرام',v:featured.i.views});
+    var mxn=Math.max.apply(null,pool.map(function(x){return x.v}));
+    var works=pool.filter(function(x){return x.v>=mxn*0.4});
+    works.sort(function(a,b){return b.v-a.v});
+    var silent=pool.filter(function(x){return x.v<mxn*0.1});
+    if(!silent.length){silent=pool.filter(function(x){return x.v===Math.min.apply(null,pool.map(function(q){return q.v}))}).slice(0,1);}
+    var wtxt=works.map(function(x){return x.p+' ('+n(x.v)+' مشاهدة)'}).join(' و');
+    var stxt=silent.map(function(x){return x.p+' ('+n(x.v)+')'}).join(' و');
+    ideaLine='<div class="b idea">الفكرة دي: «'+esc(featured.k)+'» بتشتغل على '+wtxt+' وبتسكت على '+stxt+' — ننقلها '+(works.length>1?'للمنصتين':'للمنصة')+' دي، مش ندفنها.</div>';
   }
+  var second=cand[1]?('بعده '+cand[1].p+' '+n(cand[1].v)):'';
   return '<div class="t">الدرس — أحسن حاجة في الأربع منصات</div>'
-   +'<div class="a">أعلى رقم في المنصتين: يوتيوب — <b>'+esc(best.title)+'</b> · '+n(best.views)+' مشاهدة'+(share!==null?' ('+n(share)+'٪ من مشاهدات القناة)':'')
-   +(ttBest?'. على تيك توك أعلى فيديو '+n(ttBest.views)+' من '+n(tt.views)+(ttShare!==null?' ('+n(ttShare)+'٪)':''):'')+'.</div>'
+   +'<div class="a">أعلى رقم في المنصات الأربعة: <b>'+top.p+'</b> — '+esc(top.t)+' · '+n(top.v)+' مشاهدة ('+top.ex+').'+(second?(' '+second+(cand[2]?(' و'+cand[2].p+' '+n(cand[2].v)):'')+'.'):'')+'</div>'
    +cmp
-   +'<div class="b">نكرره: زاوية «'+esc(best.title)+'» بفيديو جديد — دي أعلى حاجة عندك في المنصتين.</div>'
+   +'<div class="b">نكرره: فكرة «'+esc(top.t)+'» — أعلى رقم عندك على '+top.p+' ('+n(top.v)+')'+(top.p!=='يوتيوب'&&best?'، ونفس الفكرة على يوتيوب جابت '+n(best.views):'')+'.</div>'
    +ideaLine
-   +'<span class="src">الحكم ده بين يوتيوب وتيك توك بس. إنستجرام وفيسبوك موصولين بالـAPI وأرقامهم في كروتهم فوق، بس مش داخلين في المقارنة دي.</span>';
+   +'<span class="src">الأرقام من أربع منصات موصولة بالـAPI الرسمي: يوتيوب، تيك توك، إنستجرام، فيسبوك. فيسبوك الفيديوهات منشورة عليه بس إحصاءاته مقفولة تحت ١٠٠ متابع، فخانته بتقول «مفيش رقم» — مش صفر ومش تقدير.</span>';
 }
 function paint(yt,tt){
   var ch=(yt&&yt.channel)||{}, vids=(yt&&yt.videos)||[], daily=((yt&&yt.analytics_daily)||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
