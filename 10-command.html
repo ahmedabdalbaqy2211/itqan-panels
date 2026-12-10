@@ -39,7 +39,7 @@ h1{margin:0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
 .spark svg{display:block;width:100%;height:38px}
 .best{font-size:11.5px;color:var(--tx2);line-height:1.6;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
 .best4{margin-top:14px;border:1px solid rgba(227,194,110,.45);background:linear-gradient(160deg,rgba(227,194,110,.10),rgba(11,23,48,.6));border-radius:16px;padding:13px 16px}
-.sparkph{margin:12px 0 4px;height:46px;border:1px dashed rgba(227,194,110,.28);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tx2)}
+.sparkph{margin:12px 0 4px;height:46px;border:1px dashed rgba(227,194,110,.28);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tx2);text-align:center;padding:0 6px}
 .lr{display:flex;gap:7px;align-items:flex-start;margin-top:6px;font-size:11.5px;line-height:1.6}
 .lr .k{flex:0 0 auto;font-weight:900;font-size:10px;border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-top:2px}
 .lr .k.on{color:var(--gold)}
@@ -47,15 +47,22 @@ h1{margin:0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
 .lr .k.do{color:var(--gold)}
 .lr .v{color:var(--tx2)}
 .lr .v b{color:var(--tx)}
+.pc .src{display:block;font-size:10px;color:var(--tx2);margin-top:9px;line-height:1.55;border-top:1px solid rgba(255,255,255,.07);padding-top:6px}
 .best4 .t{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.2px;margin-bottom:6px}
 .best4 .a{font-size:14px;line-height:1.8}
 .best4 .a b{font-weight:900}
 .best4 .b{font-size:13.5px;font-weight:800;color:var(--gold);line-height:1.8;margin-top:5px}
+.best4 .b.idea{color:var(--tx);border-inline-start:2px solid var(--gold);padding-inline-start:10px}
 .best4 .src{display:block;font-size:11px;color:var(--tx2);margin-top:6px}
+.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:12.5px}
+.cmp th{font-size:11px;color:var(--tx2);font-weight:700;text-align:right;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.10)}
+.cmp td{text-align:right;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--tx2)}
+.cmp td.n{color:var(--tx);font-weight:900;font-size:14px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.cmp td.n.win{color:var(--gold)}
+.cmp tr:last-child td{border-bottom:0}
 .best .lbl{display:block;font-size:10.5px}
 .best .bviews{display:block;white-space:nowrap;overflow:visible;margin-top:2px;color:var(--tx2)}
 .best b{display:block;color:var(--tx);font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.do{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--gold);line-height:1.6}
 .offrow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--tx2);font-weight:700}
 .pc button{margin:0;background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;align-self:flex-start}
 .smsg{display:none;width:100%;color:var(--tx2);font-size:11.5px;margin-top:6px}
@@ -104,6 +111,9 @@ tr:last-child td{border-bottom:0}
 
   <h2 id="vh">كل الفيديوهات المنشورة — يوتيوب</h2>
   <div class="tbl" id="vids"><div class="empty">جارٍ التحميل…</div></div>
+
+  <h2 id="tth">فيديوهات تيك توك</h2>
+  <div class="tbl" id="ttv"><div class="empty">جارٍ التحميل…</div></div>
 </div>
 </div>
 <script>
@@ -112,6 +122,7 @@ var nf=new Intl.NumberFormat('ar-EG');
 function n(v){return nf.format(Number(v)||0)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function d(iso){var x=new Date(iso);return isNaN(x)?'—':x.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}
+function hh(iso){var x=new Date(iso);return isNaN(x)?'—':x.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}
 var td=document.getElementById('today');
 if(td) td.textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
@@ -123,6 +134,13 @@ function offCard(nm){
    +'<div class="lr"><span class="k on">شغال</span><span class="v">مفيش — المنصة مش موصولة</span></div>'
    +'<div class="lr"><span class="k dead">ميت</span><span class="v">كل حاجة: مفيش أرقام بتدخل القرار</span></div>'
    +'<div class="lr"><span class="k do">نعمل إيه</span><span class="v">وصّلها بالـAPI الرسمي عشان أرقامها تتحسب.</span></div></div>';
+}
+function nodataCard(nm,why){
+  return '<div class="pc off"><div class="top"><span class="nm">'+nm+'</span><span class="chip off">مفيش بيانات</span></div>'
+   +'<div class="sparkph">'+why+'</div>'
+   +'<div class="lr"><span class="k on">شغال</span><span class="v">مفيش أرقام على الصفحة لحد ما الـAPI يرجع بملف</span></div>'
+   +'<div class="lr"><span class="k dead">ميت</span><span class="v">الصفحة من غير أرقام = مفيش قرار</span></div>'
+   +'<div class="lr"><span class="k do">نعمل إيه</span><span class="v">نشغّل سحب الـAPI وملفه ينزل الريبو، والكارت يتعبى لوحده.</span></div></div>';
 }
 function spark(daily){
   var pts=daily.slice(-14).map(function(x){return Number(x.views)||0});
@@ -137,7 +155,7 @@ function spark(daily){
    +'<path d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>'
    +'</svg></div>';
 }
-function ytCard(ch,vids,daily){
+function ytCard(ch,vids,daily,st){
   var l7=daily.slice(-7).reduce(function(a,x){return a+(x.views||0)},0);
   var p7=daily.slice(-14,-7).reduce(function(a,x){return a+(x.views||0)},0);
   var chg=p7>0?Math.round((l7-p7)/p7*100):null;
@@ -170,7 +188,46 @@ function ytCard(ch,vids,daily){
    +'<div class="best"><span class="lbl">أحسن فيديو</span><b>'+(best?esc(best.title):'—')+'</b>'+(best?'<span class="bviews">'+n(best.views)+' مشاهدة</span>':'')+'</div>'
    +'<div class="lr"><span class="k on">شغال</span><span class="v">'+live+'</span></div>'
    +'<div class="lr"><span class="k dead">ميت</span><span class="v">'+dead+'</span></div>'
-   +'<div class="lr"><span class="k do">نعمل إيه</span><span class="v">'+act+'</span></div></div>';
+   +'<div class="lr"><span class="k do">نعمل إيه</span><span class="v">'+act+'</span></div>'
+   +'<span class="src">مصدر: YouTube Data + Analytics API · آخر سحب '+hh(st)+'</span></div>';
+}
+/* تيك توك: كل رقم على الكارت جاي من data/tiktok.json اللي بيسحبه سحب الـAPI */
+function ttShape(tt){
+  var ch=tt.channel||{}, to=tt.totals||{};
+  var vids=(tt.videos||[]).map(function(v){
+    return {title:v.title||v.video_description||'',views:Number(v.views||v.view_count||0),likes:Number(v.likes||v.like_count||0),
+            comments:Number(v.comments||v.comment_count||0),shares:Number(v.shares||v.share_count||0),
+            dur:v.duration||0,at:v.published_at||v.create_time,privacy:v.privacy||'public'};
+  });
+  function pick(a,b,c){return a!=null?a:(b!=null?b:c)}
+  return {gen:tt.generated_at||tt.fetched_at||tt.updated_at,ch:ch,to:to,vids:vids,
+          followers:pick(tt.followers,ch.followers,ch.subscribers),
+          likes:pick(tt.likes,ch.likes,to.likes),
+          pubvids:pick(tt.public_videos,ch.public_videos,ch.video_count),
+          views:pick(tt.views,to.views,ch.views)};
+}
+function ttCard(tt){
+  if(!tt) return nodataCard('تيك توك','مفيش ملف أرقام من الـAPI لسه — مفيش أرقام على الصفحة');
+  var s=tt.vids.slice().sort(function(a,b){return b.views-a.views});
+  var best=s[0];
+  if(!best) return nodataCard('تيك توك','ملف الـAPI وصل بس من غير فيديوهات');
+  var share=tt.views?Math.round(best.views/tt.views*100):null;
+  var avg=tt.vids.length?Math.round(tt.views/tt.vids.length):0;
+  var cm=tt.vids.reduce(function(a,v){return a+v.comments},0);
+  var sh=tt.vids.reduce(function(a,v){return a+v.shares},0);
+  return '<div class="pc"><div class="top"><span class="nm">تيك توك</span><span class="chip on">موصولة</span></div>'
+   +'<div class="mets">'
+   +'<div class="met"><span>المتابعين</span><b>'+n(tt.followers)+'</b></div>'
+   +'<div class="met"><span>إجمالي المشاهدات</span><b>'+n(tt.views)+'</b></div>'
+   +'<div class="met"><span>لايكات</span><b>'+n(tt.likes)+'</b></div>'
+   +'<div class="met"><span>فيديوهات</span><b>'+n(tt.pubvids)+'</b></div>'
+   +'</div>'
+   +'<div class="sparkph">مفيش منحنى — الـAPI مبيرجعش مشاهدات يومية</div>'
+   +'<div class="best"><span class="lbl">أحسن فيديو</span><b>'+esc(best.title||'—')+'</b><span class="bviews">'+n(best.views)+' مشاهدة · '+n(best.likes)+' لايك</span></div>'
+   +'<div class="lr"><span class="k on">شغال</span><span class="v">«'+esc(best.title||'—')+'» شايل <b>'+n(best.views)+'</b> من '+n(tt.views)+(share!==null?' ('+n(share)+'٪)':'')+' — متوسط الفيديو '+n(avg)+'</span></div>'
+   +'<div class="lr"><span class="k dead">ميت</span><span class="v">'+n(tt.vids.length)+' فيديو جابوا <b>'+n(cm)+' تعليق</b> و'+n(sh)+' شير — مفيش تفاعل بيكبّر الفيديو</span></div>'
+   +'<div class="lr"><span class="k do">نعمل إيه</span><span class="v">كرر زاوية «'+esc(best.title||'—')+'» ('+n(best.views)+') وخلي الفيديو الجاي يقفل بسؤال مباشر — التعليقات '+n(cm)+'.</span></div>'
+   +'<span class="src">مصدر: TikTok API (video/list) · آخر سحب '+hh(tt.gen)+' · الـAPI رجّع '+n(tt.vids.length)+' فيديو وعدّاد الحساب '+n(tt.pubvids)+'</span></div>';
 }
 function vidsTable(vids){
   var list=(vids||[]).filter(function(v){return v.privacy==='public'}).slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
@@ -180,35 +237,77 @@ function vidsTable(vids){
    +list.map(function(v,i){return '<tr><td class="t'+(i===0?' top':'')+'">'+esc(v.title)+(v.views===maxv?'<span class="badge">أعلى رقم</span>':'')+'</td><td>'+d(v.published_at)+'</td><td class="num">'+n(v.views)+'</td><td class="num">'+n(v.likes)+'</td></tr>'}).join('')
    +'</tbody></table>';
 }
-function best4(ch,vids){
+function ttTable(tt){
+  if(!tt||!tt.vids.length) return '<div class="empty">مفيش ملف أرقام من الـAPI لسه.</div>';
+  var list=tt.vids.slice().sort(function(a,b){return b.views-a.views});
+  var maxv=list[0].views;
+  return '<table><thead><tr><th>الفيديو</th><th>التاريخ</th><th>مشاهدات</th><th>لايكات</th></tr></thead><tbody>'
+   +list.map(function(v,i){return '<tr><td class="t'+(i===0?' top':'')+'">'+esc(v.title||'—')+(v.views===maxv?'<span class="badge">أعلى رقم</span>':'')+'</td><td>'+d(v.at)+'</td><td class="num">'+n(v.views)+'</td><td class="num">'+n(v.likes)+'</td></tr>'}).join('')
+   +'</tbody></table>';
+}
+var IDEAS=[{k:'دهانك بيقشر؟',re:/دهانك بيقشر/},{k:'كام إسبوت محتاجة أوضتك؟',re:/إسبوت/},{k:'درجة حرارة اللون',re:/درجة حرارة اللون/}];
+function best4(ch,vids,tt){
   var pub=(vids||[]).filter(function(v){return v.privacy==='public'});
   var sorted=pub.slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
-  var best=sorted[0], worst=sorted.length>1?sorted[sorted.length-1]:null;
+  var best=sorted[0];
   if(!best) return '<div class="t">الدرس</div><div class="a">مفيش فيديو منشور بأرقام لحد دلوقتي.</div>';
   var share=ch.views?Math.round(best.views/ch.views*100):null;
+  var tv=tt?tt.vids.slice().sort(function(a,b){return b.views-a.views}):[];
+  var ttBest=tv[0];
+  var ttShare=(ttBest&&tt.views)?Math.round(ttBest.views/tt.views*100):null;
+  function ytOf(re){return sorted.filter(function(v){return re.test(v.title)})[0]}
+  function ttOf(re){return tv.filter(function(v){return re.test(v.title)})[0]}
+  var cmp='',rows=[],maxGap=null,featured=null;
+  IDEAS.forEach(function(idea){
+    var y=ytOf(idea.re), t=ttOf(idea.re);
+    rows.push({k:idea.k,y:y?y.views:null,t:t?t.views:null});
+    if(y&&t&&y.views>0&&t.views>0){
+      var gap=Math.max(y.views,t.views)/Math.min(y.views,t.views);
+      if(!maxGap||gap>maxGap){maxGap=gap;featured={k:idea.k,y:y,t:t};}
+    }
+  });
+  if(tt) cmp='<table class="cmp"><thead><tr><th>نفس الفكرة</th><th>يوتيوب</th><th>تيك توك</th></tr></thead><tbody>'
+   +rows.map(function(r){
+      var yw=(r.y!==null&&r.t!==null&&r.y>r.t), tw=(r.y!==null&&r.t!==null&&r.t>r.y);
+      return '<tr><td>'+esc(r.k)+'</td><td class="n'+(yw?' win':'')+'">'+(r.y===null?'—':n(r.y))+'</td><td class="n'+(tw?' win':'')+'">'+(r.t===null?'—':n(r.t))+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  var ideaLine='';
+  if(featured){
+    var hi=(featured.t.views>featured.y.views)?'تيك توك':'يوتيوب';
+    var lo=(featured.t.views>featured.y.views)?'يوتيوب':'تيك توك';
+    var hiV=(featured.t.views>featured.y.views)?featured.t.views:featured.y.views;
+    var loV=(featured.t.views>featured.y.views)?featured.y.views:featured.t.views;
+    ideaLine='<div class="b idea">الفكرة دي: «'+esc(featured.k)+'» بتشتغل على '+hi+' ('+n(hiV)+' مشاهدة) وبتسكت على '+lo+' ('+n(loV)+') — ننقلها على '+hi+'، مش ندفنها.</div>';
+  }
   return '<div class="t">الدرس — أحسن حاجة في الأربع منصات</div>'
-   +'<div class="a">أعلى رقم: <b>'+esc(best.title)+'</b> — '+n(best.views)+' مشاهدة و'+n(best.likes)+' لايك'+(share!==null?' · '+n(share)+'٪ من مشاهدات القناة':'')+'.</div>'
-   +'<div class="b">نكرره: نفس الزاوية ونفس الموضوع في فيديو جديد — ده أقرب حاجة لجمهورك.</div>'
-   +(worst?'<div class="b">نبطله: <span style="color:#ff6b6b">'+esc(worst.title)+'</span> جاب '+n(worst.views)+' مشاهدة بس — مش بنعيد الفكرة دي.</div>':'')
-   +'<span class="src">المقارنة من يوتيوب بس دلوقتي — تيك توك وإنستجرام وفيسبوك مش موصولة.</span>';
+   +'<div class="a">أعلى رقم في المنصتين: يوتيوب — <b>'+esc(best.title)+'</b> · '+n(best.views)+' مشاهدة'+(share!==null?' ('+n(share)+'٪ من مشاهدات القناة)':'')
+   +(ttBest?'. على تيك توك أعلى فيديو '+n(ttBest.views)+' من '+n(tt.views)+(ttShare!==null?' ('+n(ttShare)+'٪)':''):'')+'.</div>'
+   +cmp
+   +'<div class="b">نكرره: زاوية «'+esc(best.title)+'» بفيديو جديد — دي أعلى حاجة عندك في المنصتين.</div>'
+   +ideaLine
+   +'<span class="src">الحكم من منصتين موصولتين بس: يوتيوب + تيك توك. إنستجرام وفيسبوك مش موصولين، فمفيش حكم عليهم.</span>';
 }
-function paint(data){
-  var ch=data.channel||{}, vids=data.videos||[], daily=(data.analytics_daily||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
-  var st=new Date(data.generated_at);
+function paint(yt,tt){
+  var ch=(yt&&yt.channel)||{}, vids=(yt&&yt.videos)||[], daily=((yt&&yt.analytics_daily)||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
+  var T=tt?ttShape(tt):null;
+  var st=new Date(yt&&yt.generated_at);
   var mins=isNaN(st)?null:Math.round((Date.now()-st.getTime())/60000);
-  document.getElementById('upd').innerHTML='آخر تحديث: '+(isNaN(st)?'—':st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))
-    +(mins!==null&&mins>60?' <span class="stale">· الأرقام قديمة ('+n(mins)+' دقيقة)</span>':'');
-  document.getElementById('cards').innerHTML=ytCard(ch,vids,daily)+offCard('تيك توك')+offCard('إنستجرام')+offCard('فيسبوك');
-  document.getElementById('best4').innerHTML=best4(ch,vids);
-  document.getElementById('vids').innerHTML=vidsTable(vids);
+  var parts=[];
+  if(yt) parts.push('يوتيوب '+hh(yt.generated_at));
+  if(T&&T.gen) parts.push('تيك توك '+hh(T.gen));
+  document.getElementById('upd').innerHTML=(parts.length?'آخر تحديث: '+parts.join(' · '):'مفيش أرقام محدثة')
+    +(mins!==null&&mins>60?' <span class="stale">· أرقام يوتيوب قديمة ('+n(mins)+' دقيقة)</span>':'');
+  document.getElementById('cards').innerHTML=(yt?ytCard(ch,vids,daily,yt.generated_at):nodataCard('يوتيوب','ملف أرقام يوتيوب مش متاح دلوقتي'))
+    +ttCard(T)+offCard('إنستجرام')+offCard('فيسبوك');
+  document.getElementById('best4').innerHTML=yt?best4(ch,vids,T):'<div class="t">الدرس</div><div class="a">مفيش أرقام يوتيوب دلوقتي.</div>';
+  document.getElementById('vids').innerHTML=yt?vidsTable(vids):'<div class="empty">مفيش بيانات.</div>';
+  document.getElementById('ttv').innerHTML=ttTable(T);
   var _pub=(vids||[]).filter(function(v){return v.privacy==='public'});
   var _h=document.getElementById('vh'); if(_h) _h.textContent='كل الفيديوهات المنشورة — يوتيوب ('+n(_pub.length)+') مرتبة بالأعلى مشاهدات';
+  var _t=document.getElementById('tth'); if(_t) _t.textContent=T&&T.vids.length?'فيديوهات تيك توك ('+n(T.vids.length)+') مرتبة بالأعلى مشاهدات':'فيديوهات تيك توك';
 }
-fetch('data/youtube.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(paint).catch(function(){
-  document.getElementById('upd').textContent='بيانات يوتيوب مش متاحة دلوقتي';
-  document.getElementById('cards').innerHTML='<div class="pc"><div class="top"><span class="nm">يوتيوب</span><span class="chip off">البيانات مش متاحة</span></div><div class="offmsg">مش هحط أرقام من عندي.</div></div>'+offCard('تيك توك')+offCard('إنستجرام')+offCard('فيسبوك');
-  document.getElementById('vids').innerHTML='<div class="empty">مفيش بيانات.</div>';
-});
+function getJSON(p){return fetch(p+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+Promise.all([getJSON('data/youtube.json'),getJSON('data/tiktok.json')]).then(function(res){paint(res[0],res[1])}).catch(function(){paint(null,null)});
 })();
 </script>
 </body>
