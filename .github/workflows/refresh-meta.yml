@@ -47,7 +47,20 @@ jobs:
           git add data/instagram.json data/facebook.json
           if git diff --staged --quiet; then
             echo "no data change"
-          else
-            git commit -m "data: refresh instagram+facebook $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "data: refresh instagram+facebook $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Other agents commit to main while this job runs, so a plain push is
+          # rejected ("remote contains work that you do not have locally").
+          # Rebase onto origin/main and retry a few times before giving up.
+          for i in 1 2 3 4; do
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected on attempt $i - rebasing on origin/main"
+            git pull --rebase --autostash origin main || true
+            sleep $((i * 3))
+          done
+          echo "push failed after 4 attempts" >&2
+          exit 1
