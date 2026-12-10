@@ -324,7 +324,7 @@ function best4(ch,vids,tt){
    +'<span class="src">الأرقام من أربع منصات موصولة بالـAPI الرسمي: يوتيوب، تيك توك، إنستجرام، فيسبوك. فيسبوك الفيديوهات منشورة عليه بس إحصاءاته مقفولة تحت ١٠٠ متابع، فخانته بتقول «مفيش رقم» — مش صفر ومش تقدير.</span>';
 }
 function paint(yt,tt){
-  var ch=(yt&&yt.channel)||{}, vids=(yt&&yt.videos)||[], daily=((yt&&yt.analytics_daily)||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
+  var ch=(yt&&yt.channel)||{}, vids=((yt&&yt.videos)||[]).map(function(v){return yt.public_only?Object.assign({},v,{privacy:'public'}):v}), daily=((yt&&yt.analytics_daily)||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
   var T=tt?ttShape(tt):null;
   var parts=[], ages=[];
   if(yt&&yt.generated_at){parts.push('يوتيوب '+hh(yt.generated_at)); ages.push(new Date(yt.generated_at).getTime());}
