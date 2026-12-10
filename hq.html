@@ -218,7 +218,6 @@ td .rl{font-size:11px;color:var(--ink3);display:block;margin-top:1px}
   background:var(--card);border-inline-start:1px solid var(--line2);box-shadow:-20px 0 60px rgba(34,48,63,.14);
   transform:translateX(-104%);transition:transform .3s cubic-bezier(.22,.8,.28,1);display:flex;flex-direction:column;
 }
-html[dir="rtl"] .sheet{transform:translateX(-104%)}
 .sheet.open{transform:translateX(0)}
 .sheet .sh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
 .sheet .sh h3{font-size:17px;line-height:1.35}
@@ -995,7 +994,7 @@ function buildScene(){
   box(15,1.1,1.6,mat('ivory'),0,0.55,0,rec);
   box(15.3,0.12,1.9,mat('gold2'),0,1.13,0,rec);
   box(4.2,0.05,1.2,mat('gold'),0,1.2,0,rec);
-  contact(8.6,0,0,rec);
+  contact(7.2,0,-0.4,rec);
   cyl(0.55,0.7,0.7,10,'ivory',-8.4,0.35,-1.2,rec);
   cyl(0.44,0.52,1.7,10,'gold2',-8.4,1.55,-1.2,rec);
   cyl(0.55,0.7,0.7,10,'ivory',8.4,0.35,-1.2,rec);
@@ -1029,9 +1028,10 @@ function buildScene(){
     side.position.set(s*7.6,2.5,-3.6);side.rotation.y=-s*0.62;cmd.add(side);
     box(0.16,3.5,0.2,mat('gold2'),s*7.6,2.5,-3.6,cmd)});
   /* table */
-  cyl(2.75,2.85,0.16,40,'gold2',0,0.95,0.4,cmd);
-  cyl(2.55,2.55,0.9,36,'glass',0,0.45,0.4,cmd);
-  ring(2.78,0.06,'gold',0,1.05,0.4,cmd);
+  cyl(1.0,1.35,0.95,28,'ivory',0,0.48,0.4,cmd);
+  cyl(2.75,2.85,0.14,40,'ivory',0,1.0,0.4,cmd);
+  ring(2.82,0.07,'gold2',0,1.08,0.4,cmd);
+  ring(1.1,0.04,'gold',0,0.96,0.4,cmd);
   for(var i=0;i<6;i++){
     var ang=i/6*Math.PI*2;
     cyl(0.3,0.34,0.52,10,'navy',Math.cos(ang)*3.9,0.26,0.4+Math.sin(ang)*3.9,cmd);
@@ -1173,7 +1173,7 @@ function applyCam(){
   camera.lookAt(cam.target);
 }
 var VIEWS={
-  overview:{t:[0,1.5,0],az:0,polar:.92,dist:58},
+  overview:{t:[0,1.6,2],az:0,polar:.95,dist:54},
   reception:{t:[0,2,13],az:0,polar:.98,dist:22},
   command:{t:[0,2.4,-2],az:0,polar:1.02,dist:20},
   offices:{t:[0,1.4,-1],az:.5,polar:.88,dist:44},
