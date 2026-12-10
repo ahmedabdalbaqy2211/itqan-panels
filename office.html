@@ -158,7 +158,7 @@ function place(ags){
     });
   } else {
     zs.forEach(function(z,zi){
-      var x=140+zi*232;
+      var x=140+zi*236;
       z.items.forEach(function(i,k){ pos[i]={x:x, y:230+k*100, z:z.name} });
     });
   }
@@ -200,10 +200,11 @@ function draw(ags){
   ags.forEach(function(a,i){
     var p=S.pos[i];
     g+=deskArt(a,i,sc);
-    var lx = LP.narrow? p.x+ (a.kind==="external"?56:50) : p.x;
-    var ly = p.y + (LP.narrow? 4 : 56);
-    g+='<g class="lbl" data-i="'+i+'" style="cursor:pointer"><text class="dName" x="'+lx+'" y="'+ly+'" text-anchor="'+(LP.narrow?"start":"middle")+'">'+esc(a.role)+'</text>'+
-       '<text class="dTitle" x="'+lx+'" y="'+(ly+13)+'" text-anchor="'+(LP.narrow?"start":"middle")+'">'+esc((a.title||"").slice(0,34))+'</text></g>';
+    var lx, ly, anc;
+    if(LP.narrow){ lx=p.x+48; ly=p.y+4; anc="start" }
+    else { lx=p.x+46; ly=p.y-4; anc="start" }
+    g+='<g class="lbl" data-i="'+i+'" style="cursor:pointer"><text class="dName" x="'+lx+'" y="'+ly+'" text-anchor="'+anc+'">'+esc(a.role)+'</text>'+
+       '<text class="dTitle" x="'+lx+'" y="'+(ly+13)+'" text-anchor="'+anc+'">'+esc((a.title||"").slice(0,20))+'</text></g>';
   });
   $("#grid").innerHTML=g;
   $$("#grid .desk").forEach(function(el){ el.addEventListener("click",function(){openDrawer(+el.getAttribute("data-i"))}) });
