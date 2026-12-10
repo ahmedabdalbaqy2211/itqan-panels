@@ -768,7 +768,7 @@ document.getElementById('plats').innerHTML='<div class="p off"><div class="nm">�
 function render(data){
 var ch=data.channel||{},vids=(data.videos||[]).slice(),daily=(data.analytics_daily||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
 var st=new Date(data.generated_at);
-document.getElementById('upd').textContent='آخر تحديث: '+(isNaN(st)?'—':st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));
+var _age=isNaN(st)?null:Math.round((Date.now()-st.getTime())/60000);document.getElementById('upd').innerHTML='آخر تحديث: '+(isNaN(st)?'—':st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+(_age!==null&&_age>60?' · <span style="color:#ff6b6b;font-weight:800">الأرقام قديمة ('+n(_age)+' دقيقة)</span>':'');
 var l7=daily.slice(-7).reduce(function(a,x){return a+(x.views||0)},0);
 var p7=daily.slice(-14,-7).reduce(function(a,x){return a+(x.views||0)},0);
 var chg=p7>0?Math.round((l7-p7)/p7*100):null;
