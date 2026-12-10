@@ -8,6 +8,13 @@
     + '#ytx *{box-sizing:border-box}'
     + '#ytx{width:100%}'
     + '#plx{width:100%}'
+    + '#ytx .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:4px}'
+    + '#ytx .tile{border:1px solid rgba(13,30,48,.12);border-radius:16px;padding:11px 12px;background:#f7f2e7;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}'
+    + '#ytx .tile .tn{font-size:12.5px;font-weight:800;color:#44617f}'
+    + '#ytx .tile .tv{font-size:clamp(18px,3.4vw,23px);font-weight:900;line-height:1.2;white-space:nowrap}'
+    + '#ytx .tile .toff{font-size:11px;font-weight:700;color:#44617f;background:rgba(68,97,127,.12);border-radius:999px;padding:3px 8px;display:inline-block}'
+    + '#ytx .tile .tph{height:34px;border-bottom:1px dashed rgba(13,30,48,.2)}'
+    + '@media(max-width:560px){#ytx .tiles{grid-template-columns:repeat(2,1fr);gap:8px}#ytx .tile{min-height:104px;padding:9px 10px}}'
     + '#top{min-height:0!important;height:auto!important}'
     + '#app{min-height:0!important}'
     + '#ytx .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}'
@@ -157,7 +164,7 @@
 
   function mount() {
     var host = document.getElementById('top') || document.body;
-    host.appendChild(sec); mountPlatforms(); load();
+    host.appendChild(sec); load();
   }
 
   function load() {
@@ -171,6 +178,14 @@
         var t = document.getElementById('ytx-tag');
         if (t) { t.textContent = 'البيانات مش متاحة'; t.className = 'tag off'; }
       });
+  }
+
+  function spark(pts, w, h) {
+    if (!pts || !pts.length) return '';
+    var max = Math.max.apply(null, pts.map(function (p) { return p.v; })) || 1;
+    var step = pts.length > 1 ? w / (pts.length - 1) : w;
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + (i * step).toFixed(1) + ' ' + (h - (p.v / max) * h).toFixed(1); }).join(' ');
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="width:100%;height:34px;display:block"><path d="' + d + '" fill="none" stroke="#9c7d1b" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   }
 
   function render() {
@@ -200,32 +215,33 @@
     var pub = newest(vids.filter(function (v) { return v.privacy === 'public'; }));
     var hid = newest(vids.filter(function (v) { return v.privacy !== 'public'; })).slice(0, 5);
     function rowOf(v) {
-      return '<tr><td class="title">' + esc(v.title) + '</td><td class="num">' + n(v.views) + '</td><td class="hideSm num">' + n(v.likes) + '</td><td>' + arDate(v.published_at) + '</td><td>' + badge(v) + '</td></tr>';
+      return '<tr><td class="title">' + esc(v.title) + '</td><td>' + arDate(v.published_at) + '</td><td class="num">' + n(v.views) + '</td></tr>';
     }
     var rows = pub.slice(0, 5).map(rowOf).join('');
     var rowsHid = hid.map(rowOf).join('');
     var W = width();
-    var HEAD = '<thead><tr><th>الفيديو</th><th>مشاهدات</th><th class="hideSm">لايكات</th><th>تاريخ النشر</th><th>الحالة</th></tr></thead>';
+    var HEAD = '<thead><tr><th>الفيديو</th><th>تاريخ النشر</th><th>مشاهدات</th></tr></thead>';
 
+    var tiles = [
+      { n: 'يوتيوب', on: true, v: n(ch.views), pts: daily30.map(function (d) { return { d: d.date, v: d.views }; }) },
+      { n: 'تيك توك' }, { n: 'إنستجرام' }, { n: 'فيسبوك' }
+    ].map(function (t) {
+      return '<div class="tile"><div class="tn">' + t.n + '</div>'
+        + (t.on
+          ? '<div class="tv">' + t.v + '</div>' + spark(t.pts, 120, 34)
+          : '<div class="toff">لسه مش موصولة</div><div class="tph"></div>')
+        + '</div>';
+    }).join('');
     body.innerHTML =
-      '<div class="kpis">' + kpis.map(function (k) {
-        return '<div class="kpi"><div class="lab">' + k[0] + '</div><div class="val">' + k[1] + '</div></div>';
-      }).join('') + '</div>'
-      + '<h3>المشاهدات يوم بيوم</h3>'
+      '<div class="tiles">' + tiles + '</div>'
+      + '<h3>مشاهدات يوتيوب يوم بيوم</h3>'
       + '<p class="note">' + (daily30.length ? 'آخر ' + daily30.length + ' يوم' : 'مفيش أيام مسجلة') + '</p>'
       + '<div id="ytx-daily">' + lineChart(daily30.map(function (d) { return { d: d.date, v: d.views }; }), W) + '</div>'
-      + '<h3>أفضل ٥ فيديوهات بالمشاهدات</h3>'
-      + '<p class="note">إجمالي مشاهدات كل فيديو</p>'
-      + '<div id="ytx-top">' + barChart(top) + '</div>'
       + '<h3>آخر ٥ فيديوهات منشورة</h3>'
-      + '<p class="note">الأحدث الأول — الفيديوهات العامة بس</p>'
+      + '<p class="note">الأحدث الأول</p>'
       + (rows
         ? '<div style="overflow-x:auto"><table>' + HEAD + '<tbody>' + rows + '</tbody></table></div>'
-        : '<div class="note">مفيش فيديوهات منشورة (عامة) لحد دلوقتي.</div>')
-      + (rowsHid
-        ? '<h3>فيديوهات غير منشورة (خاص/مجدول)</h3><p class="note">مش ظاهرة على القناة — للمتابعة بس</p><div style="overflow-x:auto"><table>' + HEAD + '<tbody>' + rowsHid + '</tbody></table></div>'
-        : '');
-  }
+        : '<div class="note">مفيش فيديوهات منشورة (عامة) لحد دلوقتي.</div>');
 
   var rt;
   window.addEventListener('resize', function () {
