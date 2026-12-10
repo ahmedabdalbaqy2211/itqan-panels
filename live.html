@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوكلاء دلوقتي | إتقان</title>
+<meta name="theme-color" content="#0B100D">
+<link rel="icon" href="octagon-200.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B100D;--panel:#111A15;--panel2:#16211B;--line:#1E2A23;--line2:#2A3D32;--ink:#E8EFE9;--ink2:#9FB2A6;--ink3:#6C8076;
+--gold:#D9B458;--mint:#7FD1A8;--mint2:#2E7D5B;--mintsoft:rgba(127,209,168,.13);--amber:#E0A85C;--ambersoft:rgba(224,168,92,.14);
+--red:#E0806F;--redsoft:rgba(224,128,111,.14);--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 400px at 88% -8%,rgba(217,180,88,.07),transparent 70%),radial-gradient(700px 340px at 6% 0%,rgba(46,125,91,.11),transparent 72%);background-attachment:fixed}
+h1,h2,h3,h4{margin:0;font-weight:900;letter-spacing:-.2px}
+button{font-family:inherit;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:rgba(11,16,13,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px}
+.brand img{height:28px}
+.brand b{font-size:13px;font-weight:900}
+.brand span{font-size:10.5px;color:var(--ink3);font-weight:800;display:block;margin-top:-3px}
+.live{display:inline-flex;align-items:center;gap:7px;background:var(--mintsoft);border:1px solid rgba(127,209,168,.3);color:#CFEEDD;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(127,209,168,.55);animation:pulse 2.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,209,168,.5)}70%{box-shadow:0 0 0 7px rgba(127,209,168,0)}100%{box-shadow:0 0 0 0 rgba(127,209,168,0)}}
+.meta{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--ink2)}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:4px 9px}
+.ibtn{width:32px;height:32px;border-radius:9px;background:var(--panel);border:1px solid var(--line);color:var(--ink2);display:grid;place-items:center}
+.ibtn.act{color:var(--gold);border-color:rgba(217,180,88,.35);background:rgba(217,180,88,.12)}
+.wrap{max-width:1280px;margin:0 auto;padding:18px}
+.hd{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.hd h1{font-size:20px}
+.hd .s{font-size:11.5px;color:var(--ink2);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;position:relative;overflow:hidden;
+transition:transform .18s,border-color .18s,box-shadow .18s;animation:in .45s cubic-bezier(.22,.75,.2,1) both;animation-delay:var(--d,0ms);cursor:pointer;text-align:right;width:100%}
+.card:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card.active{border-color:rgba(217,180,88,.5);box-shadow:0 0 0 1px rgba(217,180,88,.25) inset}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card .row{display:flex;align-items:center;gap:8px}
+.card .nm{font-size:13px;font-weight:900}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-inline-start:auto}
+.st.act{background:var(--mintsoft);color:#A7E2C4}
+.st.wait{background:var(--ambersoft);color:#F0C892}
+.st.idle{background:#1B2721;color:var(--ink3)}
+.card .doing{font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:8px;min-height:34px;line-height:1.65}
+.card .foot{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:10px;font-weight:800;color:var(--ink3)}
+.tick{font-variant-numeric:tabular-nums;background:#0F1813;border:1px solid var(--line);border-radius:7px;padding:1px 7px;color:#BFE4CE;font-size:11px;font-weight:900}
+.bar{position:absolute;inset-inline:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(127,209,168,.5),transparent);opacity:.5}
+.card.act .bar{animation:sweep 3.4s linear infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.sect{margin-top:22px}
+.sect .sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sect .sh h2{font-size:15px}
+.sect .sh .c{font-size:10px;font-weight:900;color:var(--ink3);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.feed{display:flex;flex-direction:column;gap:8px}
+.h{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#131D17,#0F1813);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:11.5px;font-weight:800}
+.h.new{animation:drop .55s cubic-bezier(.2,.9,.2,1) both;border-color:rgba(127,209,168,.45)}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.985);background:rgba(127,209,168,.12)}to{opacity:1;transform:none}}
+.h .t{font-size:10px;color:var(--ink3);font-weight:900;white-space:nowrap}
+.h .who{color:#CFEEDD;white-space:nowrap}
+.h .arr{color:var(--gold);font-weight:900}
+.h .what{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{font-size:11.5px;color:var(--ink3);font-weight:800;padding:10px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(5,9,7,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(420px,92vw);background:linear-gradient(180deg,#16211B,#0E1512);border-inline-end:1px solid var(--line2);
+transform:translateX(-100%);transition:transform .32s cubic-bezier(.22,.8,.2,1);z-index:41;display:flex;flex-direction:column}
+html[dir=rtl] .sheet{transform:translateX(-100%)}
+.sheet.on{transform:none}
+.sheet .sh{display:flex;align-items:center;gap:8px;padding:14px 15px;border-bottom:1px solid var(--line)}
+.sheet .sh h3{font-size:14px}
+.sheet .sh button{margin-inline-start:auto;background:none;border:0;color:var(--ink3);font-size:17px}
+.sheet .sb{padding:14px 15px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.kv{background:#101915;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.kv .k{font-size:10px;font-weight:900;color:var(--ink3);margin-bottom:3px}
+.kv .v{font-size:12px;font-weight:800;color:var(--ink);line-height:1.7}
+.kv .v.big{font-size:19px;font-weight:900;color:#EFF9F2}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--mintsoft);color:#A7E2C4}
+@media (max-width:640px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.hd h1{font-size:17px}.meta{width:100%;margin-inline-start:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><img src="octagon-200.png" alt="إتقان"><div><b>الوكلاء دلوقتي</b><span>إتقان · تشغيل حي</span></div></div>
+  <span class="live"><span class="dot"></span>حي</span>
+  <div class="meta">
+    <span class="chip" id="genChip">آخر تحديث للملف: —</span>
+    <span class="chip" id="pollChip">بيقرأ كل ٥ ثواني</span>
+    <span class="chip" id="ageChip">—</span>
+    <button class="ibtn act" id="sndBtn" title="صوت عند تسليم جديد">♪</button>
+    <button class="ibtn" id="nowBtn" title="تحديث فوري">⟳</button>
+  </div>
+</div>
+<div class="wrap">
+  <div class="hd"><h1>مين شغال دلوقتي وبيعمل إيه</h1><span class="s" id="hdSub">—</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="sect">
+    <div class="sh"><h2>التسليمات</h2><span class="c" id="hCount">—</span><span class="s" style="font-size:10.5px;color:var(--ink3);font-weight:800">الأحدث الأول · السطر الجديد بينزل بأنيميشن</span></div>
+    <div class="feed" id="feed"></div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-hidden="true">
+  <div class="sh"><h3 id="shName">—</h3><span class="pill" id="shStatus">—</span><button id="shX" title="إغلاق">✕</button></div>
+  <div class="sb">
+    <div class="kv"><div class="k">بيعمل إيه دلوقتي</div><div class="v" id="shDoing">—</div></div>
+    <div class="kv"><div class="k">بقاله قد إيه</div><div class="v big num" id="shSince">—</div><div class="k" style="margin-top:4px" id="shSinceAt">—</div></div>
+    <div class="kv"><div class="k">آخر تسليم منه</div><div class="v" id="shLast">—</div></div>
+    <div class="kv"><div class="k">جاي لمين بعد كده</div><div class="v" id="shNext">—</div></div>
+    <div class="kv"><div class="k">آخر تسليم وصل له</div><div class="v" id="shIn">—</div></div>
+  </div>
+</aside>
+<script>
+(function(){
+"use strict";
+var SRC="data/live.json", POLL=5000;
+var S={data:null,prev:null,seen:{},sound:true,sel:null,fails:0,lastOk:null};
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stClass(s){var k=String(s||"").toLowerCase();return k==="active"?"act":(k==="waiting"||k==="wait"?"wait":"idle")}
+function stLabel(s){var k=String(s||"").toLowerCase();return k==="active"?"شغال":(k==="waiting"||k==="wait"?"مستني":(k==="idle"?"واقف":(s||"—")))}
+function pad(n){return (n<10?"0":"")+n}
+function parseSince(v){
+  if(v==null)return null;
+  var s=String(v).trim();
+  var m=s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if(m){var d=new Date();d.setHours(+m[1],+m[2],+(m[3]||0),0);
+    if(d.getTime()>Date.now()+60000)d.setDate(d.getDate()-1);return d}
+  var t=Date.parse(s);return isNaN(t)?null:new Date(t);
+}
+function el(ms){if(ms==null)return "—";var t=Math.floor(Math.max(0,ms)/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return pad(h)+":"+pad(m)+":"+pad(s)}
+function hhmm(d){return d?pad(d.getHours())+":"+pad(d.getMinutes()):"—"}
+var AC=null;function beep(){if(!S.sound)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=680;g.gain.value=0;o.connect(g);g.connect(AC.destination);
+  var t=AC.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)}catch(e){}}
+
+/* ---------- render ---------- */
+function render(){
+  var d=S.data;if(!d)return;
+  var agents=Array.isArray(d.agents)?d.agents:[],hs=Array.isArray(d.handoffs)?d.handoffs:[];
+  var active=agents.filter(function(a){return String(a.status).toLowerCase()==="active"}).length;
+  $("#hdSub").textContent=agents.length+" وكيل · "+active+" شغالين دلوقتي · "+hs.length+" تسليم مسجل";
+  var g=$("#grid");
+  g.innerHTML=agents.map(function(a,i){
+    var since=parseSince(a.since),cls=stClass(a.status);
+    return '<button class="card '+cls+'" data-role="'+esc(a.role)+'" style="--d:'+(i*45)+'ms">'+
+      '<div class="row"><span class="nm">'+esc(a.role)+'</span><span class="st '+cls+'">'+(cls==="act"?'<span class="dot"></span>':'')+stLabel(a.status)+'</span></div>'+
+      '<div class="doing">'+esc(a.doing||"—")+'</div>'+
+      '<div class="foot"><span>بقاله</span><span class="tick num" data-since="'+esc(a.since||"")+'">'+(since?el(Date.now()-since.getTime()):"—")+'</span>'+
+        '<span style="margin-inline-start:auto">من '+esc(a.since||"—")+'</span></div>'+
+      '<span class="bar"></span></button>';
+  }).join("");
+  var feed=$("#feed");
+  feed.innerHTML=hs.length?hs.map(function(h,i){
+    var k=[h.at,h.from,h.to,h.what].join("|");
+    var isNew=!!S.seen[k]&&S.seen[k]==="new";
+    return '<div class="h'+(isNew?" new":"")+'"><span class="t num">'+esc(h.at||"—")+'</span>'+
+      '<span class="who">'+esc(h.from||"—")+'</span><span class="arr">←</span><span class="who">'+esc(h.to||"—")+'</span>'+
+      '<span class="what">'+esc(h.what||"")+'</span></div>';
+  }).join(""):'<div class="empty">مفيش تسليمات مسجلة في الملف</div>';
+  $("#hCount").textContent=hs.length;
+  $$(".card").forEach(function(c){c.onclick=function(){openSheet(c.getAttribute("data-role"))}});
+  if(S.sel)openSheet(S.sel,true);
+}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function tickCounters(){
+  $$(".tick[data-since]").forEach(function(t){
+    var d=parseSince(t.getAttribute("data-since"));
+    t.textContent=d?el(Date.now()-d.getTime()):"—";
+  });
+  var big=$("#shSince");
+  if(big&&S.sel){var a=findAgent(S.sel);var d=a?parseSince(a.since):null;big.textContent=d?el(Date.now()-d.getTime()):"—"}
+  var ok=$("#ageChip");
+  if(ok&&S.lastOk)ok.textContent="آخر قراءة ناجحة: "+hhmm(new Date(S.lastOk));
+}
+function findAgent(role){var d=S.data;if(!d||!Array.isArray(d.agents))return null;
+  for(var i=0;i<d.agents.length;i++){if(d.agents[i].role===role)return d.agents[i]}return null}
+
+/* ---------- sheet ---------- */
+function openSheet(role,keep){
+  var a=findAgent(role);if(!a)return;
+  S.sel=role;
+  var hs=(S.data&&S.data.handoffs)||[];
+  var out=hs.filter(function(h){return h.from===role});
+  var inc=hs.filter(function(h){return h.to===role});
+  var last=out[0]||null, lastIn=inc[0]||null;
+  var since=parseSince(a.since);
+  $("#shName").textContent=a.role;
+  $("#shStatus").textContent=stLabel(a.status);
+  $("#shStatus").className="pill";
+  $("#shDoing").textContent=a.doing||"—";
+  $("#shSince").textContent=since?el(Date.now()-since.getTime()):"—";
+  $("#shSinceAt").textContent="بدأ من "+hhmm(since)+(a.note?(" · "+a.note):"");
+  $("#shLast").innerHTML=last?('<span class="num">'+esc(last.at)+'</span> ← <b>'+esc(last.to)+'</b> — '+esc(last.what||"")):"مفيش تسليم مسجل منه";
+  $("#shNext").textContent=(a.note?a.note:(last?("آخر جهة استلمت منه: "+last.to):"—"));
+  $("#shIn").innerHTML=lastIn?('<span class="num">'+esc(lastIn.at)+'</span> ← <b>'+esc(lastIn.from)+'</b> — '+esc(lastIn.what||"")):"مفيش تسليم وصل له";
+  $$(".card").forEach(function(c){c.classList.toggle("active",c.getAttribute("data-role")===role)});
+  $("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");
+  if(!keep)beep();
+}
+function closeSheet(){
+  S.sel=null;$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on");
+  $$(".card").forEach(function(c){c.classList.remove("active")});
+}
+
+/* ---------- polling + diff ---------- */
+function keyOf(h){return [h.at,h.from,h.to,h.what].join("|")}
+function hash(d){try{return JSON.stringify(d)}catch(e){return ""}}
+function apply(d,fresh){
+  var prev=S.data;
+  S.data=d;
+  var hs=(d&&d.handoffs)||[];
+  var keys={};
+  hs.forEach(function(h){keys[keyOf(h)]=1});
+  if(!prev){ // first paint: everything already there is not "new"
+    S.seen={};Object.keys(keys).forEach(function(k){S.seen[k]="old"});
+  }else{
+    var added=0;
+    Object.keys(keys).forEach(function(k){if(!S.seen[k]){S.seen[k]="new";added++}});
+    Object.keys(S.seen).forEach(function(k){if(!keys[k])delete S.seen[k]});
+    if(added&&!fresh)beep();
+  }
+  var gen=d&&d.generated_at?parseSince(d.generated_at):null;
+  $("#genChip").textContent="آخر تحديث للملف: "+(gen?hhmm(gen):"—");
+  render();
+  if(fresh)$$(".h.new").forEach(function(x){x.classList.remove("new")});
+}
+function poll(first){
+  return fetch(SRC+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(function(d){
+      S.fails=0;S.lastOk=Date.now();
+      $("#pollChip").textContent="بيقرأ كل ٥ ثواني";
+      $("#pollChip").style.color="";
+      var h=hash(d);
+      if(h!==S.prev){S.prev=h;apply(d,first)}
+      else{var gen=d&&d.generated_at?parseSince(d.generated_at):null;
+        $("#genChip").textContent="آخر تحديث للملف: "+(gen?hhmm(gen):"—")}
+      tickCounters();
+    })
+    .catch(function(e){
+      S.fails++;
+      $("#pollChip").textContent="مش قادر أقرا data/live.json ("+(e.message||e)+")";
+      $("#pollChip").style.color="#E0806F";
+      if(!S.data){$("#grid").innerHTML='<div class="empty">مفيش ملف بيانات لسه على '+esc(SRC)+'</div>';
+        $("#feed").innerHTML='<div class="empty">أول ما الملف ينزل، الصفحة هتتحدث لوحدها من غير refresh</div>';
+        $("#hdSub").textContent="مستني data/live.json";}
+    });
+}
+function boot(){
+  S.sound=(localStorage.getItem("itqan.live.sound")!=="0");
+  paintSound();
+  $("#sndBtn").onclick=function(){S.sound=!S.sound;localStorage.setItem("itqan.live.sound",S.sound?"1":"0");paintSound();beep()};
+  $("#nowBtn").onclick=function(){beep();poll(true)};
+  $("#shX").onclick=closeSheet;
+  $("#scrim").onclick=closeSheet;
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+  poll(true);
+  setInterval(function(){poll(false)},POLL);
+  setInterval(tickCounters,1000);
+}
+function paintSound(){var b=$("#sndBtn");b.classList.toggle("act",S.sound);b.textContent=S.sound?"♪":"✕"}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body>
+</html>
