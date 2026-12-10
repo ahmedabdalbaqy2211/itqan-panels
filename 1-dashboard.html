@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الوكلاء | إتقان</title>
+<meta name="theme-color" content="#0B100D">
+<meta name="robots" content="noindex">
+<link rel="icon" href="octagon-200.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B100D; --bg2:#0E1512; --panel:#101713; --panel2:#141D18; --panel3:#18231D;
+  --line:#1E2A23; --line2:#28392E;
+  --ink:#E8EFE9; --ink2:#9FB2A6; --ink3:#6C8076;
+  --gold:#D9B458; --gold2:#B8892B; --goldsoft:rgba(217,180,88,.14);
+  --mint:#7FD1A8; --mint2:#2E7D5B; --mintsoft:rgba(127,209,168,.13);
+  --amber:#E0A85C; --ambersoft:rgba(224,168,92,.14);
+  --red:#E0806F; --redsoft:rgba(224,128,111,.14);
+  --sh:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --r:16px; --sbw:250px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 420px at 85% -10%, rgba(217,180,88,.07), rgba(217,180,88,0) 70%),
+    radial-gradient(700px 380px at 8% 0%, rgba(46,125,91,.10), rgba(46,125,91,0) 72%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4{margin:0;font-weight:900;letter-spacing:-.2px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--gold);text-decoration:none}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#22322A;border-radius:9px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- shell ---------- */
+.shell{display:flex;min-height:100vh}
+.side{
+  width:var(--sbw);flex:0 0 var(--sbw);position:sticky;top:0;height:100vh;
+  background:linear-gradient(180deg,#0E1512,#0B100D 70%);
+  border-inline-start:1px solid var(--line);
+  display:flex;flex-direction:column;gap:6px;padding:16px 12px;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand img{height:30px;width:auto;display:block;filter:saturate(1.05)}
+.brand .bt{font-size:13px;font-weight:900;letter-spacing:.2px}
+.brand .bs{font-size:10.5px;color:var(--ink3);font-weight:700}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1}
+.nav .grp{font-size:10px;color:var(--ink3);font-weight:800;letter-spacing:.4px;padding:12px 10px 5px}
+.nav a{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink2);
+  font-size:12.5px;font-weight:700;position:relative;transition:background .18s,color .18s,transform .18s;
+}
+.nav a:hover{background:#131C17;color:var(--ink);transform:translateX(-2px)}
+.nav a.on{background:linear-gradient(90deg,rgba(46,125,91,.30),rgba(46,125,91,.08));color:#EAF6EF}
+.nav a.on::after{content:"";position:absolute;inset-inline-start:-12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--mint);box-shadow:0 0 12px rgba(127,209,168,.6)}
+.nav a .ic{width:16px;height:16px;flex:0 0 16px;opacity:.9}
+.nav a .badge{margin-inline-start:auto;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:#1B2721;color:var(--ink2)}
+.who{margin-top:8px;border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;gap:9px}
+.who .av{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#243B2F,#16211B);border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--gold)}
+.who .wt{font-size:11.5px;font-weight:800;line-height:1.3}
+.who .ws{font-size:10px;color:var(--ink3);font-weight:700}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:10px 22px;background:rgba(11,16,13,.86);backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid var(--line);
+}
+.search{display:flex;align-items:center;gap:8px;background:#101915;border:1px solid var(--line);border-radius:10px;padding:7px 11px;min-width:190px;flex:0 1 340px;color:var(--ink3);font-size:12px}
+.search input{background:none;border:0;outline:0;color:var(--ink);font-family:inherit;font-size:12px;width:100%}
+.search input::placeholder{color:var(--ink3)}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#101915;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(127,209,168,.8)}
+.chip.warn .dot{background:var(--amber);box-shadow:0 0 8px rgba(224,168,92,.8)}
+.ibtn{width:34px;height:34px;border-radius:10px;background:#101915;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);transition:transform .15s,background .15s,color .15s}
+.ibtn:hover{background:#16211B;color:var(--ink);transform:translateY(-1px)}
+.ibtn.act{color:var(--gold);border-color:rgba(217,180,88,.35);background:var(--goldsoft)}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:900;border:1px solid var(--line2);background:#16211B;color:var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:#1B2822}
+.btn.primary{background:linear-gradient(180deg,#2E7D5B,#256449);border-color:#3A8F69;color:#EAF7EF}
+.btn.gold{background:linear-gradient(180deg,#D9B458,#B8892B);border-color:#E4C775;color:#241A05}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ---------- pages ---------- */
+.wrap{padding:20px 22px 40px;max-width:1500px;width:100%;margin:0 auto}
+.page{display:none}
+.page.on{display:block;animation:pageIn .42s cubic-bezier(.22,.75,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+.phead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.phead h1{font-size:23px;line-height:1.25}
+.phead .sub{font-size:12px;color:var(--ink2);font-weight:700}
+.phead .sub b{color:var(--ink)}
+.phead .right{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--sh);position:relative;overflow:hidden;
+  animation:cardIn .5s cubic-bezier(.22,.75,.2,1) both;animation-delay:var(--d,0ms);
+  transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card .ch{display:flex;align-items:center;gap:8px;padding:13px 15px 0}
+.card .ch h3{font-size:12.5px;font-weight:900;color:var(--ink)}
+.card .ch .more{margin-inline-start:auto;color:var(--ink3);font-size:15px;line-height:1;background:none;border:0}
+.card .cb{padding:11px 15px 15px}
+.kpi{padding:14px 15px 13px}
+.kpi .kt{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.kpi .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#18231D;border:1px solid var(--line2);color:var(--mint)}
+.kpi .kv{font-size:27px;font-weight:900;letter-spacing:-1px;margin-top:9px;line-height:1.1}
+.kpi .kv small{font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:0;margin-inline-start:4px}
+.kpi .kf{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10.5px;color:var(--ink3);font-weight:700}
+.delta{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:900}
+.delta.up{background:var(--mintsoft);color:var(--mint)}
+.delta.dn{background:var(--redsoft);color:var(--red)}
+.delta.na{background:#1B2721;color:var(--ink3)}
+.src{font-size:10px;color:var(--ink3);font-weight:700;border:1px dashed #2A3A31;border-radius:6px;padding:0 5px;cursor:help}
+
+.two{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);margin-bottom:14px}
+.chartbox{padding:4px 15px 12px}
+.tabs{display:flex;gap:4px;background:#0E1713;border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;color:var(--ink2);font-size:11px;font-weight:800;padding:5px 11px;border-radius:8px;transition:background .18s,color .18s}
+.tabs button.on{background:#1D2A23;color:#EAF6EF}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding:12px 4px 0;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0;position:relative}
+.bar i{display:block;width:100%;max-width:46px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#3E9C74,#265C45);height:0;transition:height .85s cubic-bezier(.22,.8,.2,1)}
+.bar.gold i{background:linear-gradient(180deg,#D9B458,#9C7523)}
+.bar b{font-size:11.5px;font-weight:900;color:var(--ink);order:-1}
+.bar span{font-size:10px;color:var(--ink3);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bar:hover i{filter:brightness(1.15)}
+.legend{display:flex;gap:14px;align-items:center;margin-top:10px;font-size:10.5px;color:var(--ink3);font-weight:800;flex-wrap:wrap}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-inline-end:5px}
+.chart-foot{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--ink2);font-weight:800}
+.chart-foot b{margin-inline-start:auto;color:var(--ink)}
+
+.timer{background:linear-gradient(160deg,#153024,#0F1D17);border-color:#254436;padding:14px 15px 16px;border-radius:var(--r)}
+.timer .tt{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:900;color:#BFE4CE}
+.timer .tbig{font-size:30px;font-weight:900;letter-spacing:-1px;margin:8px 0 2px;color:#EFF9F2}
+.timer .tsub{font-size:11px;color:#8FB7A1;font-weight:800}
+.timer .trow{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.timer .tpill{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;background:rgba(127,209,168,.16);color:#BFE4CE;border:1px solid rgba(127,209,168,.22)}
+.donut{display:flex;align-items:center;gap:14px}
+.donut svg{width:112px;height:112px;flex:0 0 112px;transform:rotate(-90deg)}
+.donut .dc{fill:none;stroke:#1B2A22;stroke-width:10}
+.donut .dv{fill:none;stroke:url(#gg);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.2,1)}
+.donut .dl{font-size:12px;font-weight:800;color:var(--ink2);display:flex;flex-direction:column;gap:5px;min-width:0}
+.donut .dl div{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);font-weight:800}
+.donut .dl b{margin-inline-start:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+.donut .dl i{width:7px;height:7px;border-radius:2px;display:inline-block}
+
+/* ---------- tables / kanban ---------- */
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.fpill{border:1px solid var(--line);background:#101915;color:var(--ink2);font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;transition:.18s}
+.fpill.on{background:var(--mintsoft);border-color:rgba(127,209,168,.35);color:#CFEEDD}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:#0E1512;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:120px}
+.col .colh{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:900;color:var(--ink);padding:2px 4px 9px}
+.col .colh .n{margin-inline-start:auto;font-size:10px;font-weight:900;color:var(--ink3);background:#16211B;border-radius:999px;padding:1px 7px}
+.col .colh i{width:7px;height:7px;border-radius:50%}
+.task{background:linear-gradient(180deg,#16211B,#121B16);border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin-bottom:8px;animation:cardIn .4s both;animation-delay:var(--d,0ms);transition:transform .18s,border-color .18s;cursor:default}
+.task:hover{transform:translateY(-2px);border-color:#2E4A3B}
+.task .tt{font-size:11.8px;font-weight:800;color:var(--ink);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task .tm{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;color:var(--ink3);font-weight:800;flex-wrap:wrap}
+.task .tag{font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:5px;background:#1C2A23;color:#A9C3B4;border:1px solid #26382E}
+.task .tag.hi{background:var(--redsoft);color:#F0B0A4;border-color:rgba(224,128,111,.3)}
+.task .tag.mid{background:var(--ambersoft);color:#F0C892;border-color:rgba(224,168,92,.3)}
+.task .tag.lo{background:var(--mintsoft);color:#A7E2C4;border-color:rgba(127,209,168,.3)}
+.task .tm .ms{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.list{width:100%;border-collapse:collapse;font-size:11.5px}
+.list th{text-align:right;font-size:10px;color:var(--ink3);font-weight:900;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:9px;border-bottom:1px solid #17211C;color:var(--ink2);font-weight:700}
+.list tr:hover td{background:#111A15}
+.list td b{color:var(--ink)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px}
+.st.ok{background:var(--mintsoft);color:#A7E2C4}
+.st.fail{background:var(--redsoft);color:#F0B0A4}
+.st.wait{background:var(--ambersoft);color:#F0C892}
+.st.none{background:#1B2721;color:var(--ink3)}
+
+/* ---------- agents + offices ---------- */
+.agents{grid-template-columns:repeat(2,minmax(0,1fr))}
+.agent{display:flex;gap:12px;padding:14px 15px}
+.agent .ava{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:13px;background:linear-gradient(145deg,#22392D,#15211B);border:1px solid var(--line2);color:var(--gold)}
+.agent .an{font-size:13px;font-weight:900}
+.agent .as{font-size:11px;color:var(--ink2);font-weight:700;margin-top:2px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.agent .am{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.mini{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--ink3);background:#131C17;border:1px solid var(--line);border-radius:7px;padding:2px 7px}
+.mini b{color:var(--ink);font-weight:900}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(127,209,168,.55);animation:pulse 2.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,209,168,.5)}70%{box-shadow:0 0 0 7px rgba(127,209,168,0)}100%{box-shadow:0 0 0 0 rgba(127,209,168,0)}}
+.desk{background:#121B16;border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:6px;transition:.18s;animation:cardIn .4s both;animation-delay:var(--d,0ms)}
+.desk:hover{border-color:#2E4A3B;transform:translateY(-2px)}
+.desk.busy{background:linear-gradient(180deg,#17331F,#12241A);border-color:#2C5B41}
+.desk .dn{font-size:11.5px;font-weight:900}
+.desk .ds{font-size:10px;color:var(--ink3);font-weight:800;display:flex;align-items:center;gap:5px}
+.desks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.studio{background:#0E1512;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.studio .sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.studio .sh h4{font-size:12px;font-weight:900}
+.studio .sh .ss{font-size:10px;color:var(--ink3);font-weight:800}
+.studio .sh .occ{margin-inline-start:auto;font-size:10px;font-weight:900;color:var(--ink2);background:#16211B;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+
+/* ---------- lock / modal / toast ---------- */
+.lock{display:grid;place-items:center;padding:70px 20px;text-align:center}
+.lock .li{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#1B2B23,#121B16);border:1px solid var(--line2);color:var(--gold);margin-bottom:14px}
+.lock h2{font-size:18px;margin-bottom:6px}
+.lock p{font-size:12.5px;color:var(--ink2);font-weight:700;max-width:440px;line-height:1.8}
+.modal{position:fixed;inset:0;background:rgba(5,9,7,.72);backdrop-filter:blur(6px);display:none;place-items:center;z-index:80;padding:18px}
+.modal.open{display:grid;animation:fade .22s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mbox{width:100%;max-width:400px;background:linear-gradient(180deg,#16211B,#101713);border:1px solid var(--line2);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;animation:pop .28s cubic-bezier(.2,.9,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.mbox .mh{display:flex;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}
+.mbox .mh h3{font-size:13px}
+.mbox .mh button{margin-inline-start:auto;background:none;border:0;color:var(--ink3);font-size:16px}
+.mbox .mb{padding:15px}
+.fld{display:block;margin-bottom:11px}
+.fld span{display:block;font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.fld input{width:100%;background:#0C130F;border:1px solid var(--line2);border-radius:10px;padding:10px 11px;color:var(--ink);font-family:inherit;font-size:12.5px;outline:0;transition:border-color .18s}
+.fld input:focus{border-color:var(--mint2)}
+.mnote{font-size:10.5px;color:var(--ink3);font-weight:700;line-height:1.7;margin-top:9px}
+#toast{position:fixed;inset-inline:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:90;pointer-events:none}
+.toast{background:#16211B;border:1px solid var(--line2);border-radius:11px;padding:9px 15px;font-size:11.5px;font-weight:800;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.5);animation:tin .3s both}
+.toast.err{border-color:rgba(224,128,111,.5);color:#F4C3BA}
+.toast.ok{border-color:rgba(127,209,168,.45)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.skel{background:linear-gradient(90deg,#131C17,#1A2620,#131C17);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:6px;color:transparent!important}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.hide{display:none!important}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+  .agents{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .shell{flex-direction:column}
+  .side{width:100%;flex:none;height:auto;position:sticky;top:0;flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-inline-start:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .brand{padding:0;border:0;margin:0;flex:0 0 auto}
+  .brand .bt,.brand .bs{display:none}
+  .nav{flex-direction:row;gap:4px;overflow-x:auto;flex:1}
+  .nav .grp{display:none}
+  .nav a{padding:7px 10px;white-space:nowrap;font-size:11.5px}
+  .nav a.on::after{inset-inline-start:auto;inset-inline-end:0;inset-inline-start:0;top:auto;bottom:-1px;left:8px;right:8px;width:auto;height:2px}
+  .who{display:none}
+  .topbar{padding:8px 12px;flex-wrap:wrap;gap:8px}
+  .search{flex:1 1 100%;min-width:0}
+  .wrap{padding:14px 12px 90px}
+  .phead h1{font-size:19px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi .kv{font-size:22px}
+  .bars{height:160px;gap:8px}
+  .board{grid-template-columns:1fr}
+  .desks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .donut{flex-direction:column;align-items:flex-start}
+  .list th:nth-child(4),.list td:nth-child(4){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M16 5.6a3 3 0 010 5.6M17.5 20c-.2-1.7-.7-3-1.5-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="4" width="5.5" height="16" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9.5" y="4" width="5.5" height="11" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="16" y="4" width="5" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 20V5.5A1.5 1.5 0 016.5 4h7A1.5 1.5 0 0115 5.5V20M15 10h3.5A1.5 1.5 0 0120 11.5V20M3 20h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 8h4M8 12h4M8 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3L12 5v14L7 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3L12 5v14L7 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7.5a4 4 0 018 0V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5M12 8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <img src="octagon-200.png" alt="إتقان">
+      <div><div class="bt">لوحة الوكلاء</div><div class="bs">إتقان · تشغيل</div></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="grp">التشغيل</div>
+      <a href="#overview" data-page="overview" class="on"><svg class="ic"><use href="#i-grid"/></svg>نظرة عامة</a>
+      <a href="#agents" data-page="agents"><svg class="ic"><use href="#i-users"/></svg>الوكلاء <span class="badge" id="nav-agents">—</span></a>
+      <a href="#tasks" data-page="tasks"><svg class="ic"><use href="#i-kanban"/></svg>المهام <span class="badge" id="nav-tasks">—</span></a>
+      <a href="#offices" data-page="offices"><svg class="ic"><use href="#i-building"/></svg>المكاتب <span class="badge" id="nav-offices">—</span></a>
+      <a href="#log" data-page="log"><svg class="ic"><use href="#i-list"/></svg>سجل التنفيذ <span class="badge" id="nav-log">—</span></a>
+      <div class="grp">البيانات</div>
+      <a href="#sources" data-page="sources"><svg class="ic"><use href="#i-info"/></svg>منابع الأرقام</a>
+    </nav>
+    <div class="who">
+      <div class="av" id="whoAv">؟</div>
+      <div><div class="wt" id="whoName">غير مسجل</div><div class="ws" id="whoSub">جلسة اللوحة</div></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="search"><svg class="ic" style="width:14px;height:14px"><use href="#i-info"/></svg><input id="q" placeholder="ابحث في المهام والوكلاء…" autocomplete="off"></div>
+      <div class="tools">
+        <span class="chip" id="syncChip"><i class="dot"></i><span id="syncTxt">غير متصل</span></span>
+        <button class="ibtn" id="soundBtn" title="الصوت"><svg style="width:16px;height:16px"><use href="#i-sound"/></svg></button>
+        <button class="ibtn" id="refreshBtn" title="تحديث"><svg style="width:16px;height:16px"><use href="#i-refresh"/></svg></button>
+        <button class="btn primary" id="loginBtn"><svg style="width:14px;height:14px"><use href="#i-lock"/></svg><span>دخول</span></button>
+      </div>
+    </div>
+    <div class="wrap">
+      <section class="page on" id="p-overview">
+        <div class="phead">
+          <div>
+            <h1 id="greet">نظرة عامة</h1>
+            <div class="sub" id="greetSub">—</div>
+          </div>
+          <div class="right"><span class="chip" id="rangeChip">—</span></div>
+        </div>
+        <div class="grid kpis" id="kpis"></div>
+        <div class="grid two">
+          <div class="card" style="--d:120ms">
+            <div class="ch"><h3 id="chartTitle">المهام المفتوحة على الوكلاء</h3>
+              <div class="tabs" id="chartTabs"><button class="on" data-t="tasks">مهام</button><button data-t="exec">تنفيذ</button></div>
+            </div>
+            <div class="chartbox"><div class="bars" id="bars"></div>
+              <div class="legend" id="chartLegend"></div>
+              <div class="chart-foot"><span id="chartNote"></span><b id="chartTotal"></b></div>
+            </div>
+          </div>
+          <div>
+            <div class="timer" style="--d:180ms" id="timerCard">
+              <div class="tt"><span class="pulse"></span>آخر تسليم</div>
+              <div class="tbig num" id="timerBig">—</div>
+              <div class="tsub" id="timerSub">—</div>
+              <div class="trow" id="timerPills"></div>
+            </div>
+            <div class="card" style="--d:240ms;margin-top:14px">
+              <div class="ch"><h3>إنتاجية التنفيذ</h3></div>
+              <div class="cb donut">
+                <svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD1A8"/><stop offset="1" stop-color="#D9B458"/></linearGradient></defs>
+                  <circle class="dc" cx="60" cy="60" r="48"></circle><circle class="dv" id="donutArc" cx="60" cy="60" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"></circle>
+                </svg>
+                <div class="dl" id="donutLegend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="--d:300ms">
+          <div class="ch"><h3>خط الإنتاج الحالي</h3><span class="src" id="pipeSrc">handoffs</span></div>
+          <div class="cb"><div class="filters" id="pipelineMini"></div></div>
+        </div>
+      </section>
+      <section class="page" id="p-agents">
+        <div class="phead"><div><h1>الوكلاء</h1><div class="sub" id="agentsSub">—</div></div>
+          <div class="right"><span class="chip" id="agentsChip">—</span></div></div>
+        <div class="grid agents" id="agentsGrid"></div>
+      </section>
+      <section class="page" id="p-tasks">
+        <div class="phead"><div><h1>المهام</h1><div class="sub" id="tasksSub">—</div></div>
+          <div class="right"><div class="tabs" id="viewTabs"><button class="on" data-v="board">لوحة</button><button data-v="list">قائمة</button></div></div></div>
+        <div class="filters" id="taskFilters"></div>
+        <div class="board" id="board"></div>
+        <div class="card hide" id="listCard"><div class="cb" style="padding:4px 6px"><table class="list" id="taskList"></table></div></div>
+      </section>
+      <section class="page" id="p-offices">
+        <div class="phead"><div><h1>المكاتب</h1><div class="sub" id="officesSub">—</div></div>
+          <div class="right"><span class="chip" id="officesChip">—</span></div></div>
+        <div class="grid two">
+          <div><div id="studios"></div></div>
+          <div>
+            <div class="card" style="--d:80ms"><div class="ch"><h3>الإشغال</h3></div>
+              <div class="cb"><div class="kpi" style="padding:0"><div class="kv" id="occBig">—</div><div class="kf" id="occSub">—</div></div>
+                <div class="bars" style="height:120px;margin-top:10px" id="occBars"></div></div></div>
+            <div class="card" style="--d:140ms;margin-top:14px"><div class="ch"><h3>بدون مهمة مفتوحة</h3></div>
+              <div class="cb" id="idleList" style="font-size:11.5px;color:var(--ink2);font-weight:800">—</div></div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="p-log">
+        <div class="phead"><div><h1>سجل التنفيذ</h1><div class="sub" id="logSub">—</div></div></div>
+        <div class="card"><div class="cb" style="padding:4px 6px"><table class="list" id="logTable"></table></div></div>
+      </section>
+      <section class="page" id="p-sources">
+        <div class="phead"><div><h1>منابع الأرقام</h1><div class="sub">كل رقم على اللوحة مربوط بمصدره. اللي مالوش مصدر بيظهر «—».</div></div></div>
+        <div class="card"><div class="cb"><table class="list" id="srcTable"></table></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="mbox">
+  <div class="mh"><h3>تسجيل الدخول للوحة</h3><button id="mX">✕</button></div>
+  <div class="mb">
+    <label class="fld"><span>بريد حساب اللوحة</span><input id="lgEmail" type="email" dir="ltr" placeholder="name@mail.com" autocomplete="email"></label>
+    <button class="btn primary" id="lgGo" style="width:100%;justify-content:center">ابعت لينك الدخول</button>
+    <p class="mnote" id="lgMsg">البيانات كلها وراء تسجيل الدخول. اللينك بيتبعت على بريدك وبيرجعك لنفس الصفحة.</p>
+  </div>
+</div></div>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+var SB="https://hiroryrwziovejfxlghb.supabase.co";
+var ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhpcm9yeXJ3emlvdmVqZnhsZ2hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTM5MDcsImV4cCI6MjExMjA4OTkwN30.jr4dzcjDuUGtueS6uDwAS4zohoJ7Je7LzUBGV-nkTas";
+var S={doc:null,cmds:[],daily:null,sess:null,ok:false,err:null,page:"overview",chart:"tasks",view:"board",filter:"all",q:"",sound:true,syncedAt:null};
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var NF=new Intl.NumberFormat("ar-EG-u-nu-latn");
+function nf(v){return (v==null||v===""||isNaN(v))?"—":NF.format(Number(v))}
+function dash(v){return (v==null||v==="")?"—":esc(v)}
+function pdate(s){if(!s)return null;var t=Date.parse(s);return isNaN(t)?null:new Date(t)}
+function hm(d){if(!d)return "—";return d.toLocaleTimeString("ar-EG-u-nu-latn",{hour:"2-digit",minute:"2-digit",hour12:false})}
+function dm(d){if(!d)return "—";return d.toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"short"})}
+function ago(s){var d=pdate(s);if(!d)return "—";var k=(Date.now()-d.getTime())/1000;
+  if(k<0)k=0;
+  if(k<60)return "الآن"; if(k<3600)return "من "+Math.round(k/60)+" دقيقة";
+  if(k<86400)return "من "+Math.round(k/3600)+" ساعة"; return "من "+Math.round(k/86400)+" يوم"}
+function dur(ms){if(ms==null||isNaN(ms))return "—";if(ms<1000)return NF.format(Math.round(ms))+" م.ث";return NF.format(Math.round(ms/100)/10)+" ث"}
+function clock(ms){if(ms==null||ms<0)ms=0;var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+  function z(x){return (x<10?"0":"")+x} return z(h)+":"+z(m)+":"+z(s)}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+
+/* ---------- sound ---------- */
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}return AC}
+function beep(kind){
+  if(!S.sound)return; var c=ac(); if(!c)return;
+  if(c.state==="suspended"){try{c.resume()}catch(e){}}
+  var map={nav:[520,0.05,0.05],ok:[660,0.10,0.06],err:[220,0.16,0.07],tick:[880,0.03,0.03]};
+  var cfg=map[kind]||map.nav;
+  var o=c.createOscillator(),g=c.createGain();
+  o.type=kind==="err"?"triangle":"sine"; o.frequency.value=cfg[0];
+  g.gain.value=0; o.connect(g); g.connect(c.destination);
+  var t=c.currentTime;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(cfg[2],t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+cfg[1]+0.05);
+  if(kind==="ok"){o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(880,t+cfg[1])}
+  o.start(t); o.stop(t+cfg[1]+0.08);
+}
+function toast(msg,kind){
+  var el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;
+  $("#toast").appendChild(el);setTimeout(function(){el.style.opacity="0";el.style.transform="translateY(8px)";el.style.transition=".3s";setTimeout(function(){el.remove()},320)},3200);
+  beep(kind==="err"?"err":"tick");
+}
+
+/* ---------- session + api ---------- */
+function loadSess(){try{return JSON.parse(localStorage.getItem("itqan_sess")||"null")}catch(e){return null}}
+function saveSess(o){try{localStorage.setItem("itqan_sess",JSON.stringify(o))}catch(e){}}
+function clearSess(){try{localStorage.removeItem("itqan_sess")}catch(e){}}
+function catchHash(){
+  if(location.hash.indexOf("access_token=")<0)return false;
+  try{var p=new URLSearchParams(location.hash.slice(1));
+    saveSess({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),
+      expires_at:Date.now()+(parseInt(p.get("expires_in")||"3600",10)*1000)});
+    history.replaceState(null,"",location.pathname+location.search);return true;
+  }catch(e){return false}
+}
+function refresh(){
+  var s=loadSess(); if(!s||!s.refresh_token)return Promise.reject(new Error("no refresh token"));
+  return fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",
+    headers:{apikey:ANON,"Content-Type":"application/json"},
+    body:JSON.stringify({refresh_token:s.refresh_token})})
+    .then(function(r){return r.ok?r.json():Promise.reject(new Error("refresh failed"))})
+    .then(function(j){saveSess({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+((j.expires_in||3600)*1000)});S.sess=loadSess();return true})
+}
+function api(path,opt){
+  opt=opt||{};var t=(S.sess&&S.sess.access_token)||ANON;
+  return fetch(SB+path,{method:opt.method||"GET",cache:"no-store",
+    headers:{apikey:ANON,Authorization:"Bearer "+t,"Content-Type":"application/json"},
+    body:opt.body?JSON.stringify(opt.body):undefined})
+    .then(function(r){return r.text().then(function(txt){
+      if(r.status===401&&S.sess&&S.sess.refresh_token&&!opt._retried){
+        return refresh().then(function(){opt._retried=true;return api(path,opt)});
+      }
+      if(!r.ok){var e=new Error("HTTP "+r.status);e.status=r.status;e.body=txt;throw e}
+      try{return JSON.parse(txt)}catch(e){return null}
+    })});
+}
+function loadAll(){
+  var jobs=[
+    api("/rest/v1/itqan_state?select=doc,rev,updated_at&id=eq.live_agents"),
+    api("/rest/v1/itqan_commands?row_id=eq.main&select=command_id,type,status,source,created_at,started_at,finished_at,payload,result&order=created_at.desc&limit=200"),
+    api("/rest/v1/rpc/itqan_daily_summary",{method:"POST",body:{}})
+  ];
+  return Promise.allSettled(jobs).then(function(res){
+    var row=(res[0].status==="fulfilled"&&res[0].value&&res[0].value[0])||null;
+    S.doc=row?(row.doc||null):null; S.rev=row?row.rev:null; S.rowAt=row?row.updated_at:null;
+    S.cmds=(res[1].status==="fulfilled"&&Array.isArray(res[1].value))?res[1].value:[];
+    S.daily=(res[2].status==="fulfilled")?res[2].value:null;
+    S.errs=res.map(function(r){return r.status==="rejected"?(r.reason&&r.reason.message||"error"):null});
+    S.ok=!!S.doc; S.syncedAt=Date.now();
+  });
+}
+
+/* ---------- derived ---------- */
+var ROLE={content:"المحتوى",accounts:"الحسابات",platforms:"المنصات",product:"المنتج",governance:"الحوكمة",supervisor:"الإشراف",factory:"المصنع",edit:"المونتاج",review:"المراجعة",package:"التجهيز",script:"السكريبت",produce:"الإنتاج"};
+var STAGE=["script","produce","edit","review","package"];
+function roleName(r){return ROLE[String(r||"").toLowerCase()]||dash(r)}
+function agents(){return (S.doc&&Array.isArray(S.doc.agents))?S.doc.agents:[]}
+function handoffs(){return (S.doc&&Array.isArray(S.doc.handoffs))?S.doc.handoffs:[]}
+function m(){
+  var a=agents(),c=S.cmds||[];
+  var done=c.filter(function(x){return x.status==="completed"}).length;
+  var fail=c.filter(function(x){return x.status==="failed"}).length;
+  var tmo=c.filter(function(x){return x.status==="timeout"}).length;
+  var durs=c.map(function(x){var s=pdate(x.started_at),f=pdate(x.finished_at);return (s&&f)?(f-s):null}).filter(function(v){return v!=null&&v>=0});
+  var byDay={};
+  c.forEach(function(x){var k=(x.created_at||"").slice(0,10);if(!k)return;byDay[k]=byDay[k]||{d:0,f:0};if(x.status==="completed")byDay[k].d++;else byDay[k].f++});
+  var hs=handoffs().slice().sort(function(x,y){return (pdate(x.at)||0)-(pdate(y.at)||0)});
+  return {
+    agentsTotal:S.doc?S.doc.agents_total:null, skillsTotal:S.doc?S.doc.skills_total:null,
+    generated:S.doc?S.doc.generated_at:null, registered:a.length,
+    active:a.filter(function(x){return String(x.status||"").toLowerCase()==="active"}).length,
+    openTodos:sum(a.map(function(x){return Number(x.open_todos)||0})),
+    rowsWithTodos:a.filter(function(x){return (Number(x.open_todos)||0)>0}).length,
+    cmds:c.length, done:done, fail:fail, tmo:tmo,
+    rate:c.length?done/c.length:null,
+    avgDur:durs.length?sum(durs)/durs.length:null,
+    totalDur:durs.length?sum(durs):null,
+    byDay:byDay, handoffs:hs, last:hs.length?hs[hs.length-1]:null
+  };
+}
+
+/* ---------- render: kpis ---------- */
+function kpiCard(o){
+  return '<div class="card kpi" style="--d:'+(o.d||0)+'ms">'+
+    '<div class="kt"><span class="ic">'+o.icon+'</span>'+o.title+'</div>'+
+    '<div class="kv num">'+o.value+(o.unit?'<small>'+o.unit+'</small>':'')+'</div>'+
+    '<div class="kf">'+(o.foot||'')+'</div></div>';
+}
+var ICONS={
+  users:'<svg style="width:15px;height:15px"><use href="#i-users"/></svg>',
+  grid:'<svg style="width:15px;height:15px"><use href="#i-grid"/></svg>',
+  kanban:'<svg style="width:15px;height:15px"><use href="#i-kanban"/></svg>',
+  list:'<svg style="width:15px;height:15px"><use href="#i-list"/></svg>'
+};
+function renderKpis(){
+  var x=m();
+  var html=[
+    kpiCard({d:0,icon:ICONS.users,title:"وكلاء تشغيل",value:nf(x.agentsTotal),foot:'<span class="src" title="itqan_state.doc.agents_total">agents_total</span>'+(x.agentsTotal!=null?'':' غير مسجل')}),
+    kpiCard({d:60,icon:ICONS.grid,title:"مهارات محتوى",value:nf(x.skillsTotal),foot:'<span class="src" title="itqan_state.doc.skills_total">skills_total</span>'}),
+    kpiCard({d:120,icon:ICONS.kanban,title:"وكلاء نشطين",value:nf(x.active),unit:"من "+nf(x.registered),foot:'<span class="delta '+(x.active>0?"up":"na")+'">'+nf(x.active)+' نشط</span><span class="src" title="itqan_state.doc.agents[].status">agents[].status</span>'}),
+    kpiCard({d:180,icon:ICONS.list,title:"مهام مفتوحة على الوكلاء",value:nf(x.openTodos),foot:'<span class="src" title="مجموع open_todos في itqan_state.doc.agents">Σ open_todos</span><span style="color:var(--ink3)">'+nf(x.rowsWithTodos)+' وكيل عليه شغل</span>'})
+  ].join("");
+  $("#kpis").innerHTML=html;
+  countUp();
+}
+function countUp(){
+  $$(".kpi .kv").forEach(function(el){
+    var t=el.firstChild;if(!t||t.nodeType!==3)return;
+    var raw=t.nodeValue;var target=Number(String(raw).replace(/[^\d.]/g,""));
+    if(!raw||isNaN(target)||raw==="—")return;
+    var st=performance.now(),dur=700;
+    function step(now){var k=Math.min(1,(now-st)/dur);var v=Math.round(target*(1-Math.pow(1-k,3)));
+      t.nodeValue=NF.format(v);if(k<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- render: chart ---------- */
+function renderChart(){
+  var x=m(),box=$("#bars"),leg=$("#chartLegend");
+  var data=[];
+  if(S.chart==="tasks"){
+    $("#chartTitle").textContent="المهام المفتوحة على الوكلاء";
+    data=agents().map(function(a){return {label:roleName(a.role),v:Number(a.open_todos)||0}});
+    leg.innerHTML='<span><i style="background:#3E9C74"></i>مهام مفتوحة</span><span>المصدر: itqan_state.doc.agents[].open_todos</span>';
+    $("#chartNote").textContent="عدد المهام المفتوحة لكل وكيل مسجل";
+    $("#chartTotal").textContent="الإجمالي "+nf(x.openTodos);
+  }else{
+    $("#chartTitle").textContent="أوامر منفذة يوميًا";
+    var days=Object.keys(x.byDay).sort();
+    data=days.map(function(k){return {label:dm(pdate(k+"T00:00:00Z")),v:x.byDay[k].d+x.byDay[k].f,done:x.byDay[k].d,fail:x.byDay[k].f,gold:true}});
+    leg.innerHTML='<span><i style="background:#D9B458"></i>أوامر</span><span>المصدر: itqan_commands · row_id=main</span>';
+    var dd=S.daily&&S.daily.available?(' · ملخص اليوم: '+nf(S.daily.done)+' من '+nf(S.daily.total)+' منجزة، '+nf(S.daily.open)+' مفتوحة، '+nf(S.daily.late)+' متأخرة'):'';
+    $("#chartNote").textContent="آخر "+nf(days.length)+" يوم فيه تنفيذ"+dd;
+    $("#chartTotal").textContent="الإجمالي "+nf(x.cmds);
+  }
+  var max=Math.max.apply(null,data.map(function(d){return d.v}).concat([1]));
+  box.innerHTML=data.map(function(d,i){
+    var h=Math.max(4,Math.round(d.v/max*150));
+    return '<div class="bar '+(d.gold?"gold":"")+'" title="'+esc(d.label)+': '+nf(d.v)+'">'+
+      '<b class="num">'+nf(d.v)+'</b><i style="height:0" data-h="'+h+'"></i><span>'+esc(d.label)+'</span></div>';
+  }).join("")||'<div style="color:var(--ink3);font-size:11.5px;font-weight:800;margin:auto">مفيش صفوف في المصدر</div>';
+  requestAnimationFrame(function(){$$("#bars .bar i").forEach(function(el,i){
+    setTimeout(function(){el.style.height=el.getAttribute("data-h")+"px"},40*i)})});
+}
+
+/* ---------- render: donut + timer + pipeline ---------- */
+function renderDonut(){
+  var x=m(),C=2*Math.PI*48,arc=$("#donutArc");
+  var pct=x.rate==null?0:Math.max(0,Math.min(1,x.rate));
+  arc.setAttribute("stroke-dashoffset",String(C));
+  requestAnimationFrame(function(){arc.setAttribute("stroke-dashoffset",String(C*(1-pct)))});
+  $("#donutLegend").innerHTML=
+    '<div><i style="background:#7FD1A8"></i>منجز <b>'+nf(x.done)+'</b></div>'+
+    '<div><i style="background:#E0806F"></i>فشل <b>'+nf(x.fail)+'</b></div>'+
+    '<div><i style="background:#E0A85C"></i>مهلة <b>'+nf(x.tmo)+'</b></div>'+
+    '<div style="margin-top:4px;color:var(--ink);font-size:15px;font-weight:900">'+(x.rate==null?"—":NF.format(Math.round(x.rate*100))+"%")+' نجاح</div>'+
+    '<div style="color:var(--ink3);font-size:10px">من '+nf(x.cmds)+' أمر · متوسط الزمن '+(x.avgDur==null?"—":dur(x.avgDur))+'</div>';
+}
+var TICK=null;
+function renderTimer(){
+  var x=m(),last=x.last;
+  if(TICK){clearInterval(TICK);TICK=null}
+  if(!last){$("#timerBig").textContent="—";$("#timerSub").textContent="مفيش تسليم مسجل في handoffs";$("#timerPills").innerHTML="";return}
+  var t0=pdate(last.at);
+  function paint(){
+    var el=Date.now()-(t0?t0.getTime():Date.now());
+    $("#timerBig").textContent=t0?clock(el):"—";
+    $("#timerSub").textContent=(last.job?("الشغل "+last.job+" · "):"")+roleName(last.from_role)+" ← "+roleName(last.to_role)+(t0?(" · "+hm(t0)):"");
+  }
+  paint();TICK=setInterval(paint,1000);
+  $("#timerPills").innerHTML='<span class="tpill">'+esc(ROLE[last.stage]||last.stage||"—")+'</span>'+
+    '<span class="tpill">'+(t0?dm(t0):"—")+'</span><span class="tpill">'+nf(handoffs().length)+' تسليم مسجل</span>';
+}
+function renderPipeline(sel){
+  var hs=handoffs(),done={};
+  hs.forEach(function(h){if(h.stage)done[h.stage]=h.at});
+  var el=$(sel);if(!el)return;
+  el.innerHTML=STAGE.map(function(s){
+    var at=done[s];
+    return '<span class="fpill '+(at?"on":"")+'" title="'+(at?esc(at):"مش في handoffs")+'">'+(ROLE[s]||s)+' · '+(at?("اتسلّم "+hm(pdate(at))):"غير مسجل")+'</span>';
+  }).join("");
+}
+
+/* ---------- render: agents ---------- */
+function statusPill(s){
+  var k=String(s||"").toLowerCase();
+  if(k==="active")return '<span class="st ok"><span class="pulse"></span>نشط</span>';
+  if(k==="idle")return '<span class="st wait">خامل</span>';
+  if(k==="offline")return '<span class="st none">غير متصل</span>';
+  return '<span class="st none">'+(s?esc(s):"غير مسجل")+'</span>';
+}
+function renderAgents(){
+  var x=m(),a=agents();
+  $("#agentsSub").innerHTML='<b>'+nf(x.active)+'</b> نشط من <b>'+nf(x.registered)+'</b> وكيل مسجل · <b>'+nf(x.openTodos)+'</b> مهمة مفتوحة · المصدر itqan_state.doc';
+  $("#agentsChip").textContent="agents_total "+nf(x.agentsTotal);
+  if(!a.length){$("#agentsGrid").innerHTML='<div class="card"><div class="cb" style="color:var(--ink3);font-weight:800;font-size:12px">مفيش صفوف وكلاء في itqan_state.doc دلوقتي.</div></div>';return}
+  $("#agentsGrid").innerHTML=a.filter(function(r){
+    if(!S.q)return true;var s=(roleName(r.role)+" "+(r.assignment_short||"")).toLowerCase();return s.indexOf(S.q.toLowerCase())>=0;
+  }).map(function(r,i){
+    var ot=Number(r.open_todos);
+    return '<div class="card agent" style="--d:'+(i*70)+'ms">'+
+      '<div class="ava">'+esc(String(roleName(r.role)).slice(0,1))+'</div>'+
+      '<div style="min-width:0;flex:1">'+
+        '<div style="display:flex;align-items:center;gap:8px"><div class="an">'+esc(roleName(r.role))+'</div>'+statusPill(r.status)+'</div>'+
+        '<div class="as">'+dash(r.assignment_short)+'</div>'+
+        '<div class="am"><span class="mini">مهام مفتوحة <b>'+nf(isNaN(ot)?null:ot)+'</b></span>'+
+          '<span class="mini">آخر نشاط <b>'+ago(r.last_active)+'</b></span>'+
+          '<span class="mini">كود الدور <b dir="ltr">'+dash(r.role)+'</b></span></div>'+
+      '</div></div>';
+  }).join("");
+}
+
+/* ---------- render: tasks ---------- */
+var TYPES={ "task.create":"إنشاء مهمة","task.close":"إقفال مهمة","task.reopen":"إعادة فتح","task.update":"تحديث مهمة","decision.apply":"تطبيق قرار","noop.executor_probe":"فحص منفذ"};
+function typeName(t){return TYPES[t]||t||"—"}
+function taskTitle(c){var p=c.payload||{};return p.title||typeName(c.type)}
+function cmdDur(c){var s=pdate(c.started_at),f=pdate(c.finished_at);return (s&&f)?(f-s):null}
+function renderTasks(){
+  var x=m(),c=S.cmds.slice();
+  if(S.filter!=="all")c=c.filter(function(r){return r.type===S.filter});
+  if(S.q)c=c.filter(function(r){return (String(taskTitle(r))+" "+String(r.result||"")).toLowerCase().indexOf(S.q.toLowerCase())>=0});
+  var cols=[
+    {k:"completed",t:"منجزة",col:"#7FD1A8"},
+    {k:"failed",t:"فشلت",col:"#E0806F"},
+    {k:"timeout",t:"مهلة",col:"#E0A85C"}
+  ];
+  $("#tasksSub").innerHTML='<b>'+nf(x.cmds)+'</b> أمر في itqan_commands (row_id=main) · <b>'+nf(x.done)+'</b> منجز · <b>'+nf(x.fail)+'</b> فشل · <b>'+nf(x.tmo)+'</b> مهلة';
+  $("#taskFilters").innerHTML=['all','task.create','decision.apply','task.reopen','task.update'].map(function(k){
+    return '<button class="fpill '+(S.filter===k?"on":"")+'" data-f="'+k+'">'+(k==="all"?"الكل":typeName(k))+'</button>';
+  }).join("")+'<span style="font-size:10.5px;color:var(--ink3);font-weight:800;margin-inline-start:auto">المصدر: itqan_commands.payload.title · الحالة: status</span>';
+  $$("#taskFilters .fpill").forEach(function(b){b.onclick=function(){S.filter=b.getAttribute("data-f");beep("nav");renderTasks()}});
+  $("#board").innerHTML=cols.map(function(col,ci){
+    var rows=c.filter(function(r){return r.status===col.k}).slice(0,12);
+    var all=c.filter(function(r){return r.status===col.k}).length;
+    return '<div class="col"><div class="colh"><i style="background:'+col.col+'"></i>'+col.t+'<span class="n">'+nf(all)+'</span></div>'+
+      (rows.length?rows.map(function(r,i){
+        var d=cmdDur(r),t=String(taskTitle(r)),tag=r.status==="failed"?"hi":(r.status==="timeout"?"mid":"lo");
+        return '<div class="task" style="--d:'+(ci*60+i*30)+'ms">'+
+          '<div class="tt">'+esc(t)+'</div>'+
+          '<div class="tm"><span class="tag '+tag+'">'+esc(typeName(r.type))+'</span>'+
+            '<span>'+hm(pdate(r.created_at))+' · '+dm(pdate(r.created_at))+'</span>'+
+            '<span class="ms">'+(d==null?"—":dur(d))+'</span></div></div>';
+      }).join(""):'<div style="color:var(--ink3);font-size:11px;font-weight:800;padding:6px 4px">مفيش صفوف</div>')+'</div>';
+  }).join("");
+  var list=$("#taskList");
+  list.innerHTML='<tr><th>الوقت</th><th>العنوان</th><th>النوع</th><th>الحالة</th><th>المدة</th></tr>'+
+    c.slice(0,60).map(function(r){
+      var st=r.status==="completed"?'<span class="st ok">منجز</span>':(r.status==="failed"?'<span class="st fail">فشل</span>':'<span class="st wait">مهلة</span>');
+      return '<tr><td class="num">'+hm(pdate(r.created_at))+'<br><span style="font-size:10px;color:var(--ink3)">'+dm(pdate(r.created_at))+'</span></td>'+
+        '<td><b>'+esc(String(taskTitle(r)).slice(0,70))+'</b></td><td>'+esc(typeName(r.type))+'</td><td>'+st+'</td><td class="num">'+dur(cmdDur(r))+'</td></tr>';
+    }).join("");
+}
+
+/* ---------- render: offices ---------- */
+function renderOffices(){
+  var x=m(),a=agents(),hs=handoffs();
+  var busy=a.filter(function(r){return String(r.status).toLowerCase()==="active"||(Number(r.open_todos)||0)>0});
+  $("#officesSub").innerHTML='<b>'+nf(a.length)+'</b> مكتب مسجل · <b>'+nf(busy.length)+'</b> مشغول · <b>'+nf(hs.length)+'</b> تسليم في قاعة التسليم';
+  $("#officesChip").textContent="إشغال "+nf(busy.length)+"/"+nf(a.length);
+  $("#studios").innerHTML=
+    '<div class="studio"><div class="sh"><h4>مكاتب الوكلاء</h4><span class="ss">itqan_state.doc.agents</span><span class="occ">'+nf(busy.length)+' من '+nf(a.length)+' مشغول</span></div>'+
+      '<div class="desks">'+a.map(function(r,i){
+        var b=String(r.status).toLowerCase()==="active"||(Number(r.open_todos)||0)>0;
+        return '<div class="desk '+(b?"busy":"")+'" style="--d:'+(i*50)+'ms">'+
+          '<div class="dn">'+esc(roleName(r.role))+'</div>'+
+          '<div class="ds">'+(b?'<span class="pulse"></span>':'<span style="width:7px;height:7px;border-radius:50%;background:#3A4A41;display:inline-block"></span>')+
+            (b?"مشغول":"فاضي")+'</div>'+
+          '<div class="ds">مهام <b style="color:var(--ink)">'+nf(Number(r.open_todos)||0)+'</b></div></div>';
+      }).join("")+'</div></div>'+
+    '<div class="studio"><div class="sh"><h4>قاعة التسليم</h4><span class="ss">itqan_state.doc.handoffs</span><span class="occ">'+nf(hs.length)+' تسليم</span></div>'+
+      '<div class="desks">'+(hs.length?hs.slice().reverse().map(function(h,i){
+        return '<div class="desk busy" style="--d:'+(i*50)+'ms"><div class="dn">'+esc(ROLE[h.stage]||h.stage||"—")+'</div>'+
+          '<div class="ds">'+esc(h.job||"—")+'</div><div class="ds">'+roleName(h.from_role)+' ← '+roleName(h.to_role)+'</div>'+
+          '<div class="ds num">'+hm(pdate(h.at))+' · '+dm(pdate(h.at))+'</div></div>';
+      }).join(""):'<div style="color:var(--ink3);font-size:11px;font-weight:800">مفيش تسليم مسجل</div>')+'</div></div>';
+  $("#occBig").textContent=nf(busy.length)+" / "+nf(a.length);
+  $("#occSub").textContent="مكتب مشغول من إجمالي المسجلين · المصدر agents[].status + open_todos";
+  var max=Math.max.apply(null,a.map(function(r){return Number(r.open_todos)||0}).concat([1]));
+  $("#occBars").innerHTML=a.map(function(r,i){
+    var v=Number(r.open_todos)||0,h=Math.max(4,Math.round(v/max*92));
+    return '<div class="bar" title="'+esc(roleName(r.role))+': '+nf(v)+'"><b class="num">'+nf(v)+'</b><i style="height:0" data-h="'+h+'"></i><span>'+esc(roleName(r.role))+'</span></div>';
+  }).join("");
+  requestAnimationFrame(function(){$$("#occBars .bar i").forEach(function(el,i){setTimeout(function(){el.style.height=el.getAttribute("data-h")+"px"},40*i)})});
+  var idle=a.filter(function(r){return !(Number(r.open_todos)||0)});
+  $("#idleList").innerHTML=idle.length?idle.map(function(r){return '· '+esc(roleName(r.role))+' — '+statusPill(r.status)}).join("<br>"):
+    'مفيش وكيل مسجل من غير مهمة مفتوحة دلوقتي.';
+}
+
+/* ---------- render: log + sources ---------- */
+function renderLog(){
+  var c=S.cmds;
+  $("#logSub").innerHTML='آخر <b>'+nf(Math.min(c.length,60))+'</b> من <b>'+nf(c.length)+'</b> أمر · المصدر itqan_commands (row_id=main)';
+  $("#logTable").innerHTML='<tr><th>الوقت</th><th>النوع</th><th>العنوان</th><th>الحالة</th><th>المدة</th><th>النتيجة</th></tr>'+
+    c.slice(0,60).map(function(r){
+      var st=r.status==="completed"?'<span class="st ok">منجز</span>':(r.status==="failed"?'<span class="st fail">فشل</span>':'<span class="st wait">مهلة</span>');
+      return '<tr><td class="num">'+hm(pdate(r.created_at))+'<br><span style="font-size:10px;color:var(--ink3)">'+dm(pdate(r.created_at))+'</span></td>'+
+        '<td>'+esc(typeName(r.type))+'</td><td><b>'+esc(String(taskTitle(r)).slice(0,58))+'</b></td><td>'+st+'</td>'+
+        '<td class="num">'+dur(cmdDur(r))+'</td><td style="font-size:10.5px;color:var(--ink3)">'+esc(String(r.result||"—").slice(0,60))+'</td></tr>';
+    }).join("");
+}
+function renderSources(){
+  var x=m();
+  var rows=[
+    ["وكلاء تشغيل",nf(x.agentsTotal),"itqan_state.doc.agents_total"],
+    ["مهارات محتوى",nf(x.skillsTotal),"itqan_state.doc.skills_total"],
+    ["وكلاء مسجلين",nf(x.registered),"itqan_state.doc.agents[] (طول المصفوفة)"],
+    ["وكلاء نشطين",nf(x.active),"عدد الصفوف اللي status = active"],
+    ["مهام مفتوحة",nf(x.openTodos),"مجموع open_todos في agents[]"],
+    ["آخر مزامنة للصف",x.generated?(dm(pdate(x.generated))+" "+hm(pdate(x.generated))):"—","itqan_state.doc.generated_at"],
+    ["تسليمات مسجلة",nf(x.handoffs.length),"itqan_state.doc.handoffs[]"],
+    ["آخر تسليم",x.last?(hm(pdate(x.last.at))+" · "+(ROLE[x.last.stage]||x.last.stage||"—")):"—","handoffs[].at + stage"],
+    ["أوامر منفذة",nf(x.cmds),"itqan_commands where row_id = main"],
+    ["منجز / فشل / مهلة",nf(x.done)+" / "+nf(x.fail)+" / "+nf(x.tmo),"itqan_commands.status"],
+    ["نسبة النجاح",x.rate==null?"—":NF.format(Math.round(x.rate*100))+"%","منجز ÷ إجمالي الأوامر"],
+    ["متوسط زمن التنفيذ",x.avgDur==null?"—":dur(x.avgDur),"finished_at − started_at لكل أمر"],
+    ["إجمالي زمن التنفيذ",x.totalDur==null?"—":dur(x.totalDur),"مجموع نفس الفروق"],
+    ["ملخص اليوم",(S.daily&&S.daily.available)?(nf(S.daily.done)+" / "+nf(S.daily.total)+" منجزة · "+nf(S.daily.open)+" مفتوحة · "+nf(S.daily.late)+" متأخرة"):"—","rpc itqan_daily_summary()"],
+    ["ساعات عمل مسجّلة","—","مفيش مصدر لساعات العمل في itqan_state ولا itqan_commands؛ الرقم مش بيتحسب"]
+  ];
+  $("#srcTable").innerHTML='<tr><th>الرقم</th><th>القيمة</th><th>المصدر</th></tr>'+
+    rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td class="num">'+r[1]+'</td><td style="color:var(--ink3);font-size:10.5px" dir="ltr">'+esc(r[2])+'</td></tr>'}).join("");
+}
+
+/* ---------- chrome / lock / login ---------- */
+function sessEmail(){
+  try{var s=loadSess();if(!s)return "";if(s.email)return s.email;
+    var t=s.access_token;if(!t)return "";var p=t.split(".")[1]||"";
+    p=p.replace(/-/g,"+").replace(/_/g,"/");
+    var b=atob(p),out="";for(var i=0;i<b.length;i++){out+="%"+("00"+b.charCodeAt(i).toString(16)).slice(-2)}
+    var j=JSON.parse(decodeURIComponent(out));return j.email||"";
+  }catch(e){return ""}
+}
+function paintChrome(){
+  var x=m(),signed=!!(S.sess&&S.sess.access_token);
+  $("#loginBtn").querySelector("span").textContent=signed?"الجلسة":"دخول";
+  $("#loginBtn").className="btn "+(signed?"":"primary");
+  var sync=$("#syncChip"),txt=$("#syncTxt");
+  if(!signed){sync.className="chip warn";txt.textContent="غير مسجل"}
+  else if(S.ok&&S.syncedAt){sync.className="chip";txt.textContent="متصل · "+hm(new Date(S.syncedAt))}
+  else if(S.err){sync.className="chip warn";txt.textContent="خطأ قراءة"}
+  else{sync.className="chip warn";txt.textContent="بيقرأ…"}
+  var em=sessEmail();
+  $("#whoAv").textContent=em?em.slice(0,1).toUpperCase():"؟";
+  $("#whoName").textContent=em||(signed?"جلسة مسجلة":"غير مسجل");
+  $("#whoSub").textContent=signed?("rev "+nf(S.rev)):"سجّل الدخول لعرض البيانات";
+  var h=new Date().getHours(),g=h<12?"صباح الخير":(h<18?"مساء الخير":"مساء الخير");
+  $("#greet").textContent=g;
+  var x2=m();
+  $("#greetSub").innerHTML=(new Date()).toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})+
+    ' · <b>'+nf(x2.active)+'</b> وكيل نشط من <b>'+nf(x2.registered)+'</b> · <b>'+nf(x2.openTodos)+'</b> مهمة مفتوحة'+
+    (x2.generated?(' · آخر مزامنة '+hm(pdate(x2.generated))):'');
+  $("#rangeChip").textContent=(S.daily&&S.daily.day)?("اليوم "+dm(pdate(S.daily.day+"T00:00:00Z"))):"اليوم";
+  $("#nav-agents").textContent=nf(x2.registered);
+  $("#nav-tasks").textContent=nf(x2.cmds);
+  $("#nav-offices").textContent=nf(agents().filter(function(r){return String(r.status).toLowerCase()==="active"||(Number(r.open_todos)||0)>0}).length);
+  $("#nav-log").textContent=nf(x2.cmds);
+}
+function showLock(){
+  var w=document.querySelector(".wrap");
+  var el=document.getElementById("lockBox");
+  if(!el){el=document.createElement("div");el.id="lockBox";el.className="lock";
+    el.innerHTML='<div class="li"><svg style="width:24px;height:24px"><use href="#i-lock"/></svg></div>'+
+      '<h2>الصفحة دي وراء تسجيل الدخول</h2>'+
+      '<p>الشكل بس هو اللي ظاهر للعامة. أرقام الوكلاء والمهام والتسليمات بتتقرأ من itqan_state وitqan_commands بجلستك بعد الدخول.</p>'+
+      '<button class="btn primary" id="lockGo" style="margin-top:14px">سجّل الدخول</button>';
+    w.insertBefore(el,w.firstChild)}
+  el.classList.remove("hide");
+  $$(".page").forEach(function(p){p.classList.add("hide")});
+  var b=document.getElementById("lockGo"); if(b)b.onclick=openLogin;
+}
+function hideLock(){
+  var el=document.getElementById("lockBox"); if(el)el.classList.add("hide");
+  $$(".page").forEach(function(p){p.classList.remove("hide")});
+}
+function openLogin(){
+  $("#modal").classList.add("open");
+  setTimeout(function(){var i=$("#lgEmail");if(i)i.focus()},80);
+}
+function closeLogin(){$("#modal").classList.remove("open")}
+function sendOtp(){
+  var e=$("#lgEmail").value.trim(),msg=$("#lgMsg");
+  if(e.indexOf("@")<0){msg.textContent="اكتب بريد صحيح.";beep("err");return}
+  msg.textContent="بنبعت…";
+  fetch(SB+"/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",
+    headers:{apikey:ANON,"Content-Type":"application/json"},body:JSON.stringify({email:e,create_user:false})})
+    .then(function(r){return r.text().then(function(t){return {ok:r.ok,st:r.status,t:t}})})
+    .then(function(x){
+      if(x.ok){msg.textContent="اتبعت لينك الدخول على "+e+" — افتحه من نفس المتصفح وهترجع هنا.";beep("ok")}
+      else{msg.textContent="فشل ("+x.st+"): "+String(x.t).slice(0,140);beep("err")}
+    }).catch(function(err){msg.textContent="فشل: "+err.message;beep("err")});
+}
+
+/* ---------- router ---------- */
+function showPage(name){
+  if(!document.getElementById("p-"+name))name="overview";
+  S.page=name;
+  $$(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+name)});
+  $$("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-page")===name)});
+  try{history.replaceState(null,"","#"+name)}catch(e){}
+  if(name==="overview"){renderChart();renderDonut();renderTimer()}
+  if(name==="agents")renderAgents();
+  if(name==="tasks")renderTasks();
+  if(name==="offices")renderOffices();
+  if(name==="log")renderLog();
+  if(name==="sources")renderSources();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderAll(){
+  renderKpis();renderChart();renderDonut();renderTimer();renderPipeline("#pipelineMini");
+  renderAgents();renderTasks();renderOffices();renderLog();renderSources();paintChrome();
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  S.sound=(localStorage.getItem("itqan.sound")!=="0");
+  paintSound();
+  var hashPage=(location.hash||"").replace("#","");
+  if(hashPage)showPage(hashPage);
+  $$("#nav a").forEach(function(a){
+    a.onclick=function(e){e.preventDefault();beep("nav");showPage(a.getAttribute("data-page"))};
+  });
+  $$("#chartTabs button").forEach(function(b){b.onclick=function(){
+    S.chart=b.getAttribute("data-t");$$("#chartTabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+    beep("nav");renderChart()}});
+  $$("#viewTabs button").forEach(function(b){b.onclick=function(){
+    S.view=b.getAttribute("data-v");$$("#viewTabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+    $("#board").classList.toggle("hide",S.view!=="board");
+    $("#listCard").classList.toggle("hide",S.view!=="list");beep("nav")}});
+  $("#loginBtn").onclick=function(){beep("nav");openLogin()};
+  $("#mX").onclick=closeLogin;
+  $("#modal").onclick=function(e){if(e.target===$("#modal"))closeLogin()};
+  $("#lgGo").onclick=sendOtp;
+  $("#lgEmail").onkeydown=function(e){if(e.key==="Enter")sendOtp()};
+  $("#soundBtn").onclick=function(){S.sound=!S.sound;localStorage.setItem("itqan.sound",S.sound?"1":"0");paintSound();beep("nav");toast(S.sound?"الصوت شغال":"الصوت مقفول")};
+  $("#refreshBtn").onclick=function(){beep("nav");refreshData(true)};
+  $("#q").oninput=function(){S.q=this.value.trim();renderAgents();renderTasks()};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLogin()});
+
+  var cameBack=catchHash();
+  S.sess=loadSess();
+  if(cameBack){toast("تم الدخول","ok")}
+  if(!S.sess){showLock();paintChrome();renderSources();return}
+  if(S.sess.expires_at&&S.sess.expires_at<Date.now()+30000){
+    refresh().catch(function(){}).then(function(){S.sess=loadSess();refreshData(false)});
+  }else{refreshData(false)}
+  setInterval(function(){if(document.visibilityState==="visible"&&S.sess)refreshData(false)},300000);
+}
+function paintSound(){
+  var b=$("#soundBtn");
+  b.innerHTML='<svg style="width:16px;height:16px"><use href="#'+(S.sound?"i-sound":"i-mute")+'"/></svg>';
+  b.classList.toggle("act",S.sound);
+}
+function refreshData(manual){
+  if(manual)toast("بيحدّث…");
+  return loadAll().then(function(){
+    S.sess=loadSess();
+    if(!S.ok&&!S.sess){showLock();paintChrome();return}
+    hideLock();renderAll();
+    if(manual)toast(S.ok?"اتحدّث":"مقدرتش أقرأ البيانات",S.ok?"ok":"err");
+    beep(S.ok?"ok":"err");
+  }).catch(function(e){
+    S.err=e&&e.message;showLock();paintChrome();
+    if(manual)toast("فشل: "+(e&&e.message||e),"err");
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
+</body>
+</html>
