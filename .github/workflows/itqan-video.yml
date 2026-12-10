@@ -54,8 +54,8 @@ jobs:
             --video-source pixabay \
             --video-aspect "$ASPECT" \
             --video-concat-mode random \
-            --video-transition-mode FadeIn \
-            --subtitle-enabled true
+            --video-transition-mode fade-in \
+            --subtitle-enabled
       - uses: actions/upload-artifact@v4
         with:
           name: itqan-video
