@@ -21,7 +21,11 @@ h2{font-size:15px;font-weight:800;color:var(--gold);margin:24px 0 10px}
 .strip .sst{color:var(--tx2);font-size:12px}
 .strip button{margin-inline-start:auto;background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 .strip .smsg{display:none;width:100%;color:var(--tx2);font-size:11.5px;margin-top:4px}
-.chgline{font-size:15px;font-weight:900;margin-top:9px}
+.chgline{font-size:17px;font-weight:900;margin:0}
+.p.yt{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.p.yt .yr{min-width:230px}
+.p.yt .yl{text-align:left}
+@media(max-width:560px){.p.yt{display:block}.p.yt .yl{text-align:right;margin-top:12px}}
 .chgnote{font-size:11.5px;color:var(--tx2);margin-top:3px}
 .p{background:linear-gradient(160deg,#0e1c36,#0a1528);border:1px solid var(--line);border-radius:16px;padding:14px}
 .p .nm{font-size:13px;font-weight:800;color:var(--tx2);margin-bottom:8px}
@@ -86,12 +90,14 @@ var p7=daily.slice(-14,-7).reduce(function(a,x){return a+(x.views||0)},0);
 var chg=p7>0?Math.round((l7-p7)/p7*100):null;
 var cls=chg===null?'flat':(chg>5?'up':(chg<-5?'down':'flat'));
 var verdict=chg===null?'مفيش داتا كفاية':(chg>5?'طالع':(chg<-5?'نازل':'ثابت'));
-var yt='<div class="p"><div class="nm">يوتيوب</div>'
+var chgTxt=(chg===null?'—':(chg>0?'+':'')+n(chg)+'٪');
+var yt='<div class="p yt"><div class="yr">'
++'<div class="nm">يوتيوب</div>'
 +'<div class="big">'+n(ch.views)+'</div><div class="lab">إجمالي المشاهدات</div>'
 +'<div class="row"><span>المشتركين</span><b>'+n(ch.subscribers)+'</b></div>'
-+'<div class="row"><span>مشاهدات آخر ٧ أيام</span><b>'+n(l7)+'</b></div>'
-+'<div class="chgline '+cls+'">'+(chg===null?'—':(chg>0?'+':'')+n(chg)+'٪')+' · '+verdict+'</div>'
-+'<div class="chgnote">مشاهدات آخر ٧ أيام مقابل الـ٧ اللي قبلهم</div></div>';
++'<div class="row"><span>مشاهدات آخر ٧ أيام</span><b>'+n(l7)+'</b></div></div>'
++'<div class="yl"><div class="chgline '+cls+'">'+chgTxt+' · '+verdict+'</div>'
++'<div class="chgnote">مشاهدات آخر ٧ أيام مقابل الـ٧ اللي قبلهم</div></div></div>';
 document.getElementById('plats').innerHTML=yt+offTiles(['تيك توك','إنستجرام','فيسبوك']);
 var pub=vids.filter(function(v){return v.privacy==='public'});
 var byViews=pub.slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
