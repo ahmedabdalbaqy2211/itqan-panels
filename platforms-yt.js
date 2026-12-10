@@ -139,10 +139,13 @@
       + ['تيك توك', 'إنستجرام', 'فيسبوك'].map(function (nm) {
           return '<div class="prow"><span>' + nm + '</span><span class="st">لسه مش موصولة</span></div>';
         }).join('');
-    document.body.appendChild(p);
+    (document.getElementById('top') || document.body).appendChild(p);
   }
 
-  function mount() { document.body.appendChild(sec); mountPlatforms(); load(); }
+  function mount() {
+    var host = document.getElementById('top') || document.body;
+    host.appendChild(sec); mountPlatforms(); load();
+  }
 
   function load() {
     fetch('data/youtube.json?t=' + Date.now(), { cache: 'no-store' })
