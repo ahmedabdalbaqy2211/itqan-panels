@@ -21,7 +21,7 @@ header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:1
 h1{margin:0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
 .hd-date{color:var(--tx2);font-size:13px}
 .hd-upd{color:var(--tx2);font-size:12px;margin-inline-start:auto}
-.stale{color:var(--down);font-weight:800}
+.note{color:var(--tx2);font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .pc{background:linear-gradient(160deg,#0e1c36,#0a1528);border:1px solid var(--line);border-radius:16px;padding:13px 14px 14px;display:flex;flex-direction:column;min-width:0;min-height:250px}
 .pc .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -326,13 +326,15 @@ function best4(ch,vids,tt){
 function paint(yt,tt){
   var ch=(yt&&yt.channel)||{}, vids=(yt&&yt.videos)||[], daily=((yt&&yt.analytics_daily)||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
   var T=tt?ttShape(tt):null;
-  var st=new Date(yt&&yt.generated_at);
-  var mins=isNaN(st)?null:Math.round((Date.now()-st.getTime())/60000);
-  var parts=[];
-  if(yt) parts.push('يوتيوب '+hh(yt.generated_at));
-  if(T&&T.gen) parts.push('تيك توك '+hh(T.gen));
+  var parts=[], ages=[];
+  if(yt&&yt.generated_at){parts.push('يوتيوب '+hh(yt.generated_at)); ages.push(new Date(yt.generated_at).getTime());}
+  if(T&&T.gen){parts.push('تيك توك '+hh(T.gen)); ages.push(new Date(T.gen).getTime());}
+  if(window.META&&META.ig&&META.ig.generated_at){parts.push('إنستجرام '+hh(META.ig.generated_at)); ages.push(new Date(META.ig.generated_at).getTime());}
+  if(window.META&&META.fb&&META.fb.generated_at){parts.push('فيسبوك '+hh(META.fb.generated_at)); ages.push(new Date(META.fb.generated_at).getTime());}
+  ages=ages.filter(function(x){return !isNaN(x)});
+  var mins=ages.length?Math.round((Date.now()-Math.min.apply(null,ages))/60000):null;
   document.getElementById('upd').innerHTML=(parts.length?'آخر تحديث: '+parts.join(' · '):'مفيش أرقام محدثة')
-    +(mins!==null&&mins>60?' <span class="stale">· أرقام يوتيوب قديمة ('+n(mins)+' دقيقة)</span>':'');
+    +(mins!==null&&mins>360?' <span class="note">· آخر سحب من '+n(Math.round(mins/60))+' ساعة</span>':'');
   document.getElementById('cards').innerHTML=(yt?ytCard(ch,vids,daily,yt.generated_at):nodataCard('يوتيوب','ملف أرقام يوتيوب مش متاح دلوقتي'))
     +ttCard(T)+META.igCard(META.ig)+META.fbCard(META.fb);
   document.getElementById('best4').innerHTML=yt?best4(ch,vids,T):'<div class="t">الدرس</div><div class="a">مفيش أرقام يوتيوب دلوقتي.</div>';
