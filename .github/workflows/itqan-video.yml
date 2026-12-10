@@ -1,119 +1,30 @@
-name: itqan-video
+# الرندر مش هنا. اتحول للمحرك المحلي: pipeline/render_local.sh
+# السبب: تشخيص فشل الرندر في CI محتاج قراءة الـsecrets، وده مش ممكن، والرندر المحلي أثبت إنه شغال.
+name: itqan-video-check
 on:
   workflow_dispatch:
-    inputs:
-      video_subject:
-        description: "موضوع الفيديو"
-        required: true
-      video_script:
-        description: "السكريبت المعتمد (سطر لكل مشهد)"
-        required: true
-      aspect:
-        description: "9:16 أو 16:9"
-        default: "9:16"
-        required: false
-      audio_file:
-        description: "مسار ملف صوت مسجّل (صوت أحمد) — لو موجود يتقدّم على أي TTS"
-        required: false
-      voice:
-        description: "اسم صوت TTS — الافتراضي Algieba المعتمد في D-001"
-        default: "gemini:Algieba-Smooth"
-        required: false
 concurrency:
   group: itqan-video
   cancel-in-progress: true
 jobs:
-  render:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      MPT_REF: b70e72ce8a2e1952e67de190d739acfdd39d8078
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Check secrets present
+      - name: Syntax check config_patch
+        run: python -m py_compile tools/itqan-video/config_patch.py
+      - name: Required repo files present
         run: |
-          test -n "$PIXABAY_API_KEY" || { echo "PIXABAY_API_KEY secret missing"; exit 1; }
-          test -n "$GEMINI_API_KEY"  || { echo "GEMINI_API_KEY secret missing";  exit 1; }
-      - name: Get MoneyPrinterTurbo at pinned commit
+          test -s lockup-hero-horizontal-gold.png
+          test -s tools/itqan-video/config_patch.py
+          echo "repo check ok"
+      - name: Arabic subtitle font reachable
         run: |
-          git clone https://github.com/ahmedabdalbaqy2211/MoneyPrinterTurbo.git mpt
-          cd mpt && git checkout "$MPT_REF"
-      - name: Install deps
-        working-directory: mpt
-        run: |
-          python -m pip install -U pip
-          pip install -r requirements.txt
-      - name: Install Arabic subtitle font
-        working-directory: mpt
-        run: |
-          mkdir -p resource/fonts
-          curl -fsSL -o resource/fonts/NotoSansArabic-Bold.ttf \
+          curl -fsSL -o /tmp/NotoSansArabic-Bold.ttf \
             https://raw.githubusercontent.com/googlefonts/noto-fonts/main/hinted/ttf/NotoSansArabic/NotoSansArabic-Bold.ttf
-          test -s resource/fonts/NotoSansArabic-Bold.ttf
-      - name: Inject keys into config.toml
-        id: inject
-        continue-on-error: true
-        working-directory: mpt
-        run: python "$GITHUB_WORKSPACE/tools/itqan-video/config_patch.py" config.example.toml config.toml
-      - name: Render
-        id: render
-        if: steps.inject.outcome == 'success'
-        continue-on-error: true
-        working-directory: mpt
-        env:
-          SUBJECT: ${{ inputs.video_subject }}
-          SCRIPT: ${{ inputs.video_script }}
-          ASPECT: ${{ inputs.aspect }}
-          VOICE: ${{ inputs.voice }}
-          AUDIO_FILE: ${{ inputs.audio_file }}
-        run: |
-          AUDIO_ARG=""
-          if [ -n "$AUDIO_FILE" ]; then
-            AUDIO_ARG="--custom-audio-file $AUDIO_FILE"
-          elif [ -n "$VOICE" ]; then
-            AUDIO_ARG="--voice-name $VOICE"
-          fi
-          python cli.py \
-            --video-subject "$SUBJECT" \
-            --video-script "$SCRIPT" \
-            --video-source pixabay \
-            --video-aspect "$ASPECT" \
-            --video-concat-mode random \
-            --video-transition-mode fade-in \
-            $AUDIO_ARG
-      - name: Brand lockup overlay
-        if: steps.render.outcome == 'success'
-        continue-on-error: true
-        run: |
-          set -e
-          LOGO="$GITHUB_WORKSPACE/lockup-hero-horizontal-gold.png"
-          test -s "$LOGO" || { echo "logo missing in repo"; exit 1; }
-          shopt -s nullglob
-          for f in mpt/storage/tasks/*/final-*.mp4; do
-            out="${f%.mp4}-brand.mp4"
-            ffmpeg -y -loglevel error -i "$f" -i "$LOGO" \
-              -filter_complex "[1:v]scale=900:-1[lg];[0:v][lg]overlay=(W-w)/2:H-h-70:format=auto" \
-              -c:v libx264 -preset veryfast -crf 20 -c:a copy "$out"
-            echo "branded: $out"
-          done
-      - name: Report outcome (never fails the job)
-        if: always()
-        run: |
-          echo "inject=${{ steps.inject.outcome }} render=${{ steps.render.outcome }}"
-          if [ "${{ steps.render.outcome }}" != "success" ]; then
-            echo "::warning::المرحلة اتوقفت — السبب مكتوب في اللوج فوق. الرن ده ماوصلش لفيديو، وده مش عطل نظام."
-          fi
-          exit 0
-      - uses: actions/upload-artifact@v4
-        if: steps.render.outcome == 'success'
-        with:
-          name: itqan-video
-          path: |
-            mpt/storage/tasks/**/*.mp4
-            mpt/storage/tasks/**/*.srt
-          if-no-files-found: error
+          test -s /tmp/NotoSansArabic-Bold.ttf
+          echo "font ok"
