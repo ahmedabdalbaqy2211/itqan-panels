@@ -125,25 +125,34 @@
     + '<div id="ytx-body" hidden></div>';
 
   var PLCSS = ''
-    + '#plx{background:#fff;border:1px solid rgba(13,30,48,.1);border-radius:22px;padding:18px;margin:18px auto;max-width:1100px;color:#0d1e30;'
+    + '#plx{width:100%;background:#fff;border:1px solid rgba(13,30,48,.1);border-radius:22px;padding:18px;margin:18px auto;max-width:1100px;color:#0d1e30;'
     + 'font-family:"Cairo","Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px rgba(13,30,48,.10);direction:rtl;text-align:right}'
+    + '#plx *{box-sizing:border-box}'
     + '#plx h2{margin:0 0 4px;font-size:clamp(18px,3.6vw,22px);font-weight:900}'
-    + '#plx .pnote{margin:0 0 12px;font-size:13px;color:#44617f}'
-    + '#plx .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid rgba(13,30,48,.1);border-radius:14px;background:#f3ecdb;margin-bottom:8px;font-size:14px;font-weight:700}'
-    + '#plx .prow .st{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(68,97,127,.12);color:#44617f;border:1px solid rgba(13,30,48,.1)}'
-    + '@media(max-width:560px){#plx{padding:13px;border-radius:16px;margin:14px 8px}#plx .prow{font-size:13px;padding:10px 12px}}';
+    + '#plx .pnote{margin:0 0 14px;font-size:13px;color:#44617f}'
+    + '#plx .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}'
+    + '#plx .pcard{border:1px solid rgba(13,30,48,.12);border-radius:18px;padding:14px;background:#fff}'
+    + '#plx .phd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}'
+    + '#plx .phd b{font-size:15.5px;font-weight:900}'
+    + '#plx .phd .st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(68,97,127,.12);color:#44617f;border:1px solid rgba(13,30,48,.1)}'
+    + '#plx .pgraph{height:170px;border:1px dashed rgba(13,30,48,.22);border-radius:14px;background:#faf7ef;display:flex;align-items:center;'
+    + 'justify-content:center;text-align:center;padding:10px;color:#44617f;font-size:12.5px;line-height:1.7}'
+    + '@media(max-width:560px){#plx{padding:13px;border-radius:16px;margin:14px 8px}#plx .pgraph{height:140px}}';
 
   function mountPlatforms() {
     if (document.getElementById('plx')) return;
+    var host = document.getElementById('top') || document.body;
     var p = document.createElement('section');
     p.id = 'plx';
+    var names = ['تيك توك', 'إنستجرام', 'فيسبوك'];
     p.innerHTML = '<style>' + PLCSS + '</style>'
       + '<h2>منصات تانية</h2>'
-      + '<p class="pnote">هنضيف أرقامها هنا لما تتوصل.</p>'
-      + ['تيك توك', 'إنستجرام', 'فيسبوك'].map(function (nm) {
-          return '<div class="prow"><span>' + nm + '</span><span class="st">لسه مش موصولة</span></div>';
-        }).join('');
-    (document.getElementById('top') || document.body).appendChild(p);
+      + '<p class="pnote">كل منصة ليها كارت وجراف لوحده — هيتملى أول ما الأرقام تتوصل.</p>'
+      + '<div class="pgrid">' + names.map(function (nm) {
+          return '<div class="pcard"><div class="phd"><b>' + nm + '</b><span class="st">لسه مش موصولة</span></div>'
+            + '<div class="pgraph"><span>مكان الجراف — هيظهر هنا أول ما ' + nm + ' تتوصل.</span></div></div>';
+        }).join('') + '</div>';
+    host.appendChild(p);
   }
 
   function mount() {
