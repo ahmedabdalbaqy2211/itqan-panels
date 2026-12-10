@@ -21,6 +21,13 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+try:
+    from zoneinfo import ZoneInfo
+    LOCAL_TZ = ZoneInfo("Africa/Cairo")
+except Exception:  # noqa: BLE001
+    from datetime import timedelta
+    LOCAL_TZ = timezone(timedelta(hours=2))
+
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
@@ -196,12 +203,13 @@ def main():
                         "title": v.get("title") or v.get("video_description"),
                         "published_at": (
                             datetime.fromtimestamp(v["create_time"], timezone.utc)
-                            .strftime("%Y-%m-%dT%H:%M:%SZ")
+                            .astimezone(LOCAL_TZ)
+                            .isoformat(timespec="seconds")
                             if v.get("create_time")
                             else None
                         ),
-                        # video/list only returns public videos
-                        "privacy": "public",
+                        # video/list does not return a privacy field
+                        "privacy": None,
                         "publish_at": None,
                         "duration": v.get("duration"),
                         "views": v.get("view_count", 0),
