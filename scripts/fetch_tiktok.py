@@ -96,6 +96,32 @@ def save_token(key, data):
     os.replace(tmp, TOKEN_FILE)
 
 
+def export_fields(row, names):
+    return {k: row[k] for k in names.split() if k in row}
+
+
+def already_published(value, as_of):
+    try:
+        stamp = value.replace("Z", "+00:00")
+        if len(stamp) >= 5 and stamp[-5] in "+-" and stamp[-4:].isdigit():
+            stamp = stamp[:-2] + ":" + stamp[-2:]
+        return datetime.fromisoformat(stamp) <= datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
+def public_export(doc):
+    return {
+        "generated_at": doc["generated_at"], "source": "tiktok-apis",
+        "channel": export_fields(doc.get("channel", {}), "followers subscribers likes public_videos"),
+        "totals": export_fields(doc.get("totals", {}), "views"),
+        "videos": [export_fields(row, "title published_at views likes comments shares")
+                   for row in doc.get("videos", [])
+                   if row.get("privacy") in (None, "public") and not row.get("publish_at")
+                   and already_published(row.get("published_at"), doc["generated_at"])],
+    }
+
+
 def main():
     cid = os.environ.get("TIKTOK_CLIENT_KEY")
     secret = os.environ.get("TIKTOK_CLIENT_SECRET")
@@ -117,7 +143,7 @@ def main():
     )
     at = tok.get("access_token")
     if not at:
-        print("no access_token: %s" % json.dumps(tok)[:400], file=sys.stderr)
+        print("no access_token returned", file=sys.stderr)
         return 1
 
     # Persist the rotated refresh token before anything else: the old one is dead.
@@ -239,7 +265,7 @@ def main():
     }
 
     with open(OUT_PATH, "w") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+        json.dump(public_export(out), f, ensure_ascii=False, indent=1)
         f.write("\n")
     print("wrote %s: %s videos" % (OUT_PATH, len(out["videos"])))
     return 0
