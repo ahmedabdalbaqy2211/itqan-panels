@@ -121,6 +121,14 @@ tr:last-child td{border-bottom:0}
 var nf=new Intl.NumberFormat('ar-EG');
 function n(v){return nf.format(Number(v)||0)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function short(s,n){
+  s=String(s==null?'':s);
+  var h=s.indexOf('#'); if(h>0) s=s.slice(0,h);
+  s=s.replace(/\s+/g,' ').trim();
+  var dot=s.indexOf('. '); if(dot>8) s=s.slice(0,dot);
+  if(s.length>n){var cut=s.slice(0,n); var sp=cut.lastIndexOf('\u060C'); if(sp<20) sp=cut.lastIndexOf(' '); if(sp<20) sp=n; s=cut.slice(0,sp).replace(/[\u060C\s]+$/,'')+'\u2026';}
+  return s;
+}
 function d(iso){var x=new Date(iso);return isNaN(x)?'—':x.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}
 function hh(iso){var x=new Date(iso);return isNaN(x)?'—':x.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}
 var td=document.getElementById('today');
@@ -195,7 +203,7 @@ function ytCard(ch,vids,daily,st){
 function ttShape(tt){
   var ch=tt.channel||{}, to=tt.totals||{};
   var vids=(tt.videos||[]).map(function(v){
-    return {title:v.title||v.video_description||'',views:Number(v.views||v.view_count||0),likes:Number(v.likes||v.like_count||0),
+    return {title:short(v.title||v.video_description||'',58),views:Number(v.views||v.view_count||0),likes:Number(v.likes||v.like_count||0),
             comments:Number(v.comments||v.comment_count||0),shares:Number(v.shares||v.share_count||0),
             dur:v.duration||0,at:v.published_at||v.create_time,privacy:v.privacy||'public'};
   });
