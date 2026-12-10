@@ -143,13 +143,7 @@ main{display:grid;grid-template-columns:1fr 330px;gap:0;align-items:stretch;min-
 <header>
   <h1>مقر إتقان<span>كل وكيل على مكتبه — الحركة على قد الشغل</span></h1>
   <div class="chips">
-    <div class="chip"><span class="dot"></span><span id="cAgents">—</span></div>
-    <div class="chip">شغالين: <b id="cActive">—</b></div>
-    <div class="chip">تسليمات: <b id="cHand">—</b></div>
-    <div class="chip" id="genChip">آخر تحديث للملف: —</div>
-    <div class="chip" id="pollChip">بيقرأ كل ٥ ثواني</div>
-    <button class="chip" id="sndBtn" type="button">الصوت: شغال</button>
-    <button class="chip" id="nowBtn" type="button">تحديث فوري</button>
+    <div class="chip"><span class="dot"></span><span id="cActive">—</span></div>
   </div>
 </header>
 
@@ -199,7 +193,7 @@ main{display:grid;grid-template-columns:1fr 330px;gap:0;align-items:stretch;min-
 "use strict";
 var SRC = "data/live.json";
 var DEMO = /(\?|&)demo=1/.test(location.search);
-var S = {data:null, prev:null, seen:{}, fails:0, lastOk:0, sound:true, sel:null, grid:[]};
+var S = {data:null, prev:null, seen:{}, fails:0, lastOk:0, sel:null, grid:[]};
 var $ = function(s){return document.querySelector(s)};
 var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -362,20 +356,6 @@ function indexOfRole(r){
   for(var i=0;i<ags.length;i++){ if(ags[i].role===r) return i }
   return -1;
 }
-function beep(){
-  if(!S.sound) return;
-  try{
-    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-    S.ac=S.ac||new AC(); var c=S.ac;
-    var o=c.createOscillator(), g=c.createGain();
-    o.type="sine"; o.frequency.value=660; g.gain.value=0;
-    o.connect(g); g.connect(c.destination);
-    var t=c.currentTime;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.05,t+.01);
-    g.gain.exponentialRampToValueAtTime(.0001,t+.24);
-    o.start(t); o.stop(t+.26);
-  }catch(e){}
-}
 
 /* ---------- drawer ---------- */
 function openDrawer(i){
@@ -429,11 +409,7 @@ function apply(d,first){
   var agents=Array.isArray(d.agents)?d.agents:[];
   var hs=Array.isArray(d.handoffs)?d.handoffs:[];
   var act=agents.filter(function(a){return stClass(a.status)==="act"}).length;
-  $("#cAgents").textContent=agents.length+" وكيل";
-  $("#cActive").textContent=act;
-  $("#cHand").textContent=hs.length;
-  var g=d.generated_at?parseSince(d.generated_at):null;
-  $("#genChip").textContent="آخر تحديث للملف: "+(g?hhmm(g):"—");
+  $("#cActive").textContent="شغالين "+act+" من "+agents.length;
   if(first||!$("#grid").children.length){ layout(agents) }
   else {
     // re-layout only if the roster changed
@@ -464,7 +440,7 @@ function apply(d,first){
       var h=q.shift(); if(!h) return;
       flyHandoff(h,1500).then(function(){
         var li=$("#feed li"); if(li) li.classList.add("new");
-        beep(); setTimeout(next,500);
+        setTimeout(next,500);
       });
     })();
   }
@@ -475,35 +451,20 @@ function poll(){
     .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json() })
     .then(function(d){
       S.fails=0; S.lastOk=Date.now();
-      $("#pollChip").textContent="بيقرأ كل ٥ ثواني"; $("#pollChip").style.color="";
       var h=hash(d);
       if(h!==S.prev){ var first=!S.prev; S.prev=h; apply(d,first) }
-      else { var g=d&&d.generated_at?parseSince(d.generated_at):null;
-        $("#genChip").textContent="آخر تحديث للملف: "+(g?hhmm(g):"—") }
     })
     .catch(function(e){
       S.fails++;
-      $("#pollChip").textContent="مش قادر أقرا data/live.json ("+(e.message||e)+")";
-      $("#pollChip").style.color="var(--bad)";
       if(!S.data){
         $("#grid").innerHTML='<text x="750" y="470" fill="#93A3BF" font-size="20" text-anchor="middle">مفيش ملف بيانات لسه على data/live.json</text>';
         $("#feed").innerHTML='<li class="empty">أول ما الملف ينزل، المكاتب هتظهر لوحدها من غير refresh</li>';
-        $("#cAgents").textContent="—"; $("#cActive").textContent="—"; $("#cHand").textContent="—";
       }
     });
 }
 
 /* ---------- boot ---------- */
-function paintSound(){
-  $("#sndBtn").textContent = "الصوت: "+(S.sound?"شغال":"مكتوم");
-}
 function boot(){
-  S.sound = localStorage.getItem("itqan.office.sound")!=="0";
-  paintSound();
-  $("#sndBtn").addEventListener("click",function(){
-    S.sound=!S.sound; localStorage.setItem("itqan.office.sound",S.sound?"1":"0"); paintSound();
-  });
-  $("#nowBtn").addEventListener("click",function(){ poll() });
   $("#dClose").addEventListener("click",closeDrawer);
   $("#scrim").addEventListener("click",closeDrawer);
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer() });
