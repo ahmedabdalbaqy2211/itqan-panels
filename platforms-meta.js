@@ -127,7 +127,7 @@
       dead = 'مفيش حاجة ميتة — الأرقام ثابتة أو طالعة';
     }
     if (since !== null && since > 3) act = 'انشر — آخر بوست من ' + n(since) + ' يوم.';
-    else if (best && best.permalink) act = 'كرر نفس فكرة أعلى منشور، ببوست جديد.';
+    else if (best && (best.has_permalink || best.permalink)) act = 'كرر نفس فكرة أعلى منشور، ببوست جديد.';
     else act = 'انشر أول بوست عشان الرقم يبدأ يتحرك.';
 
     return card('إنستجرام', true, [
