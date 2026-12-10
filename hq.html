@@ -361,6 +361,20 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 .stg.none{background:#f7f6f3;border-color:#e4e0d6}
 .orgnote{font-size:12px;color:#8a7a5c;margin:10px 0 0;line-height:1.6}
 .orgmap[hidden],#modes [hidden]{display:none!important}
+.hando{margin:0 0 12px;padding:10px 12px;background:#fffdf6;border:1px solid #e2d2ae;border-radius:12px}
+.hando-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#745926;margin-bottom:6px}
+.hando-h b{font-size:13px;color:#233956}
+.hando ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.hando li{display:flex;gap:10px;align-items:center;font-size:12px;color:#4d4636;background:#fbf7ec;border:1px solid #efe6d2;border-radius:9px;padding:5px 9px}
+.hando li .j{font-weight:700;color:#233956}
+.hando li .s{color:#8a6a2c;font-weight:700}
+.hando li .f{color:#8a7a5c}
+.hando li time{margin-inline-start:auto;color:#8a7a5c;font-variant-numeric:tabular-nums}
+.hando li.new{animation:slidein .55s ease-out;border-color:#cdb377;box-shadow:0 2px 10px rgba(180,150,80,.18)}
+@keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rolecard .state .ago{font-weight:600;color:#5d7a3c;margin-inline-start:5px;font-size:11px}
+.rolecard:not(.live) .state .ago{display:none}
+@media (prefers-reduced-motion:reduce){.hando li.new{animation:none}}
 </style></head>
 
 <body>
@@ -1199,9 +1213,8 @@ window.addEventListener('DOMContentLoaded',boot);
     else if(why==='error')meta('مش قادر أقرأ الحالة الحية دلوقتي. كل الأدوار «غير مسجل».');
     else if(!rows.length&&!handoffs.length)meta('صف الحالة الحية في المخزن المحمي لسه من غير صفوف. كل الأدوار «غير مسجل» لحد أول مزامنة.');
     else{var newest=null;rows.forEach(function(r){var t=Date.parse(r&&r.updated_at);if(t&&(!newest||t>newest))newest=t});
-      var base=newest||Date.parse((data&&data.generated_at)||'')||null;
-      var when=base?rel(new Date(base).toISOString()):null;var old=base&&(Date.now()-base)>3*3600*1000;
-      meta('آخر تحديث للحالة: '+(when||'غير مسجل')+(old?' · البيانات قديمة، محتاجة مزامنة جديدة':''))}
+      dataBase=newest||Date.parse((data&&data.generated_at)||'')||null;
+      paintMeta()}
     var doneCount=flow(handoffs);
     [].forEach.call(document.querySelectorAll('#hq-org .rolecard'),function(card){
       var row=byKey[card.getAttribute('data-role')];
@@ -1213,7 +1226,11 @@ window.addEventListener('DOMContentLoaded',boot);
       set(card,'open_todos',(row.open_todos===0||row.open_todos)?ar(row.open_todos)+' مهام':'غير مسجل');
       var st=ST[String(row.status||'').toLowerCase()];
       set(card,'status',st||'غير مسجل',st?(st==='نشط'?'ok':'wait'):'none');
-      if(st==='نشط')card.classList.add('live');
+      if(st==='نشط'){card.classList.add('live');
+        var sp=card.querySelector('[data-f="status"]');
+        if(sp&&!sp.querySelector('[data-f="ago"]')){var ag=document.createElement('span');ag.setAttribute('data-f','ago');ag.className='ago';sp.appendChild(ag)}
+        agoOne(card,row);
+      }
       var p=card.querySelector('[data-pct]');
       if(p){
         if(card.getAttribute('data-role')==='content'&&handoffs.length){
@@ -1222,11 +1239,91 @@ window.addEventListener('DOMContentLoaded',boot);
         }else{p.hidden=true}
       }
     });
+    handoffsStrip(handoffs);
+    lastRows=rows;
+  }
+  var lastRows=[],dataBase=null,lastLoad=0,prevTop=null;
+  function agoOne(card,row){
+    var el=card.querySelector('[data-f="ago"]');if(!el)return;
+    var t=Date.parse(row&&row.last_active);
+    el.textContent=t?('· بقاله '+short(nowMs()-t)):'';
+  }
+  function short(ms){
+    var m=Math.floor(ms/60000);
+    if(m<1)return 'أقل من دقيقة';
+    if(m<60)return ar(m)+' دقيقة';
+    var h=Math.floor(m/60);if(h<24)return ar(h)+' ساعة';
+    return ar(Math.floor(h/24))+' يوم';
+  }
+  function nowMs(){return Date.now()}
+  function tick(){
+    paintMeta();
+    [].forEach.call(document.querySelectorAll('#hq-org .rolecard.live'),function(card){
+      var r=lastRows.filter(function(x){return key(x&&x.role)===card.getAttribute('data-role')})[0];
+      if(r)agoOne(card,r);
+    });
+    var st=document.querySelector('#hq-handoffs [data-f="ago2"]');
+    if(st&&lastLoad)st.textContent='قبل '+short(nowMs()-lastLoad);
+  }
+  function paintMeta(){
+    if(!lastLoad)return;
+    var secs=Math.max(0,Math.round((nowMs()-lastLoad)/1000));
+    var txt=secs<60?('آخر تحديث قبل '+ar(secs)+' ثانية'):('آخر تحديث قبل '+short(nowMs()-lastLoad));
+    if(dataBase&&(nowMs()-dataBase)>3*3600*1000)txt+=' · البيانات قديمة، محتاجة مزامنة جديدة';
+    meta(txt);
+  }
+  function handoffsStrip(hs){
+    var host=document.getElementById('hq-handoffs');
+    if(!host){
+      host=document.createElement('div');host.id='hq-handoffs';host.className='hando';
+      var sec=document.getElementById('hq-org');
+      var first=sec&&sec.querySelector('.rolecard');
+      if(first&&first.parentNode&&first.parentNode.parentNode)first.parentNode.parentNode.insertBefore(host,first.parentNode);
+      else if(sec)sec.appendChild(host);
+    }
+    var list=(hs||[]).filter(function(h){return h&&h.at}).slice().sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at)}).slice(0,5);
+    var top=list.length?[list[0].job,list[0].stage,list[0].at].join('|'):null;
+    var fresh=top&&prevTop&&top!==prevTop;
+    prevTop=top;
+    if(!list.length){host.innerHTML='<div class="hando-h"><b>تسليمات</b><span>مفيش أسطر تسليم مسجلة</span></div>';return}
+    host.innerHTML='<div class="hando-h"><b>تسليمات</b><span>آخر '+ar(list.length)+' · الأحدث الأول</span></div><ul>'+
+      list.map(function(h,i){
+        var k=stageKey(h.stage);var nm=null;ORDER.forEach(function(o){if(o[0]===k)nm=o[1]});
+        return '<li'+(i===0&&fresh?' class="new"':'')+'><span class="j">'+esc(String(h.job||''))+'</span>'+
+          '<span class="s">'+esc(nm||String(h.stage||''))+'</span>'+
+          '<span class="f">'+esc(String(h.from_role||''))+' ← '+esc(String(h.to_role||''))+'</span>'+
+          '<time>'+clock(h.at)+'</time></li>'}).join('')+'</ul>';
+  }
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var rtOk=false,poll=null;
+  function ensurePoll(){
+    if(rtOk){if(poll){clearInterval(poll);poll=null}}
+    else if(!poll){poll=setInterval(load,15000)}
+  }
+  function connectRealtime(){
+    var t=token();if(!t)return;
+    try{
+      var ws=new WebSocket(SB.replace(/^https/,'wss')+'/realtime/v1/websocket?apikey='+encodeURIComponent(KEY)+'&vsn=1.0.0');
+      var n=0,joined=false;
+      ws.onopen=function(){
+        ws.send(JSON.stringify({topic:'realtime:public:itqan_state',event:'phx_join',
+          payload:{config:{broadcast:{self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'itqan_state',filter:'id=eq.live_agents'}]},access_token:t},ref:String(++n)}));
+        setInterval(function(){if(ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++n)}))},25000);
+      };
+      ws.onmessage=function(m){
+        try{var d=JSON.parse(m.data);
+          if(d.event==='phx_reply'&&d.payload&&d.payload.status==='ok'&&!joined){joined=true;rtOk=true;ensurePoll()}
+          if(d.event==='postgres_changes'||(d.event==='postgres_changes'&&d.payload)){load()}
+        }catch(e){}
+      };
+      ws.onclose=function(){rtOk=false;ensurePoll()};
+      ws.onerror=function(){rtOk=false;ensurePoll()};
+    }catch(e){rtOk=false;ensurePoll()}
   }
   function token(){try{var s=JSON.parse(localStorage.getItem('itqan_sess')||'null');return (s&&s.access_token)||''}catch(e){return ''}}
   var loaded=0;
   function load(){
-    loaded=Date.now();var t=token();
+    loaded=Date.now();lastLoad=Date.now();var t=token();
     if(!t){render(null,'signed-out');return Promise.resolve()}
     return fetch(SB+'/rest/v1/itqan_state?select=doc&id=eq.live_agents',{headers:{apikey:KEY,Authorization:'Bearer '+t},cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
@@ -1234,7 +1331,13 @@ window.addEventListener('DOMContentLoaded',boot);
         render(d?{agents:d.agents||[],handoffs:d.handoffs||[],agents_total:d.agents_total,skills_total:d.skills_total,generated_at:d.generated_at}:{agents:[],handoffs:[]},'ok')})
       .catch(function(){render({agents:[],handoffs:[]},'error')})
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  function boot(){
+    load();
+    connectRealtime();
+    setInterval(ensurePoll,5000);
+    setInterval(tick,1000);
+  }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#modes [data-mode="org"]');if(b&&(!loaded||Date.now()-loaded>60000))load()},true);
   window.hqLiveReload=load;
 })();
