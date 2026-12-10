@@ -311,7 +311,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
     </div>
     <div class="pills" id="topPills">
       <span class="pill unk" id="pAgents"><span class="dot"></span>الوكلاء <b>—</b></span>
-      <span class="pill unk" id="pTasks"><span class="dot"></span>مهام نشطة <b>—</b></span>
+      <span class="pill unk" id="pTasks"><span class="dot"></span>في الانتظار <b>—</b></span>
       <span class="pill unk" id="pAlerts"><span class="dot"></span>تنبيهات <b>—</b></span>
       <span class="pill unk" id="pSource"><span class="dot"></span>المصدر <b>غير متاح</b></span>
     </div>
@@ -368,7 +368,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 
       <div class="kpis" id="kpis">
         <div class="kpi unk" id="kAgents"><div class="k">الوكلاء</div><div class="v">غير معروف</div></div>
-        <div class="kpi unk" id="kActive"><div class="k">مهام نشطة</div><div class="v">غير معروف</div></div>
+        <div class="kpi unk" id="kActive"><div class="k">في الانتظار</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kDone"><div class="k">مهام مخلّصة</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kLate"><div class="k">متأخرة</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kCmds"><div class="k">أوامر آخر ٢٤ ساعة</div><div class="v">غير معروف</div></div>
@@ -500,11 +500,12 @@ function isLate(t){if(isDone(t))return false;var d=dueMs(t);return !isNaN(d)&&d<
 function tTitle(t){return String((t&&(t.task||t.title||t.name||t.request))||'غير معروف')}
 
 /* ---------- loading ---------- */
-function loadSnapshot(){
-  return fetch('hq-agents.json',{cache:'no-store'})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(j){if(j&&j.agents&&j.agents.length){S.agents=j.agents;S.snapAt=j.generated_at}})
-    .catch(function(){})}
+/* public site: no static roster is fetched. Real roster comes from itqan_state after sign-in;
+   anonymous visitors get a clearly-labelled demo roster only. */
+function demoRoster(){
+  var n=['وكيل تجريبي — استقبال','وكيل تجريبي — قيادة','وكيل تجريبي — محتوى','وكيل تجريبي — هندسة','وكيل تجريبي — تسويق','وكيل تجريبي — أرشيف'];
+  return n.map(function(x,i){return {id:'demo-a'+(i+1),name:x,role:'عرض تجريبي',kind:'task',expires_at:null}})}
+function loadSnapshot(){return Promise.resolve()}
 function mergeTasks(doc){
   var C=(doc&&doc.collections)||{};
   var isTest=function(x){return /test|اختبار|تجريب/i.test(String((x&&x.id)||'')+' '+String((x&&(x.task||x.title))||''))};
@@ -522,6 +523,7 @@ function loadState(){
     if(other&&other.doc){var o=mergeTasks(other.doc);var seen={};M.tasks.forEach(function(t){seen[String(t.id)]=1});
       o.tasks.forEach(function(t){if(!seen[String(t.id)])M.tasks.push(t)})}
     S.tasks=M.tasks; S.panelAgents=M.agents; S.rev=A.rev; S.stateOk=true; S.errState=null;
+    if(!S.agents.length&&S.panelAgents.length){S.agents=S.panelAgents.map(function(x){return {id:x.id,name:x.name||'غير معروف',role:x.role||'غير معروف',kind:x.kind||'task',expires_at:x.expires_at||null}})}
   }).catch(function(e){S.errState=e.message||String(e);S.stateOk=false;
     if(e.status===401){S.sess=loadSess()}})}
 
@@ -857,7 +859,7 @@ function boot(){
   setMode((!window.HQ3D||window.innerWidth<901)?'2d':saved);
 
   loadAll().then(function(){
-    if(DEMO)applyDemo();
+    if(DEMO||!S.stateOk){S.demo=true;applyDemo()}
     paintTop();paintFlat();
     if(window.HQ3D&&window.HQ3D.refreshScreen){try{window.HQ3D.refreshScreen()}catch(e){}}
     if(window.HQ3D){try{window.HQ3D.build(agentViews())}catch(err){window.HQ3D=null;setMode('2d');toast('المقر 3D مش متاح على المتصفح ده — فتحت لوحة التشغيل',true)}}
@@ -870,6 +872,7 @@ function boot(){
 
 /* ---------- demo (labelled, removable) ---------- */
 function applyDemo(){
+  if(!S.agents||!S.agents.length)S.agents=demoRoster();
   S.tasks=[
     {id:'demo-01',task:'مراجعة عقد توريد لوح الجبس',project:'مشروع فيلا التجمع',owner:'ITQAN engineering reviewer — دايم',date:'2026-12-12',status:'doing'},
     {id:'demo-02',task:'نشر فيديو J03 على يوتيوب',project:'Content Factory',owner:'ITQAN Content Factory',date:'2026-12-11',status:'pending'},
@@ -884,7 +887,7 @@ function applyDemo(){
 }
 
 window.HQ={S:S,openAgent:openAgent,closeSheet:closeSheet,openTaskModal:openTaskModal,toast:toast,
-  agentViews:agentViews,stats:stats,ST:ST,esc:esc,n:n,setMode:setMode,paintFlat:paintFlat,paintTop:paintTop};
+  agentViews:agentViews,stats:stats,ST:ST,esc:esc,n:n,hm:hm,setMode:setMode,paintFlat:paintFlat,paintTop:paintTop};
 window.addEventListener('DOMContentLoaded',boot);
 })();
 </script>
