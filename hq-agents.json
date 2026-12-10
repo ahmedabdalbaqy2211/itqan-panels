@@ -1,0 +1,237 @@
+{
+ "generated_at": "2026-12-10T15:47:41+00:00",
+ "source": "tools tasks list (live task agents of this Instinct)",
+ "count": 23,
+ "agents": [
+  {
+   "id": "agent-01M917P9TFH135MHZKQWVYJVP5",
+   "name": "Activity Command Center dashboard",
+   "role": "بناء لوحة Activity Command Center",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 3,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M952B5HFP0G3TZB4SZ13KC53",
+   "name": "ITQAN Content Factory",
+   "role": "خط إنتاج المحتوى متعدد الوكلاء + طيار 3 فيديوهات",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 1,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M8F182XCXVB0M0AXGFB2FPP8",
+   "name": "ITQAN Maps recheck",
+   "role": "إعادة فحص Google Business Profile لإتقان",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9B2AP61EJ8X94EPRZWC2Y3H",
+   "name": "ITQAN engineering reviewer — دايم",
+   "role": "المراجعة الهندسية لأي شغل هندسي (تكليف دايم)",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M97HYVVZ0E9D1QCFH3FXGVC9",
+   "name": "ITQAN identity @itqanfinish",
+   "role": "توحيد @itqanfinish كاسم مستخدم على كل منصات إتقان",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M8J3XV9FN3DM6FZVHPCQ9K1D",
+   "name": "ITQAN ledger keeper",
+   "role": "سجل الزيارات والمشتريات والمصروفات اليومية بالصوت",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M8A05QNBK1X6GXTWZ4GN738E",
+   "name": "ITQAN website",
+   "role": "موقع إتقان التجاري (finishing/contracting, بنها) ونشره",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9G7DQ765EV8XNFZP0CMJWED",
+   "name": "Meta: إنستجرام وفيسبوك للوحة",
+   "role": "أرقام انستجرام وفيسبوك الحقيقية على اللوحة",
+   "kind": "task",
+   "expires_at": "2026-12-11T14:58:52Z",
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M96XNE7FQC1MZZ5WHG6JAQRK",
+   "name": "Shared Telegram gateway (ChatGPT+Instinct)",
+   "role": "بوابة تليجرام مشتركة بين ChatGPT وInstinct",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 1,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9G05A56E3PSQ209YF3YVHA8",
+   "name": "TikTok API connection",
+   "role": "ربط تيك توك بالـAPI الرسمي بدل المتصفح",
+   "kind": "task",
+   "expires_at": "2026-12-11T12:51:56Z",
+   "wakes": 1,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M86CD01P3029NNETGKV31TAT",
+   "name": "TikTok account setup",
+   "role": "تجهيز حساب تيك توك وإدارته",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 2,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M99Z56NV55TFT28GCFSJDRFN",
+   "name": "panel intake watcher",
+   "role": "شبكة أمان: توصيل أي مهمة تتضاف من اللوحة لـmain",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 1,
+   "subs": 1,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M99ZK8PWH5R3A9K6MAVR9Z1X",
+   "name": "panel mail listener",
+   "role": "سماع إيميلات «مهمة جديدة من لوحة إتقان» وتوصيلها فورًا",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 1,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M8Z0KSV3WW77RRXD5K4D8FKM",
+   "name": "بانوهات v3 بريميوم",
+   "role": "تنفيذ خطة إعادة بناء تطبيق بانوهات الحوائط v3",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9EJ6W8RYDKV2B20NGNBVRMV",
+   "name": "بحث موديلات تصميم الأوض",
+   "role": "بحث ومقارنة حلول تصميم الأوض بالذكاء الاصطناعي",
+   "kind": "task",
+   "expires_at": "2026-12-10T23:28:53Z",
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9EK1J6DQ14YQJ7D82BNPTZJ",
+   "name": "بيتا MASTS — رندر ١",
+   "role": "رندر تصميم سقف جبس بورد بستايل مرجعي",
+   "kind": "task",
+   "expires_at": "2026-12-10T23:43:27Z",
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9EN6H1X4426WZQ33J3JXJ96",
+   "name": "تقييم موقع Pirlo Interior",
+   "role": "تقييم موقع Pirlo Interior كعميل حقيقي",
+   "kind": "task",
+   "expires_at": "2026-12-11T00:21:07Z",
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9DW0R15C3GS61RY3KWB4BYD",
+   "name": "جرد أخطاء تطبيق البانوهات",
+   "role": "جرد كامل لأخطاء تطبيق البانوهات اللايف (بدون إصلاح)",
+   "kind": "task",
+   "expires_at": "2026-12-10T17:01:03Z",
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9EH81C8TYT3HKKNKRND1B1B",
+   "name": "حفظ باسوردات المنصات",
+   "role": "جرد وحفظ باسوردات المنصات في الخزنة",
+   "kind": "task",
+   "expires_at": "2026-12-10T23:12:02Z",
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9EA9VC5ARVD0K6S58CBXXG8",
+   "name": "طلب دعوة Hyv",
+   "role": "محاولة الوصول المبكر لـHyv بدل قائمة الانتظار",
+   "kind": "task",
+   "expires_at": "2026-12-10T21:10:42Z",
+   "wakes": 0,
+   "subs": 1,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M9D5RVZ6PC15H64QV2P71V8J",
+   "name": "مراقب قناة المحتوى (سلاك)",
+   "role": "مراقبة قناة content-production على سلاك",
+   "kind": "task",
+   "expires_at": null,
+   "wakes": 1,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M869J9QCA4ZD3R60F4M4G2NK",
+   "name": "Instinct-to-Instinct",
+   "role": "التنسيق مع وكلاء مستخدمين تانيين عبر الشبكة الموثوقة",
+   "kind": "platform",
+   "expires_at": null,
+   "wakes": 0,
+   "subs": 0,
+   "source": "tools tasks list"
+  },
+  {
+   "id": "agent-01M869J8AXNS0MA3148BA590WF",
+   "name": "Proactive value creation",
+   "role": "مبادرات قيمة استباقية حسب تكليف المنصة",
+   "kind": "platform",
+   "expires_at": null,
+   "wakes": 1,
+   "subs": 0,
+   "source": "tools tasks list"
+  }
+ ]
+}
