@@ -23,7 +23,7 @@ h1{margin:0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
 .hd-upd{color:var(--tx2);font-size:12px;margin-inline-start:auto}
 .stale{color:var(--down);font-weight:800}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.pc{background:linear-gradient(160deg,#0e1c36,#0a1528);border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px;display:flex;flex-direction:column;min-width:0}
+.pc{background:linear-gradient(160deg,#0e1c36,#0a1528);border:1px solid var(--line);border-radius:16px;padding:13px 14px 14px;display:flex;flex-direction:column;min-width:0;min-height:250px}
 .pc .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .pc .nm{font-size:14px;font-weight:900}
 .chip{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid currentColor;margin-inline-start:auto;white-space:nowrap}
@@ -38,10 +38,12 @@ h1{margin:0;font-size:clamp(19px,2.4vw,26px);font-weight:900}
 .spark{margin:11px 0 9px;height:38px}
 .spark svg{display:block;width:100%;height:38px}
 .best{font-size:11.5px;color:var(--tx2);line-height:1.6;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+.best .lbl{display:block;font-size:10.5px}
+.best .bviews{display:block;white-space:nowrap;overflow:visible;margin-top:2px;color:var(--tx2)}
 .best b{display:block;color:var(--tx);font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .do{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--gold);line-height:1.6}
-.offmsg{margin:14px 0 0;font-size:12.5px;color:var(--tx2);line-height:1.8}
-.pc button{margin-top:auto;background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;align-self:flex-start}
+.offrow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--tx2);font-weight:700}
+.pc button{margin:0;background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;align-self:flex-start}
 .smsg{display:none;width:100%;color:var(--tx2);font-size:11.5px;margin-top:6px}
 h2{font-size:14px;font-weight:800;color:var(--gold);margin:22px 0 8px}
 .tbl{background:rgba(11,23,48,.6);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px;overflow-x:auto}
@@ -96,9 +98,8 @@ var td=document.getElementById('today');
 if(td) td.textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
 function offCard(nm){
-  return '<div class="pc"><div class="top"><span class="nm">'+nm+'</span><span class="chip off">مش موصولة</span></div>'
-   +'<div class="offmsg">مفيش أرقام معروضة — المنصة مش موصولة بـAPI رسمي، ومش هحط أرقام من عندي.</div>'
-   +'<button type="button" onclick="this.parentNode.querySelector(\'.smsg\').style.display=\'block\'">وصّل</button>'
+  return '<div class="pc off"><div class="top"><span class="nm">'+nm+'</span></div>'
+   +'<div class="offrow"><span>مش موصولة</span><button type="button" onclick="this.parentNode.parentNode.querySelector(\'.smsg\').style.display=\'block\'">وصّل</button></div>'
    +'<div class="smsg">التوصيل لسه مش مبني — محتاج صلاحيات المنصة الرسمية.</div></div>';
 }
 function spark(daily){
@@ -108,7 +109,7 @@ function spark(daily){
   var w=100, h=38, step=w/(pts.length-1);
   var dpath=pts.map(function(v,i){var x=i*step, y=h-2-((v-mn)/rng)*(h-6); return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
   var area=dpath+' L'+w+' '+h+' L0 '+h+' Z';
-  var col=pts[pts.length-1]>=pts[0]?'#2fd27a':'#ff6b6b';
+  var col='#e3c26e';
   return '<div class="spark"><svg viewBox="0 0 100 38" preserveAspectRatio="none">'
    +'<path d="'+area+'" fill="'+col+'" opacity="0.10"></path>'
    +'<path d="'+dpath+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>'
@@ -137,7 +138,7 @@ function ytCard(ch,vids,daily){
    +'<div class="met"><span>التغيير</span><b class="sm"><span class="chg '+cls+'">'+chgTxt+'</span></b></div>'
    +'</div>'
    +spark(daily)
-   +'<div class="best">أحسن فيديو<b>'+(best?esc(best.title):'—')+'</b>'+(best?'<span>'+n(best.views)+' مشاهدة</span>':'')+'</div>'
+   +'<div class="best"><span class="lbl">أحسن فيديو</span><b>'+(best?esc(best.title):'—')+'</b>'+(best?'<span class="bviews">'+n(best.views)+' مشاهدة</span>':'')+'</div>'
    +'<div class="do">اعمل إيه: '+act+'</div></div>';
 }
 function vidsTable(vids){
