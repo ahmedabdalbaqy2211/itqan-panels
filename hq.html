@@ -290,7 +290,8 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
   .kpis{grid-template-columns:repeat(2,1fr);gap:9px}
   .kpi .v{font-size:21px}
   .tabs{display:flex;padding:0 0 12px}
-  .pills{display:none}
+  .pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .pill{white-space:nowrap;flex:0 0 auto}
   .kpi .v{font-size:20px}
   .card .hd .sub{display:none}
   .mob-hide{display:none}
@@ -311,8 +312,20 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 .orgmap .orgmeta{color:#8a6a2c;font-size:12px;margin-top:6px}
 .orggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px;margin-top:14px}
 @media (min-width:1000px){.orggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.rolecard{padding:12px;background:#fffdf6;border:1px solid #e2d2ae;border-radius:12px;display:flex;flex-direction:column;gap:6px}
-.rolecard h3{margin:0;font-size:17px}
+.rolecard{padding:12px;background:#fffdf6;border:1px solid #e2d2ae;border-radius:12px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,box-shadow .3s}
+.rolecard.live{border-color:#cdb377;box-shadow:0 2px 10px rgba(180,150,80,.12)}
+.who{display:flex;align-items:center;gap:9px}
+.who h3{margin:0;font-size:17px}
+.avatar{position:relative;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#f2ead6;border:1px solid #ddcba3;display:grid;place-items:center}
+.avatar i{display:block;width:11px;height:11px;border-radius:50%;background:#b79a55}
+.rolecard.live .avatar{background:#eef3e4;border-color:#c2d1a6}
+.rolecard.live .avatar i{background:#5d7a3c;animation:bob 1.6s ease-in-out infinite}
+.rolecard.live .avatar::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(150,125,60,.55);animation:ring 2.4s ease-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.rolecard.live [data-f="assignment"]::after{content:"▌";margin-inline-start:2px;color:#a8863c;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rolecard.live .avatar i,.rolecard.live .avatar::after,.rolecard.live [data-f="assignment"]::after{animation:none}}
 .rolecard .sup{font-size:13px;color:#745926}
 .rolecard .desc{font-size:12px;color:#6d6250;margin:0;line-height:1.5}
 .live{margin:2px 0 0;padding:0;display:grid;gap:4px;font-size:12.5px}
@@ -323,17 +336,33 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 .pct{display:flex;align-items:center;gap:8px;margin-top:2px}
 .pct[hidden]{display:none}
 .pct .bar{flex:1;height:7px;background:#efe4cc;border-radius:99px;overflow:hidden}
-.pct .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#e3c778)}
+.pct .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#e3c778);transition:width .4s}
 .pct small{font-size:11.5px;color:#745926;white-space:nowrap}
-.state{margin:2px 0 0;font-size:12px;align-self:flex-start;padding:3px 9px;border-radius:99px;border:1px solid #e2d2ae;background:#f7f1e2;color:#745926}
+.state{margin:2px 0 0;font-size:12px;align-self:flex-start;width:max-content;max-width:100%;padding:3px 9px;border-radius:99px;border:1px solid #e2d2ae;background:#f7f1e2;color:#745926}
 .state.ok{background:#eef3e4;border-color:#c9d6ae;color:#4d6132}
 .state.wait{background:#f7f1e2;border-color:#e2d2ae;color:#745926}
 .state.none{background:#f4f2ee;border-color:#ded9cd;color:#6f6a5f}
-.chainflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 6px;padding:10px 12px;border:1px solid #e2d2ae;border-radius:12px;background:#fdfaf1;font-size:13px;color:#233956;font-weight:600}
-.chainflow .arw{color:#b08d3e}
-.orgnote{font-size:12px;color:#8a7a5c;margin:4px 0 0}
+.skills{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:9px 12px;border:1px solid #e2d2ae;border-radius:12px;background:#fdf8ec}
+.skills .sk-l{font-size:13px;font-weight:700;color:#233956}
+.skills b{font-size:13px;color:#745926}
+.skills .sk-n{font-size:11.5px;color:#8a7a5c}
+.flowtitle{font-size:15px;color:#233956;margin:18px 0 0}
+.stgflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.stg{margin:0;padding:10px 11px;border:1px solid #e2d2ae;border-radius:12px;background:#fdfaf1;position:relative}
+.stg .num{position:absolute;inset-inline-start:10px;top:8px;font-size:11px;color:#b08d3e}
+.stg h4{margin:0 0 4px;font-size:14px;color:#233956;padding-inline-start:16px}
+.stg .st{margin:0;font-size:12px;font-weight:600;color:#6f6a5f}
+.stg time{display:block;font-size:11px;color:#8a7a5c;margin-top:2px}
+.stg.done{border-color:#c2d1a6;background:#f2f6ea}
+.stg.done .st{color:#4d6132}
+.stg.work{border-color:#cdb377;background:#fbf4e2;box-shadow:0 2px 8px rgba(180,150,80,.12)}
+.stg.work .st{color:#8a6a2c}
+.stg.work .st::after{content:"…";animation:blink 1.1s steps(1) infinite}
+.stg.none{background:#f7f6f3;border-color:#e4e0d6}
+.orgnote{font-size:12px;color:#8a7a5c;margin:10px 0 0;line-height:1.6}
 .orgmap[hidden],#modes [hidden]{display:none!important}
 </style></head>
+
 <body>
 <div id="app">
 
@@ -343,7 +372,8 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
       <span class="bsub">المقر الافتراضي</span>
     </div>
     <div class="pills" id="topPills">
-      <span class="pill unk" id="pAgents"><span class="dot"></span>الوكلاء <b>—</b></span>
+      <span class="pill unk" id="pAgents"><span class="dot"></span>وكلاء تشغيل <b>—</b></span>
+      <span class="pill unk" id="pSkills"><span class="dot"></span>مهارات محتوى <b>—</b></span>
       <span class="pill unk" id="pTasks"><span class="dot"></span>في الانتظار <b>—</b></span>
       <span class="pill unk" id="pAlerts"><span class="dot"></span>تنبيهات <b>—</b></span>
       <span class="pill unk" id="pSource"><span class="dot"></span>المصدر <b>غير متاح</b></span>
@@ -471,29 +501,27 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 
     <section id="hq-org" class="orgmap" hidden aria-labelledby="hq-org-title">
   <h2 id="hq-org-title">خريطة التشغيل</h2>
-  <p>المنسّق العام يستلم ملخصات المشرفين وينسّق بين المجالات. الأرقام والحالات تحت كل دور جاية من ملف حالة الوكيل، مش من تقدير.</p>
-  <p class="orgmeta" data-f="meta">ملف الحالة الحية لسه مش موجود. كل الأدوار «غير مسجل» لحد أول مزامنة.</p>
+  <p>المنسّق العام يستلم ملخصات المشرفين وينسّق بين المجالات. كل رقم وحالة تحت الدور جاية من المخزن المحمي بعد تسجيل الدخول، مش من تقدير.</p>
+  <p class="orgmeta" data-f="meta">صف الحالة الحية في المخزن المحمي لسه من غير صفوف. كل الأدوار «غير مسجل» لحد أول مزامنة.</p>
   <div class="orggrid">
   <article class="rolecard" data-role="content">
-      <h3>المحتوى</h3>
-      <strong class="sup">إشراف إنتاج المحتوى</strong>
+      <div class="who"><span class="avatar" aria-hidden="true"><i></i></span><div><h3>المحتوى</h3><strong class="sup">إشراف إنتاج المحتوى</strong></div></div>
       <p class="desc">السكريبت، الإنتاج، المونتاج، المراجعة، التجهيز. النشر بعد اعتماد صاحب العمل.</p>
       <dl class="live">
+        <div><dt>بيعمل إيه دلوقتي</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>آخر نشاط</dt><dd data-f="last_active">غير مسجل</dd></div>
-        <div><dt>المهمة الحالية</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>مهام مفتوحة</dt><dd data-f="open_todos">غير مسجل</dd></div>
         <div><dt>بيسلّم لمين</dt><dd class="next">المنصات والأرقام</dd></div>
       </dl>
-      <div class="pct" data-pct hidden><div class="bar"><i></i></div><small>مراحل خلصت: <b data-f="stages">غير مسجل</b></small></div>
+      <div class="pct" data-pct hidden><div class="bar"><i></i></div><small data-f="stages">غير مسجل</small></div>
       <p class="state none" data-f="status">غير مسجل</p>
     </article>
 <article class="rolecard" data-role="accounts">
-      <h3>الحسابات</h3>
-      <strong class="sup">الإشراف على دفتر الحسابات</strong>
+      <div class="who"><span class="avatar" aria-hidden="true"><i></i></span><div><h3>الحسابات</h3><strong class="sup">الإشراف على دفتر الحسابات</strong></div></div>
       <p class="desc">تسجيل الحركات والأرصدة، ومراجعة الشهر.</p>
       <dl class="live">
+        <div><dt>بيعمل إيه دلوقتي</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>آخر نشاط</dt><dd data-f="last_active">غير مسجل</dd></div>
-        <div><dt>المهمة الحالية</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>مهام مفتوحة</dt><dd data-f="open_todos">غير مسجل</dd></div>
         <div><dt>بيسلّم لمين</dt><dd class="next">مفيش مرحلة تالية مسجّلة</dd></div>
       </dl>
@@ -501,12 +529,11 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
       <p class="state none" data-f="status">غير مسجل</p>
     </article>
 <article class="rolecard" data-role="platforms">
-      <h3>المنصات والأرقام</h3>
-      <strong class="sup">مشرف غير معيّن</strong>
+      <div class="who"><span class="avatar" aria-hidden="true"><i></i></span><div><h3>المنصات والأرقام</h3><strong class="sup">مشرف غير معيّن</strong></div></div>
       <p class="desc">تكاملات المنصات تغذّي لوحة النشاط. مراجعة الخرائط للحضور الرقمي، وليست جزءًا من تدفق الأرقام.</p>
       <dl class="live">
+        <div><dt>بيعمل إيه دلوقتي</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>آخر نشاط</dt><dd data-f="last_active">غير مسجل</dd></div>
-        <div><dt>المهمة الحالية</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>مهام مفتوحة</dt><dd data-f="open_todos">غير مسجل</dd></div>
         <div><dt>بيسلّم لمين</dt><dd class="next">اللوحة والمقر</dd></div>
       </dl>
@@ -514,12 +541,11 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
       <p class="state none" data-f="status">غير مسجل</p>
     </article>
 <article class="rolecard" data-role="product">
-      <h3>الموقع والمنتجات</h3>
-      <strong class="sup">مشرف غير معيّن</strong>
+      <div class="who"><span class="avatar" aria-hidden="true"><i></i></span><div><h3>الموقع والمنتجات</h3><strong class="sup">مشرف غير معيّن</strong></div></div>
       <p class="desc">تطوير الموقع والمنتجات، وإحالة المخرجات الهندسية للمراجعة.</p>
       <dl class="live">
+        <div><dt>بيعمل إيه دلوقتي</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>آخر نشاط</dt><dd data-f="last_active">غير مسجل</dd></div>
-        <div><dt>المهمة الحالية</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>مهام مفتوحة</dt><dd data-f="open_todos">غير مسجل</dd></div>
         <div><dt>بيسلّم لمين</dt><dd class="next">مفيش مرحلة تالية مسجّلة</dd></div>
       </dl>
@@ -527,12 +553,11 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
       <p class="state none" data-f="status">غير مسجل</p>
     </article>
 <article class="rolecard" data-role="governance">
-      <h3>الحوكمة والبنية</h3>
-      <strong class="sup">مشرف غير معيّن</strong>
+      <div class="who"><span class="avatar" aria-hidden="true"><i></i></span><div><h3>الحوكمة والبنية</h3><strong class="sup">مشرف غير معيّن</strong></div></div>
       <p class="desc">مراجعة هندسية، استقبال الطلبات، تكاملات وأدوات وصول. الأدوات خارج سلاسل التسليم.</p>
       <dl class="live">
+        <div><dt>بيعمل إيه دلوقتي</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>آخر نشاط</dt><dd data-f="last_active">غير مسجل</dd></div>
-        <div><dt>المهمة الحالية</dt><dd data-f="assignment">غير مسجل</dd></div>
         <div><dt>مهام مفتوحة</dt><dd data-f="open_todos">غير مسجل</dd></div>
         <div><dt>بيسلّم لمين</dt><dd class="next">مفيش مرحلة تالية مسجّلة</dd></div>
       </dl>
@@ -540,19 +565,21 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
       <p class="state none" data-f="status">غير مسجل</p>
     </article>
   </div>
-  <div class="chainflow"><span>المحتوى</span><span class="arw">←</span><span>المنصات والأرقام</span><span class="arw">←</span><span>اللوحة والمقر</span></div>
-  <p class="orgnote">المسارات توضّح طريقة الشغل، مش حركة لحظية أو دليل على حصول تسليم. النسبة بتظهر بس لما تتحسب من مراحل مسجّلة فعلًا.</p>
+  <div class="skills" id="hq-skills"><span class="sk-l">مهارات المحتوى</span><b data-f="skills">غير مسجل</b><span class="sk-n">قدرات بيستخدمها خط الإنتاج زي مهارات يوتيوب، مش وكلاء ولا عدّاد مستقل.</span></div>
+  <h3 class="flowtitle">سلسلة إنتاج المحتوى</h3>
+  <div class="stgflow" id="hq-flow"><article class="stg none" data-stage="script"><span class="num">١</span><h4>السكريبت</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="production"><span class="num">٢</span><h4>الإنتاج</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="editing"><span class="num">٣</span><h4>المونتاج</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="review"><span class="num">٤</span><h4>المراجعة</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="prep"><span class="num">٥</span><h4>التجهيز</h4><p class="st">غير مسجل</p><time></time></article></div>
+  <p class="orgnote">الحركة على الكارت بتظهر بس للدور اللي حالته نشط في السجل، واللي واقف بيفضل ثابت. حالات السلسلة من أسطر التسليم المسجّلة بس، والنسبة بتتحسب من المراحل اللي اتسلّمت فعلًا.</p>
 </section>
 <section class="flat" id="flat">
       <div class="tabs" id="tabs">
         <button data-tab="all" class="on">كل حاجة</button>
-        <button data-tab="agents">الوكلاء</button>
+        <button data-tab="agents">سجل مهام</button>
         <button data-tab="tasks">المهام</button>
         <button data-tab="activity">النشاط</button>
       </div>
 
       <div class="kpis" id="kpis">
-        <div class="kpi unk" id="kAgents"><div class="k">الوكلاء</div><div class="v">غير معروف</div></div>
+        <div class="kpi unk" id="kAgents"><div class="k">وكلاء تشغيل</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kActive"><div class="k">في الانتظار</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kDone"><div class="k">مهام مخلّصة</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kLate"><div class="k">متأخرة</div><div class="v">غير معروف</div></div>
@@ -562,7 +589,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
       <div class="grid2">
         <div>
           <div class="card" id="cAgents" data-card="agents">
-            <div class="hd"><h3>الوكلاء</h3><span class="sub" id="agSub">—</span><span class="cnt" id="agCnt">—</span></div>
+            <div class="hd"><h3>سجل مهام</h3><span class="sub" id="agSub">—</span><span class="cnt" id="agCnt">—</span></div>
             <div class="bd" style="padding:0"><table><thead><tr>
               <th>الوكيل</th><th>الحالة</th><th>المهام</th><th>آخر نشاط</th>
             </tr></thead><tbody id="tAgents"><tr><td colspan="4" class="empty">بيتم التحميل…</td></tr></tbody></table></div>
@@ -779,9 +806,12 @@ function toast(m,bad){var t=$('#toast');t.textContent=m;t.className='toast on'+(
 function paintTop(){
   var s=stats();
   var pa=$('#pAgents'),pt=$('#pTasks'),pal=$('#pAlerts'),ps=$('#pSource');
-  if(S.agents.length){
-    pa.className='pill';pa.innerHTML='<span class="dot on"></span>الوكلاء <b>'+n(s.agents)+'</b>';
-  }else{pa.className='pill unk';pa.innerHTML='<span class="dot"></span>الوكلاء <b>غير معروف</b>'}
+  var L=window.LIVE||{};
+  if(L.agents_total!=null){pa.className='pill';pa.innerHTML='<span class="dot on"></span>وكلاء تشغيل <b>'+n(L.agents_total)+'</b>';}
+  else{pa.className='pill unk';pa.innerHTML='<span class="dot"></span>وكلاء تشغيل <b>غير مسجل</b>'}
+  var pk=$('#pSkills');
+  if(pk){if(L.skills_total!=null){pk.className='pill';pk.innerHTML='<span class="dot on"></span>مهارات محتوى <b>'+n(L.skills_total)+'</b>';}
+    else{pk.className='pill unk';pk.innerHTML='<span class="dot"></span>مهارات محتوى <b>غير مسجل</b>'}}
   if(S.stateOk){
     pt.className='pill';pt.innerHTML='<span class="dot on"></span>مهام مفتوحة <b>'+n(s.open)+'</b>';
     pal.className='pill'+(s.late?'':'');
@@ -813,7 +843,8 @@ function paintKpis(){
     var el=$(id); if(!el)return;
     el.className='kpi'+(unknown?' unk':'');
     el.querySelector('.v').innerHTML=unknown?'غير معروف':(n(v)+(small?'<small>'+small+'</small>':''))}
-  set('#kAgents',s.agents,' وكيل',!S.agents.length);
+  var LV=window.LIVE||{};
+  set('#kAgents',LV.agents_total==null?0:LV.agents_total,' وكيل',LV.agents_total==null);
   set('#kActive',s.open,' مهمة',!S.stateOk);
   set('#kDone',s.done,' مهمة',!S.stateOk);
   set('#kLate',s.late,' مهمة',!S.stateOk);
@@ -821,8 +852,8 @@ function paintKpis(){
 }
 function paintAgents(){
   var av=agentViews(),tb=$('#tAgents');
-  $('#agCnt').textContent=n(av.length)+' وكيل';
-  $('#agSub').textContent=(S.snapAt?('آخر تحديث '+tstr(S.snapAt)):'قائمة الوكلاء')+' · الحالة مسجّلة مش نبضة حيّة';
+  $('#agCnt').textContent=n(av.length)+' سطر';
+  $('#agSub').textContent=(S.snapAt?('آخر تحديث '+tstr(S.snapAt)):'سجل مهام')+' · الحالة مسجّلة مش نبضة حيّة';
   if(!av.length){tb.innerHTML='<tr><td colspan="4" class="empty">مفيش قائمة وكلاء متاحة</td></tr>';return}
   tb.innerHTML=av.map(function(a){
     var st=ST[a.status]||ST.unknown;
@@ -890,7 +921,7 @@ function paintSources(){
     ['لوحة إتقان (Supabase)','itqan_state · itqan_commands · itqan_daily',S.stateOk?'مقروء بجلستك':'محتاج تسجيل دخول'],
     ['مستودع الموقع','github.com/ahmedabdalbaqy2211/itqan-panels','متاح'],
     ['ملفات أرقام المنصات','data/*.json (GitHub Actions)',S.integ.some(function(x){return x.ok})?'متاح':'غير متاح'],
-    ['قائمة الوكلاء','tools tasks list (snapshot)',S.snapAt?('آخر تحديث '+tstr(S.snapAt)):'غير متاح'],
+    ['سجل مهام','tools tasks list (snapshot)',S.snapAt?('آخر تحديث '+tstr(S.snapAt)):'غير متاح'],
     ['Notion','مساحة عمل ITQAN','مش مربوط بالصفحة'],
     ['Slack','ITQAN|إتقان','مش مربوط بالصفحة']
   ];
@@ -1123,28 +1154,58 @@ window.addEventListener('DOMContentLoaded',boot);
     platforms:['platforms','platform','platforms_numbers','platforms-numbers','digital','المنصات والأرقام','المنصات'],
     product:['product','products','site','website','الموقع والمنتجات','الموقع'],
     governance:['governance','governance_infra','governance-infra','infra','الحوكمة والبنية','الحوكمة']};
+  var ORDER=[['script','السكريبت'],['production','الإنتاج'],['editing','المونتاج'],['review','المراجعة'],['prep','التجهيز']];
+  var STAGE={script:['script','السكريبت','سكريبت','scripting','writing'],production:['production','produce','الإنتاج','انتاج','prod'],
+    editing:['editing','edit','المونتاج','مونتاج','montage'],review:['review','المراجعة','مراجعة','qa'],
+    prep:['prep','preparation','package','packaging','التجهيز','تجهيز','delivery','publish']};
   var ST={active:'نشط',working:'نشط',busy:'نشط',idle:'في الانتظار',waiting:'في الانتظار',paused:'في الانتظار',offline:'مش متصل',inactive:'مش متصل',done:'خلص'};
   function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
   function txt(v){return (v===null||v===undefined||String(v).trim()==='')?null:String(v).trim()}
   function rel(iso){var t=Date.parse(iso);if(!t||isNaN(t))return null;var m=Math.round((Date.now()-t)/60000);if(m<1)return 'من أقل من دقيقة';if(m<60)return 'من '+ar(m)+' دقيقة';var h=Math.round(m/60);if(h<24)return 'من '+ar(h)+' ساعة';return 'من '+ar(Math.round(h/24))+' يوم'}
+  function clock(iso){var d=new Date(iso);if(isNaN(d))return '';try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return d.toTimeString().slice(0,5)}}
   function key(v){var k=String(v||'').trim().toLowerCase();for(var r in ALIAS){if(ALIAS[r].some(function(a){return a.toLowerCase()===k}))return r}return null}
+  function stageKey(v){var k=String(v||'').trim().toLowerCase();for(var s in STAGE){if(STAGE[s].some(function(a){return a.toLowerCase()===k}))return s}return null}
   function set(card,f,v,cls){var el=card.querySelector('[data-f="'+f+'"]');if(!el)return;el.textContent=v;if(cls!==undefined){el.className=el.className.replace(/\b(ok|wait|none)\b/g,'').trim()+' '+cls}}
-  function stages(row){var d=row&&row.stages_done,t=row&&row.stages_total;
-    if(Array.isArray(row&&row.stages)){t=row.stages.length;d=row.stages.filter(function(x){return x&&(x.state==='done'||x.state==='completed')}).length}
-    d=Number(d);t=Number(t);if(!isFinite(d)||!isFinite(t)||t<=0)return null;return {d:Math.min(d,t),t:t}}
   function meta(msg){var el=document.querySelector('[data-f="meta"]');if(el)el.textContent=msg}
+  function flow(handoffs){
+    var hs=(handoffs||[]).filter(function(h){return h&&h.at});
+    var delivered={},last=-1;
+    hs.forEach(function(h){var k=stageKey(h.stage);if(k&&!delivered[k])delivered[k]=h});
+    ORDER.forEach(function(s,i){if(delivered[s[0]]&&i>last)last=i});
+    [].forEach.call(document.querySelectorAll('#hq-flow .stg'),function(el){
+      var k=el.getAttribute('data-stage'),st=el.querySelector('.st'),t=el.querySelector('time'),i=-1;
+      ORDER.forEach(function(s,j){if(s[0]===k)i=j});
+      el.className='stg';
+      if(!hs.length){el.className='stg none';st.textContent='غير مسجل';t.textContent='';return}
+      if(delivered[k]){el.className='stg done';st.textContent='اتسلّمت';t.textContent=clock(delivered[k].at);return}
+      if(i===last+1){el.className='stg work';st.textContent='شغالة';t.textContent='';return}
+      el.className='stg wait';st.textContent='في الانتظار';t.textContent='';
+    });
+    return Object.keys(delivered).length;
+  }
   function render(data,why){
+    if(data&&!Array.isArray(data)){
+      window.LIVE=window.LIVE||{};
+      if(data.agents_total!=null)window.LIVE.agents_total=data.agents_total;
+      if(data.skills_total!=null)window.LIVE.skills_total=data.skills_total;
+      var skEl=document.querySelector('#hq-skills [data-f="skills"]');
+      if(skEl)skEl.textContent=(data.skills_total!=null)?ar(data.skills_total):'غير مسجل';
+      if(typeof window.paintTop==='function'){try{window.paintTop()}catch(e){}}
+    }
     var rows=(data&&(Array.isArray(data)?data:data.agents))||[];
+    var handoffs=(data&&!Array.isArray(data)&&data.handoffs)||[];
     var byKey={};rows.forEach(function(r){var k=key(r&&r.role);if(k&&!byKey[k])byKey[k]=r});
     if(why==='signed-out')meta('الحالة الحية بتظهر بعد تسجيل الدخول.');
     else if(why==='error')meta('مش قادر أقرأ الحالة الحية دلوقتي. كل الأدوار «غير مسجل».');
-    else if(!rows.length)meta('صف الحالة الحية في المخزن المحمي لسه من غير صفوف. كل الأدوار «غير مسجل» لحد أول مزامنة.');
+    else if(!rows.length&&!handoffs.length)meta('صف الحالة الحية في المخزن المحمي لسه من غير صفوف. كل الأدوار «غير مسجل» لحد أول مزامنة.');
     else{var newest=null;rows.forEach(function(r){var t=Date.parse(r&&r.updated_at);if(t&&(!newest||t>newest))newest=t});
       var base=newest||Date.parse((data&&data.generated_at)||'')||null;
       var when=base?rel(new Date(base).toISOString()):null;var old=base&&(Date.now()-base)>3*3600*1000;
       meta('آخر تحديث للحالة: '+(when||'غير مسجل')+(old?' · البيانات قديمة، محتاجة مزامنة جديدة':''))}
+    var doneCount=flow(handoffs);
     [].forEach.call(document.querySelectorAll('#hq-org .rolecard'),function(card){
       var row=byKey[card.getAttribute('data-role')];
+      card.classList.remove('live');
       if(!row){['last_active','assignment','open_todos'].forEach(function(f){set(card,f,'غير مسجل')});
         set(card,'status','غير مسجل','none');var p0=card.querySelector('[data-pct]');if(p0)p0.hidden=true;return}
       set(card,'last_active',rel(row.last_active)||'غير مسجل');
@@ -1152,10 +1213,15 @@ window.addEventListener('DOMContentLoaded',boot);
       set(card,'open_todos',(row.open_todos===0||row.open_todos)?ar(row.open_todos)+' مهام':'غير مسجل');
       var st=ST[String(row.status||'').toLowerCase()];
       set(card,'status',st||'غير مسجل',st?(st==='نشط'?'ok':'wait'):'none');
+      if(st==='نشط')card.classList.add('live');
       var p=card.querySelector('[data-pct]');
-      if(p){var sg=stages(row);if(sg){p.hidden=false;var bar=p.querySelector('.bar i');if(bar)bar.style.width=Math.round(sg.d/sg.t*100)+'%';
-          var b=p.querySelector('[data-f="stages"]');if(b)b.textContent=ar(sg.d)+' من '+ar(sg.t)}else{p.hidden=true}}
-    })
+      if(p){
+        if(card.getAttribute('data-role')==='content'&&handoffs.length){
+          p.hidden=false;var bar=p.querySelector('.bar i');if(bar)bar.style.width=Math.round(doneCount/ORDER.length*100)+'%';
+          var b=p.querySelector('[data-f="stages"]');if(b)b.textContent=ar(doneCount)+' من '+ar(ORDER.length)+' مراحل اتسلّمت';
+        }else{p.hidden=true}
+      }
+    });
   }
   function token(){try{var s=JSON.parse(localStorage.getItem('itqan_sess')||'null');return (s&&s.access_token)||''}catch(e){return ''}}
   var loaded=0;
@@ -1165,8 +1231,8 @@ window.addEventListener('DOMContentLoaded',boot);
     return fetch(SB+'/rest/v1/itqan_state?select=doc&id=eq.live_agents',{headers:{apikey:KEY,Authorization:'Bearer '+t},cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
       .then(function(rows){var d=(rows&&rows[0]&&rows[0].doc)||null;
-        render(d?{agents:d.agents||[],generated_at:d.generated_at}:{agents:[]},'ok')})
-      .catch(function(){render({agents:[]},'error')})
+        render(d?{agents:d.agents||[],handoffs:d.handoffs||[],agents_total:d.agents_total,skills_total:d.skills_total,generated_at:d.generated_at}:{agents:[],handoffs:[]},'ok')})
+      .catch(function(){render({agents:[],handoffs:[]},'error')})
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#modes [data-mode="org"]');if(b&&(!loaded||Date.now()-loaded>60000))load()},true);
