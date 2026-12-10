@@ -17,9 +17,9 @@ h1 span{color:var(--dim);font-weight:500;font-size:12.5px;margin-inline-start:8p
 .chip b{color:var(--ink);font-weight:600}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--act);animation:live 1.8s ease-out infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(63,207,142,.5)}100%{box-shadow:0 0 0 9px rgba(63,207,142,0)}}
-main{display:grid;grid-template-columns:minmax(0,1fr) 470px 320px;align-items:stretch;min-height:calc(100vh - 58px)}
-#stage{position:relative;overflow:hidden}
-#cards{padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;overflow:auto;max-height:calc(100vh - 58px)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 640px 320px;align-items:stretch;height:calc(100vh - 58px);min-height:0}
+#stage{position:relative;overflow:hidden;height:100%}
+#cards{padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-content:start;overflow:auto;max-height:calc(100vh - 58px)}
 .card{border:1px solid var(--line);border-radius:12px;background:#0E1729;padding:10px 12px;cursor:pointer;transition:border-color .2s,transform .2s}
 .card:hover{transform:translateY(-1px);border-color:#33507e}
 .card.act{border-color:#2c6a52;box-shadow:inset 3px 0 0 var(--act)}
@@ -34,7 +34,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 470px 320px;align-items:st
 .card .doing{font-size:12px;margin-top:8px;line-height:1.45;color:#DCE6F7}
 .card .kv2{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.4}
 .card .kv2 b{color:#B9C9E2;font-weight:600}
-@media (max-width:1200px){main{grid-template-columns:minmax(0,1fr) 380px 290px}#cards{grid-template-columns:1fr}}
+@media (max-width:1200px){main{grid-template-columns:minmax(0,1fr) 560px 300px}#cards{grid-template-columns:1fr}}
+@media (max-width:1024px){main{grid-template-columns:minmax(0,1fr) 480px 290px}}
 #scene{width:100%;height:100%;display:block}
 #bubbles{position:absolute;inset:0;pointer-events:none}
 .bub{position:absolute;transform:translate(-50%,-50%);max-width:150px;font-size:10px;line-height:1.3;padding:5px 8px;border-radius:9px;background:rgba(13,22,40,.96);border:1px solid #24334f;color:#DCE6F7;box-shadow:0 8px 22px rgba(0,0,0,.4);pointer-events:auto;cursor:pointer;overflow:hidden}
@@ -183,7 +184,7 @@ function applyLayout(){
   var rows = Math.ceil(n/2);
   LP = narrow
     ? {narrow:true, vb:"0 0 780 "+(90+rows*150), w:780, h:(90+rows*150)}
-    : {narrow:false, vb:"0 0 1460 960", w:1460, h:960};
+    : {narrow:false, vb:"0 0 1050 990", w:1050, h:990};
   var svg=$("#scene"), st=$("#stage");
   svg.setAttribute("viewBox",LP.vb);
   if(narrow){ svg.style.height=Math.round((st.clientWidth||390)*LP.h/LP.w)+"px" }
@@ -203,8 +204,8 @@ function place(ags){
     });
   } else {
     zs.forEach(function(z,zi){
-      var x=140+zi*236;
-      z.items.forEach(function(i,k){ pos[i]={x:x, y:230+k*100, z:z.name} });
+      var x=95+zi*175;
+      z.items.forEach(function(i,k){ pos[i]={x:x, y:135+k*128, z:z.name} });
     });
   }
   return {zs:zs, pos:pos};
@@ -228,11 +229,11 @@ function deskArt(a,i,scale){
 function pos(i){return S.pos[i]||{x:0,y:0}}
 function draw(ags){
   var r=place(ags); S.pos=r.pos;
-  var sc=LP.narrow?0.95:0.6;
+  var sc=LP.narrow?0.95:0.66;
   var zsvg="";
   (LP.narrow?[]:r.zs).forEach(function(z){
     var first=z.items[0], p=S.pos[first];
-    var label = LP.narrow ? {x:p.x-60, y:p.y-72} : {x:p.x, y:p.y-118};
+    var label = LP.narrow ? {x:p.x-60, y:p.y-72} : {x:p.x, y:p.y-96};
     var anchor = LP.narrow ? "start" : "middle";
     zsvg+='<text class="zoneLabel" x="'+label.x+'" y="'+label.y+'" text-anchor="'+anchor+'" fill="'+ZC[z.name]+'">'+esc(z.name)+'</text>';
     if(!LP.narrow){
@@ -247,9 +248,9 @@ function draw(ags){
     g+=deskArt(a,i,sc);
     var lx, ly, anc;
     if(LP.narrow){ lx=p.x+82; ly=p.y-6; anc="start" }
-    else { lx=p.x+46; ly=p.y-4; anc="start" }
+    else { lx=p.x+44; ly=p.y-6; anc="start" }
     g+='<g class="lbl" data-i="'+i+'" style="cursor:pointer"><text class="dName" x="'+lx+'" y="'+ly+'" text-anchor="'+anc+'">'+esc(a.role)+'</text>'+
-       '<text class="dTitle" x="'+lx+'" y="'+(ly+14)+'" text-anchor="'+anc+'">'+esc((a.title||"").slice(0,26))+'</text>'+
+       '<text class="dTitle" x="'+lx+'" y="'+(ly+14)+'" text-anchor="'+anc+'">'+esc((a.title||"").slice(0,18))+'</text>'+
        '<text class="dTitle" x="'+lx+'" y="'+(ly+27)+'" text-anchor="'+anc+'" fill="'+ZC[a.domain]+'">'+esc(a.domain||"")+'</text></g>';
   });
   $("#grid").innerHTML=g;
