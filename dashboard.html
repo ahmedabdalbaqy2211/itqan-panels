@@ -564,8 +564,8 @@ function renderKpis(){
   var html=[
     kpiCard({d:0,icon:ICONS.users,title:"وكلاء تشغيل",value:nf(x.agentsTotal),foot:'<span class="src" title="itqan_state.doc.agents_total">agents_total</span>'+(x.agentsTotal!=null?'':' غير مسجل')}),
     kpiCard({d:60,icon:ICONS.grid,title:"مهارات محتوى",value:nf(x.skillsTotal),foot:'<span class="src" title="itqan_state.doc.skills_total">skills_total</span>'}),
-    kpiCard({d:120,icon:ICONS.kanban,title:"وكلاء نشطين",value:nf(x.active),unit:"من "+nf(x.registered),foot:'<span class="delta '+(x.active>0?"up":"na")+'">'+nf(x.active)+' نشط</span><span class="src" title="itqan_state.doc.agents[].status">agents[].status</span>'}),
-    kpiCard({d:180,icon:ICONS.list,title:"مهام مفتوحة على الوكلاء",value:nf(x.openTodos),foot:'<span class="src" title="مجموع open_todos في itqan_state.doc.agents">Σ open_todos</span><span style="color:var(--ink3)">'+nf(x.rowsWithTodos)+' وكيل عليه شغل</span>'})
+    kpiCard({d:120,icon:ICONS.kanban,title:"وكلاء نشطين",value:(S.ok?nf(x.active):"—"),unit:(S.ok?"من "+nf(x.registered):""),foot:(S.ok?'<span class="delta '+(x.active>0?"up":"na")+'">'+nf(x.active)+' نشط</span>':'')+'<span class="src" title="itqan_state.doc.agents[].status">agents[].status</span>'}),
+    kpiCard({d:180,icon:ICONS.list,title:"مهام مفتوحة على الوكلاء",value:(S.ok?nf(x.openTodos):"—"),foot:'<span class="src" title="مجموع open_todos في itqan_state.doc.agents">Σ open_todos</span>'+(S.ok?'<span style="color:var(--ink3)">'+nf(x.rowsWithTodos)+' وكيل عليه شغل</span>':'')})
   ].join("");
   $("#kpis").innerHTML=html;
   countUp();
@@ -831,10 +831,10 @@ function paintChrome(){
     ' · <b>'+nf(x2.active)+'</b> وكيل نشط من <b>'+nf(x2.registered)+'</b> · <b>'+nf(x2.openTodos)+'</b> مهمة مفتوحة'+
     (x2.generated?(' · آخر مزامنة '+hm(pdate(x2.generated))):'');
   $("#rangeChip").textContent=(S.daily&&S.daily.day)?("اليوم "+dm(pdate(S.daily.day+"T00:00:00Z"))):"اليوم";
-  $("#nav-agents").textContent=nf(x2.registered);
-  $("#nav-tasks").textContent=nf(x2.cmds);
-  $("#nav-offices").textContent=nf(agents().filter(function(r){return String(r.status).toLowerCase()==="active"||(Number(r.open_todos)||0)>0}).length);
-  $("#nav-log").textContent=nf(x2.cmds);
+  $("#nav-agents").textContent=S.ok?nf(x2.registered):"—";
+  $("#nav-tasks").textContent=S.ok?nf(x2.cmds):"—";
+  $("#nav-offices").textContent=!S.ok?"—":nf(agents().filter(function(r){return String(r.status).toLowerCase()==="active"||(Number(r.open_todos)||0)>0}).length);
+  $("#nav-log").textContent=S.ok?nf(x2.cmds):"—";
 }
 function showLock(){
   var w=document.querySelector(".wrap");
