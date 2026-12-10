@@ -302,7 +302,9 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 </style>
 <style>.figure{position:relative;aspect-ratio:2550/1685;overflow:hidden;border:1px solid #daccaa;border-radius:20px}.map{display:block;width:100%;height:100%}.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}.pin span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #fff9e6;background:#21334f;color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 3px #293a4a30}.pin[aria-pressed=true] span{background:#8f2e3a}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.list button{border:1px solid #daccaa;border-radius:10px;padding:8px;text-align:right;background:#fffdf7;color:inherit;font:inherit;min-height:44px;cursor:pointer}.list button[aria-pressed=true]{border-color:#8f2e3a;background:#fff4ef}.list b{margin-left:4px}.detail{border-right:3px solid #ac8436;padding:6px 10px;min-height:74px;scroll-margin:12px}h2{font-size:19px;margin:0}button:focus-visible{outline:3px solid #8f2e3a;outline-offset:2px}@media(min-width:800px){.list{grid-template-columns:repeat(3,1fr)}}@media(max-width:440px){.figure{border-radius:14px}}
  .stage{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(250px,2fr);gap:18px;padding:16px}.iso-panel{min-width:0}.iso-title{font-size:18px}.iso-status{font-size:13px;margin:8px 0;color:#334563}.iso-reload{background:#fffdf6;border:1px solid #daccaa;border-radius:8px;padding:8px;color:#1c2c47;cursor:pointer}.iso-agents{display:grid;gap:5px;max-height:390px;overflow:auto;margin:10px 0}.iso-agent{display:flex;justify-content:space-between;gap:8px;text-align:right;border:1px solid #ddd1b4;background:#fffdf8;color:#1c2c47;border-radius:8px;padding:9px;cursor:pointer}.iso-agent strong{color:#344869}.iso-totals{display:flex;gap:8px;flex-wrap:wrap}.iso-totals span{background:#fffaf0;border:1px solid #e6dac2;border-radius:999px;padding:4px 8px;font-size:12px}.stage[hidden]{display:none}@media(max-width:800px){.stage:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr);padding:10px}.iso-agents{max-height:300px}}
-</style></head>
+</style><style>
+.flow{margin-block:16px;padding:16px;background:#fffdf6;border:1px solid #e2d2ae;border-radius:16px;color:#263a58}.flow[hidden]{display:none}.flow-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:12px}.flow-heading h3{margin:0;font-size:17px}.flow-heading>span{direction:ltr;color:#715922;font-size:11px}.flow-supervisor{display:grid;gap:3px;background:#f5ead2;border:1px solid #e3d2aa;padding:9px 11px;border-radius:9px}.flow-tag{font-size:11px;color:#765b22}.flow-supervisor strong{font-size:13px}.flow-list{margin:10px 0;padding:0;list-style:none;display:grid;gap:5px}.flow-list>li{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid #e6dac0;padding:6px 9px;border-radius:8px;font-size:12px}.flow-step{display:grid;place-items:center;width:23px;height:23px;border:1px solid #ccaf71;border-radius:50%;color:#6f571f;background:#f8efd9}.flow-status{color:#625b50;font-size:11px}.flow-empty{font-size:12px;margin:0;color:#625b50}
+</style><style>.orgmap{padding:16px;max-width:1250px;margin:0 auto}.orgmap h2{margin:0;color:#233956}.orgmap>p{color:#675332;margin:8px 0 14px}.orggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:9px}.orggrid article{padding:12px;background:#fffdf6;border:1px solid #e2d2ae;border-radius:12px}.orggrid h3{margin:0 0 8px}.orggrid strong{font-size:13px;color:#745926}.orggrid p{font-size:13px;margin:6px 0 0}.orgnote{font-size:12px}.orgmap[hidden],#modes [hidden]{display:none!important}</style></head>
 <body>
 <div id="app">
 
@@ -319,7 +321,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
     </div>
     <div class="modes" id="modes">
       <button data-mode="iso" class="on">مخطط المقر</button>
-      <button data-mode="2d">لوحة التشغيل</button>
+      <button data-mode="2d">لوحة التشغيل</button><button type="button" data-mode="org" hidden>خريطة التشغيل</button>
     </div>
   </header>
 
@@ -427,9 +429,19 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 <polygon points="985.9,1404.3 1124.6,1484.4 1124.6,1361.1 985.9,1281.0" fill="url(#glass)" stroke="#B9D2E2" stroke-width="0.8" opacity="0.75" /><polygon points="985.9,1281.0 1124.6,1361.1 1131.7,1357.0 993.0,1276.9" fill="url(#gold)" stroke="#B99A4E" stroke-width="0.4" opacity="1" /><polygon points="985.9,1404.3 990.1,1406.7 990.1,1283.5 985.9,1281.0" fill="#DCC79A" stroke="none" stroke-width="0" opacity="0.9" /><polygon points="1124.6,1484.4 1128.9,1486.8 1128.9,1363.6 1124.6,1361.1" fill="#DCC79A" stroke="none" stroke-width="0" opacity="0.9" />
 </svg><button class="pin" style="left:32.7027%;top:69.0747%" data-room="0" aria-label="الاستقبال"><span>1</span></button><button class="pin" style="left:14.7048%;top:53.3493%" data-room="1" aria-label="مكاتب الوكلاء"><span>2</span></button><button class="pin" style="left:50.7006%;top:84.8001%" data-room="2" aria-label="مكاتب الأقسام"><span>3</span></button><button class="pin" style="left:52.2353%;top:52.0083%" data-room="3" aria-label="مركز القيادة"><span>4</span></button><button class="pin" style="left:34.2374%;top:36.2829%" data-room="4" aria-label="قاعة الاجتماعات"><span>5</span></button><button class="pin" style="left:70.2332%;top:67.7337%" data-room="5" aria-label="الأرشيف والذاكرة"><span>6</span></button></div><nav class="list" aria-label="دليل المساحات"><button data-room="0"><b>1</b> الاستقبال</button><button data-room="1"><b>2</b> مكاتب الوكلاء</button><button data-room="2"><b>3</b> مكاتب الأقسام</button><button data-room="3"><b>4</b> مركز القيادة</button><button data-room="4"><b>5</b> قاعة الاجتماعات</button><button data-room="5"><b>6</b> الأرشيف والذاكرة</button></nav></div><div class="iso-panel"><section class="detail" aria-live="polite"><h2 class="iso-title" id="iso-name">الاستقبال</h2><p id="iso-desc">المدخل الرئيسي ومنطقة الانتظار.</p></section>
 <p id="iso-status" class="iso-status" role="status"></p><div id="iso-totals" class="iso-totals"></div>
-<button type="button" class="iso-reload" id="iso-reload" hidden>تحديث من السجل</button><div class="iso-agents" id="iso-agents"></div><p id="iso-handoff" class="iso-status"></p></div></section>
+<button type="button" class="iso-reload" id="iso-reload" hidden>تحديث من السجل</button><div class="iso-agents" id="iso-agents"></div><p id="iso-handoff" class="iso-status"></p><section id="chain-preview" class="flow" hidden aria-labelledby="flow-title">
+<header class="flow-heading"><h3 id="flow-title">سلسلة إنتاج المحتوى</h3><span>٥ مراحل</span></header>
+<div class="flow-supervisor"><span class="flow-tag">المشرف</span><strong>مشرف المحتوى يراجع التسليم ويوجّه الشغل للمرحلة التالية</strong></div>
+<ol class="flow-list" id="flow-list">
+<li data-stage="script"><span class="flow-step">١</span><strong>السكريبت</strong><span class="flow-status">غير مسجل</span></li>
+<li data-stage="production"><span class="flow-step">٢</span><strong>الإنتاج</strong><span class="flow-status">غير مسجل</span></li>
+<li data-stage="editing"><span class="flow-step">٣</span><strong>المونتاج</strong><span class="flow-status">غير مسجل</span></li>
+<li data-stage="review"><span class="flow-step">٤</span><strong>المراجعة</strong><span class="flow-status">غير مسجل</span></li>
+<li data-stage="packaging"><span class="flow-step">٥</span><strong>التجهيز</strong><span class="flow-status">غير مسجل</span></li>
+</ol><p class="flow-empty">التسجيل بيبدأ من أول تسليم حقيقي. مفيش تسليم مسجّل لحد دلوقتي.</p></section></div></section>
 
-    <section class="flat" id="flat">
+    <section id="hq-org" class="orgmap" hidden aria-labelledby="hq-org-title"><h2 id="hq-org-title">خريطة التشغيل</h2><p>المنسّق العام يستلم ملخصات المشرفين وينسّق بين المجالات.</p><div class="orggrid"><article><h3>المحتوى</h3><strong>إشراف إنتاج المحتوى</strong><p>السكريبت، الإنتاج، المونتاج، المراجعة، التجهيز. النشر بعد اعتماد صاحب العمل.</p><small>الحالة: غير مسجل</small></article><article><h3>الحسابات</h3><strong>الإشراف على دفتر الحسابات</strong><p>تسجيل الحركات والأرصدة، ومراجعة الشهر.</p><small>الحالة: غير مسجل</small></article><article><h3>المنصات والأرقام</h3><strong>مشرف غير معيّن</strong><p>تكاملات المنصات تغذّي لوحة النشاط. مراجعة الخرائط للحضور الرقمي، وليست جزءًا من تدفق الأرقام.</p><small>الحالة: غير مسجل</small></article><article><h3>الموقع والمنتجات</h3><strong>مشرف غير معيّن</strong><p>تطوير الموقع والمنتجات، وإحالة المخرجات الهندسية للمراجعة.</p><small>الحالة: غير مسجل</small></article><article><h3>الحوكمة والبنية</h3><strong>مشرف غير معيّن</strong><p>مراجعة هندسية، استقبال الطلبات، تكاملات وأدوات وصول. الأدوات خارج سلاسل التسليم.</p><small>الحالة: غير مسجل</small></article></div><p class="orgnote">المسارات توضّح طريقة الشغل، مش حركة لحظية أو دليل على حصول تسليم.</p></section>
+<section class="flat" id="flat">
       <div class="tabs" id="tabs">
         <button data-tab="all" class="on">كل حاجة</button>
         <button data-tab="agents">الوكلاء</button>
@@ -898,10 +910,11 @@ function openLogin(){
 
 /* ---------- mode ---------- */
 function setMode(m){
-  if(m!=='2d')m='iso';
+  if(m!=='2d'&&m!=='org')m='iso';
+  if(m==='org'&&!orgAuthorized())m='iso';
   S.mode=m;
   $$('#modes button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-mode')===m)});
-  $('#stage').hidden=(m!=='iso');
+  $('#stage').hidden=(m!=='iso'); $('#hq-org').hidden=(m!=='org');
   $('#flat').classList.toggle('show',m==='2d');
   try{localStorage.setItem('itqan.hqmode',m)}catch(e){}
 }
@@ -958,8 +971,12 @@ function recordedActivity(){
     dates.sort(function(a,b){return Date.parse(b[0])-Date.parse(a[0])});return {task:t,event:dates[0][1],at:dates[0][0]};
   }).sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at)}).slice(0,12);
 }
+function orgAuthorized(){return Boolean(!S.demo&&S.sess&&S.sess.access_token&&S.stateOk)}
 function paintIso(){
   var auth=Boolean(!S.demo&&S.sess&&S.sess.access_token&&S.stateOk);
+  $('#modes [data-mode=org]').hidden=!auth;
+  if(S.mode==='org'&&!auth)setMode('iso');
+  $('#chain-preview').hidden=!(auth&&isoRoom===3);
   $('#iso-name').textContent=ISO_NAMES[isoRoom];$('#iso-desc').textContent=ISO_DESC[isoRoom];
   $$('#stage [data-room]').forEach(function(b){b.setAttribute('aria-pressed',Number(b.dataset.room)===isoRoom)});
   $('#iso-status').textContent=auth?'المصدر: سجل اللوحة. الحالات المسجّلة لا تثبت نشاطًا لحظيًا.'+(isoChecked?' · قُرئ الساعة '+hm(isoChecked):''):'معاينة للمخطط فقط. سجّل الدخول لعرض بيانات التشغيل.';
