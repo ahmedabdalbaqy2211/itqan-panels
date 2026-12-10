@@ -1581,6 +1581,7 @@ var t0=performance.now();
 function loop(now){
   requestAnimationFrame(loop);
   if(state.paused||document.hidden)return;
+  if(LOWQ)return;
   stepAnim(now);applyCam();
   var t=(now-t0)/1000;
   for(var i=0;i<agents3.length;i++){
@@ -1640,7 +1641,7 @@ window.HQ3D={
     renderer.setSize(c.clientWidth,c.clientHeight,false);
     camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix();
     loop(performance.now());
-    if(SHOT)snap(VIEWP||'overview');
+    if(LOWQ)snap(SHOT?(VIEWP||'overview'):'overview');
   },
   resize:function(){
     if(!renderer)return;var c=document.getElementById('c3d');if(!c||!c.clientWidth)return;
