@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,5 +42,19 @@ jobs:
             echo "no data change"
           else
             git commit -m "data: refresh youtube $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:main; then
+                echo "pushed on attempt $attempt"
+                exit 0
+              fi
+              if [ "$attempt" -eq 4 ]; then break; fi
+              sleep "$((attempt * 3))"
+              if ! git pull --rebase origin main; then
+                git rebase --abort || true
+                echo "could not rebase safely; no force-push" >&2
+                exit 1
+              fi
+            done
+            echo "push failed after 4 attempts" >&2
+            exit 1
           fi
