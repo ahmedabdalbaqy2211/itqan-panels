@@ -33,7 +33,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 TOKEN_URL = "https://open.tiktokapis.com/v2/oauth/token/"
 USER_URL = "https://open.tiktokapis.com/v2/user/info/"
 VIDEO_URL = "https://open.tiktokapis.com/v2/video/list/"
-TOKEN_FILE = "data/tiktok_token.enc"
+TOKEN_FILE = os.environ.get("TIKTOK_TOKEN_FILE", "data/tiktok_token.enc")
 OUT_PATH = "data/tiktok.json"
 AAD = b"tiktok-token-v1"
 # The connected account. The API scope does not expose the username field.
