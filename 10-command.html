@@ -116,6 +116,7 @@ tr:last-child td{border-bottom:0}
   <div class="tbl" id="ttv"><div class="empty">جارٍ التحميل…</div></div>
 </div>
 </div>
+<script src="platforms-meta.js"></script>
 <script>
 (function(){
 var nf=new Intl.NumberFormat('ar-EG');
@@ -293,7 +294,7 @@ function best4(ch,vids,tt){
    +cmp
    +'<div class="b">نكرره: زاوية «'+esc(best.title)+'» بفيديو جديد — دي أعلى حاجة عندك في المنصتين.</div>'
    +ideaLine
-   +'<span class="src">الحكم من منصتين موصولتين بس: يوتيوب + تيك توك. إنستجرام وفيسبوك مش موصولين، فمفيش حكم عليهم.</span>';
+   +'<span class="src">الحكم ده بين يوتيوب وتيك توك بس. إنستجرام وفيسبوك موصولين بالـAPI وأرقامهم في كروتهم فوق، بس مش داخلين في المقارنة دي.</span>';
 }
 function paint(yt,tt){
   var ch=(yt&&yt.channel)||{}, vids=(yt&&yt.videos)||[], daily=((yt&&yt.analytics_daily)||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
@@ -306,7 +307,7 @@ function paint(yt,tt){
   document.getElementById('upd').innerHTML=(parts.length?'آخر تحديث: '+parts.join(' · '):'مفيش أرقام محدثة')
     +(mins!==null&&mins>60?' <span class="stale">· أرقام يوتيوب قديمة ('+n(mins)+' دقيقة)</span>':'');
   document.getElementById('cards').innerHTML=(yt?ytCard(ch,vids,daily,yt.generated_at):nodataCard('يوتيوب','ملف أرقام يوتيوب مش متاح دلوقتي'))
-    +ttCard(T)+offCard('إنستجرام')+offCard('فيسبوك');
+    +ttCard(T)+META.igCard(META.ig)+META.fbCard(META.fb);
   document.getElementById('best4').innerHTML=yt?best4(ch,vids,T):'<div class="t">الدرس</div><div class="a">مفيش أرقام يوتيوب دلوقتي.</div>';
   document.getElementById('vids').innerHTML=yt?vidsTable(vids):'<div class="empty">مفيش بيانات.</div>';
   document.getElementById('ttv').innerHTML=ttTable(T);
@@ -315,7 +316,8 @@ function paint(yt,tt){
   var _t=document.getElementById('tth'); if(_t) _t.textContent=T&&T.vids.length?'فيديوهات تيك توك ('+n(T.vids.length)+') مرتبة بالأعلى مشاهدات':'فيديوهات تيك توك';
 }
 function getJSON(p){return fetch(p+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
-Promise.all([getJSON('data/youtube.json'),getJSON('data/tiktok.json')]).then(function(res){paint(res[0],res[1])}).catch(function(){paint(null,null)});
+function paintAll(){Promise.all([getJSON('data/youtube.json'),getJSON('data/tiktok.json')]).then(function(res){paint(res[0],res[1])}).catch(function(){paint(null,null)});}
+META.load(paintAll);
 })();
 </script>
 </body>
