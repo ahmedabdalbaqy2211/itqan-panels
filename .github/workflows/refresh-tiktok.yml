@@ -1,6 +1,8 @@
 name: Refresh TikTok data
 
 on:
+  schedule:
+    - cron: "5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,8 +16,14 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout app repo
         uses: actions/checkout@v4
+
+      - name: Checkout token state branch
+        uses: actions/checkout@v4
+        with:
+          ref: tiktok-state
+          path: state
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,14 +38,29 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_TOKEN_KEY: ${{ secrets.TIKTOK_TOKEN_KEY }}
+          TIKTOK_TOKEN_FILE: state/tiktok_token.enc
         run: python3 scripts/fetch_tiktok.py
 
-      - name: Commit data files
+      - name: Save rotated token to state branch
+        if: always()
+        run: |
+          cd state
+          git config user.name "itqan-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tiktok_token.enc
+          if git diff --staged --quiet; then
+            echo "token unchanged"
+          else
+            git commit -m "state: rotate tiktok token $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin HEAD:tiktok-state
+          fi
+
+      - name: Commit data file
         if: always()
         run: |
           git config user.name "itqan-data-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/tiktok.json data/tiktok_token.enc
+          git add data/tiktok.json
           if git diff --staged --quiet; then
             echo "no data change"
           else
