@@ -1593,6 +1593,16 @@ function loop(now){
   renderer.render(scene,camera);
 }
 
+var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){return{get:function(){return null}}}})();
+var LOWQ=QS.get('q')==='low',SHOT=QS.get('shot')==='1',VIEWP=QS.get('view');
+function snap(name){
+  var v=VIEWS[name]||VIEWS.overview;
+  cam.target.set(v.t[0],v.t[1],v.t[2]);cam.az=v.az;cam.polar=v.polar;cam.dist=v.dist;cam.anim=null;
+  applyCam();
+  for(var j=0;j<labels.length;j++)labels[j].quaternion.copy(camera.quaternion);
+  drawMini();state.paused=true;renderer.render(scene,camera);
+}
+
 /* ---------- boot ---------- */
 function makeRenderer(){
   scene=new T.Scene();
@@ -1600,12 +1610,12 @@ function makeRenderer(){
   scene.fog=new T.Fog(0xF6EEDC,110,200);
   camera=new T.PerspectiveCamera(38,1,.1,600);
   renderer=new T.WebGLRenderer({canvas:document.getElementById('c3d'),antialias:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setPixelRatio(LOWQ?0.75:Math.min(window.devicePixelRatio||1,1.75));
   if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.02;
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.shadowMap.type=LOWQ?T.PCFShadowMap:T.PCFSoftShadowMap;
   renderer.setClearColor(0xF6EEDC,1);
   pmrem=new T.PMREMGenerator(renderer);
   envTex=skyEquirect();
@@ -1630,6 +1640,7 @@ window.HQ3D={
     renderer.setSize(c.clientWidth,c.clientHeight,false);
     camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix();
     loop(performance.now());
+    if(SHOT)snap(VIEWP||'overview');
   },
   resize:function(){
     if(!renderer)return;var c=document.getElementById('c3d');if(!c||!c.clientWidth)return;
@@ -1643,7 +1654,7 @@ window.HQ3D={
       wait:HQ.S.stateOk?HQ.n(st.open):'—',alerts:HQ.S.stateOk?HQ.n(st.late):'—',
       cmds:HQ.S.cmdsOk?HQ.n(st.cmds24):'—',updated:HQ.hm?HQ.hm(new Date().toISOString()):'',
       src:HQ.S.demo?'بيانات تجريبية':(HQ.S.stateOk?'itqan_state':'محتاج تسجيل دخول')})},
-  flyTo:flyTo
+  flyTo:flyTo,snap:snap
 };
 window.addEventListener('resize',function(){window.HQ3D.resize()});
 })();
