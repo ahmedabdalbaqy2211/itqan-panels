@@ -115,7 +115,7 @@ def public_export(doc):
         "generated_at": doc["generated_at"], "source": "tiktok-apis",
         "channel": export_fields(doc.get("channel", {}), "followers subscribers likes public_videos"),
         "totals": export_fields(doc.get("totals", {}), "views"),
-        "videos": [export_fields(row, "title published_at views likes comments shares")
+        "videos": [export_fields(row, "title published_at views likes comments shares id url")
                    for row in doc.get("videos", [])
                    if row.get("privacy") in (None, "public") and not row.get("publish_at")
                    and already_published(row.get("published_at"), doc["generated_at"])],
@@ -243,7 +243,9 @@ def main():
                         "comments": v.get("comment_count", 0),
                         "shares": v.get("share_count", 0),
                         "cover": v.get("cover_image_url"),
-                        "url": v.get("share_url"),
+                        "url": v.get("share_url") or (
+                            "https://www.tiktok.com/@" + HANDLE + "/video/" + (v.get("id") or "")
+                        ),
                     }
                 )
             if not data.get("has_more"):
