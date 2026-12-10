@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T18:18:28Z",
+  "generated_at": "2026-12-10T20:16:19Z",
   "source": "youtube-apis",
   "public_only": true,
   "channel": {
@@ -7,25 +7,25 @@
     "handle": "@itqan.finish",
     "views": 6226,
     "subscribers": 9,
-    "public_videos": 10
+    "public_videos": 9
   },
   "videos": [
     {
       "title": "ألوان شقتك مش ذوق | قاعدة 60 30 10 لتوزيع ألوان الشقة",
       "published_at": "2026-12-10T17:00:33Z",
-      "views": 71,
+      "views": 185,
       "likes": 1
     },
     {
       "title": "دهانك بيقشر؟ المشكلة مش في الدهان",
       "published_at": "2026-12-07T18:00:32Z",
-      "views": 8,
+      "views": 10,
       "likes": 0
     },
     {
       "title": "درجة حرارة اللون: إزاي تختار إضاءة أوضتك صح؟ #إتقان",
       "published_at": "2026-12-04T17:35:26Z",
-      "views": 264,
+      "views": 265,
       "likes": 6
     },
     {
@@ -179,6 +179,10 @@
     {
       "date": "2026-12-07",
       "views": 19
+    },
+    {
+      "date": "2026-12-08",
+      "views": 12
     }
   ]
 }
