@@ -821,7 +821,7 @@ function paintTop(){
   var s=stats();
   var pa=$('#pAgents'),pt=$('#pTasks'),pal=$('#pAlerts'),ps=$('#pSource');
   var L=window.LIVE||{};
-  if(L.agents_total!=null){pa.className='pill';pa.innerHTML='<span class="dot on"></span>وكلاء تشغيل <b>'+n(L.agents_total)+'</b>';}
+  if(L.agents_total!=null){var av=(L.agents_active!=null)?(n(L.agents_active)+' نشط / '+n(L.agents_total)):n(L.agents_total);pa.className='pill';pa.innerHTML='<span class="dot on"></span>وكلاء تشغيل <b>'+av+'</b>';}
   else{pa.className='pill unk';pa.innerHTML='<span class="dot"></span>وكلاء تشغيل <b>غير مسجل</b>'}
   var pk=$('#pSkills');
   if(pk){if(L.skills_total!=null){pk.className='pill';pk.innerHTML='<span class="dot on"></span>مهارات محتوى <b>'+n(L.skills_total)+'</b>';}
@@ -1202,6 +1202,7 @@ window.addEventListener('DOMContentLoaded',boot);
       window.LIVE=window.LIVE||{};
       if(data.agents_total!=null)window.LIVE.agents_total=data.agents_total;
       if(data.skills_total!=null)window.LIVE.skills_total=data.skills_total;
+      if(data.agents_active!=null)window.LIVE.agents_active=data.agents_active;
       var skEl=document.querySelector('#hq-skills [data-f="skills"]');
       if(skEl)skEl.textContent=(data.skills_total!=null)?ar(data.skills_total):'غير مسجل';
       if(typeof window.paintTop==='function'){try{window.paintTop()}catch(e){}}
@@ -1328,7 +1329,7 @@ window.addEventListener('DOMContentLoaded',boot);
     return fetch(SB+'/rest/v1/itqan_state?select=doc&id=eq.live_agents',{headers:{apikey:KEY,Authorization:'Bearer '+t},cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
       .then(function(rows){var d=(rows&&rows[0]&&rows[0].doc)||null;
-        render(d?{agents:d.agents||[],handoffs:d.handoffs||[],agents_total:d.agents_total,skills_total:d.skills_total,generated_at:d.generated_at}:{agents:[],handoffs:[]},'ok')})
+        render(d?{agents:d.agents||[],handoffs:d.handoffs||[],agents_total:d.agents_total,agents_active:d.agents_active,skills_total:d.skills_total,generated_at:d.generated_at}:{agents:[],handoffs:[]},'ok')})
       .catch(function(){render({agents:[],handoffs:[]},'error')})
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
