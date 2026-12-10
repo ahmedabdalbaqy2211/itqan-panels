@@ -6,6 +6,8 @@
     + 'background:#fff;border:1px solid var(--hair);border-radius:22px;padding:18px;margin:18px auto;max-width:1100px;color:var(--ink);'
     + 'font-family:"Cairo","Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px rgba(13,30,48,.10);direction:rtl;text-align:right}'
     + '#ytx *{box-sizing:border-box}'
+    + '#top{min-height:0!important;height:auto!important}'
+    + '#app{min-height:0!important}'
     + '#ytx .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}'
     + '#ytx .hd h2{margin:0;font-size:clamp(18px,3.6vw,22px);font-weight:900}'
     + '#ytx .dot{width:11px;height:11px;border-radius:50%;background:#c4302b;flex:0 0 auto}'
@@ -37,8 +39,8 @@
     + '#ytx .bars{display:grid;gap:14px;margin-top:8px}'
     + '#ytx .brow .bt{font-size:12.5px;font-weight:700;line-height:1.7;margin-bottom:5px;overflow-wrap:anywhere}'
     + '#ytx .brow .bline{display:flex;align-items:center;gap:8px}'
-    + '#ytx .brow .track{flex:1 1 auto;min-width:0;background:rgba(13,30,48,.06);border-radius:7px;height:14px}'
-    + '#ytx .brow .fill{height:14px;border-radius:7px;background:linear-gradient(90deg,#c9a227,#9c7d1b)}'
+    + '#ytx .brow .track{flex:0 0 auto;min-width:6px;background:rgba(13,30,48,.06);border-radius:7px;height:14px}'
+    + '#ytx .brow .fill{width:100%;height:14px;border-radius:7px;background:linear-gradient(90deg,#c9a227,#9c7d1b)}'
     + '#ytx .brow .bn{flex:0 0 auto;min-width:46px;text-align:left;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}'
     + '@media(max-width:560px){#ytx .brow .bt{font-size:11.5px}#ytx .brow .bn{font-size:11px;min-width:40px}}';
 
@@ -97,9 +99,9 @@
     if (!items.length) return '<div class="note">مفيش فيديوهات.</div>';
     var max = Math.max.apply(null, items.map(function (i) { return i.v; })) || 1;
     return '<div class="bars">' + items.map(function (it) {
-      var pct = Math.max(3, Math.round(88 * it.v / max));
+      var pct = Math.max(3, Math.round(76 * it.v / max));
       return '<div class="brow"><div class="bt">' + esc(it.label) + '</div>'
-        + '<div class="bline"><div class="track"><div class="fill" style="width:' + pct + '%"></div></div>'
+        + '<div class="bline"><div class="track" style="width:' + pct + '%"><div class="fill"></div></div>'
         + '<div class="bn">' + n(it.v) + '</div></div></div>';
     }).join('') + '</div>';
   }
