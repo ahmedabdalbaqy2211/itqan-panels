@@ -226,10 +226,29 @@ function stLabel(st){
 }
 
 /* ---------- layout ---------- */
-var COLS=4;
+var LP=null;
+function layoutParams(){
+  var narrow = window.innerWidth<900;
+  if(narrow) return {cols:3, x0:190, dx:330, y0:200, dy:250, vb:"0 0 1040 1180", w:1040, h:1180, narrow:true};
+  return {cols:4, x0:220, dx:360, y0:250, dy:330, vb:"0 0 1580 1080", w:1580, h:1080, narrow:false};
+}
+function applyLayout(){
+  var p=layoutParams(), changed = !LP || LP.cols!==p.cols;
+  LP=p;
+  var svg=$("#scene"), st=$("#stage");
+  svg.setAttribute("viewBox", p.vb);
+  if(p.narrow){
+    var wpx = st.clientWidth || 390;
+    svg.style.height = Math.round(wpx * p.h / p.w)+"px";
+    st.style.minHeight = "0";
+  } else {
+    svg.style.height=""; st.style.minHeight="";
+  }
+  return changed;
+}
 function iso(i){
-  var c=i%COLS, r=Math.floor(i/COLS);
-  return {x: 220 + c*360, y: 250 + r*330, c:c, r:r};
+  var c=i%LP.cols, r=Math.floor(i/LP.cols);
+  return {x: LP.x0 + c*LP.dx, y: LP.y0 + r*LP.dy, c:c, r:r};
 }
 function deskSVG(a,i){
   var p=iso(i), cls=stClass(a.status);
@@ -256,6 +275,7 @@ function deskSVG(a,i){
   '</g>';
 }
 function layout(agents){
+  applyLayout();
   S.grid = agents.map(function(a,i){var p=iso(i);return {x:p.x,y:p.y}});
   $("#grid").innerHTML = agents.map(deskSVG).join("");
   $$("#grid .desk").forEach(function(g){
@@ -265,7 +285,7 @@ function layout(agents){
 }
 function scaleF(){
   var svg=$("#scene"), r=svg.getBoundingClientRect();
-  return {s: r.width/1580, r:r};
+  return {s: r.width/(LP?LP.w:1580), r:r};
 }
 function bSize(a){
   var t=String(a.doing||"");
@@ -311,7 +331,7 @@ function paintBubbles(agents){
     leads.appendChild(ln);
   });
 }
-window.addEventListener("resize",function(){ if(S.data&&S.data.agents) paintBubbles(S.data.agents); });
+window.addEventListener("resize",function(){ if(!S.data) return; var p=layoutParams(); if(!LP||p.cols!==LP.cols){ layout(S.data.agents) } else { paintBubbles(S.data.agents) } });
 
 /* ---------- feed ---------- */
 function renderFeed(hs,fresh){
@@ -465,6 +485,7 @@ function poll(){
 
 /* ---------- boot ---------- */
 function boot(){
+  applyLayout();
   $("#dClose").addEventListener("click",closeDrawer);
   $("#scrim").addEventListener("click",closeDrawer);
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer() });
