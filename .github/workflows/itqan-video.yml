@@ -47,6 +47,7 @@ jobs:
           SUBJECT: ${{ inputs.video_subject }}
           SCRIPT: ${{ inputs.video_script }}
           ASPECT: ${{ inputs.aspect }}
+          VOICE: ar-EG-ShakirNeural
         run: |
           python cli.py \
             --video-subject "$SUBJECT" \
@@ -55,7 +56,8 @@ jobs:
             --video-aspect "$ASPECT" \
             --video-concat-mode random \
             --video-transition-mode fade-in \
-            --subtitle-enabled
+            --subtitle-enabled \
+            --voice-name "$VOICE"
       - uses: actions/upload-artifact@v4
         with:
           name: itqan-video
