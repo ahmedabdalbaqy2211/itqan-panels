@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-10T15:28:55Z",
+  "source": "meta-graph-api",
+  "connected": true,
+  "reason": "no credentials",
+  "errors": [],
+  "account": {
+    "id": "17841480368211614",
+    "user_id": "17841480368211614",
+    "username": "itqan.finish",
+    "name": "إتقان | ITQAN",
+    "account_type": null,
+    "followers": 24,
+    "follows": 0,
+    "media_count": 7,
+    "profile_picture_url": "https://scontent-sjc6-1.xx.fbcdn.net/v/t51.82787-15/932984604_17871680307678941_5174112191670670479_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=cm4MrHmpI1UQ7kNvwHQcE6T&_nc_oc=Adpgw7sHHOm2Kop0wU4z9LvVpFaIzsw6zVCaUanMJ9hff-4ZbMF92v_VHlvECDhKjBQ&_nc_zt=23&_nc_ht=scontent-sjc6-1.xx&edm=AJ-jyNUEAAAA&_nc_gid=DgfYAoxSUZT0UnGdB67IAw&oh=00_AQXTN4J9OUw6SbJfNCeso0KTT1oCTscO9acf_ymtq8oFSg&oe=6B209AE2",
+    "biography": "ITQAN | إتقان\nاللي بنرسمه هو اللي بنسلمه\nتشطيب فلل وشقق ومحلات وواجهات\nبنها - شبين القناطر - القليوبية\nكلمنا واتساب\n."
+  },
+  "insights_daily": [
+    {
+      "date": "2026-11-13",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-14",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-15",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-16",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-17",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-18",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-19",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-20",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-21",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-22",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-23",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-24",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-25",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-26",
+      "reach": 0
+    },
+    {
+      "date": "2026-11-27",
+      "reach": 1753
+    },
+    {
+      "date": "2026-11-28",
+      "reach": 1472
+    },
+    {
+      "date": "2026-11-29",
+      "reach": 464
+    },
+    {
+      "date": "2026-11-30",
+      "reach": 306
+    },
+    {
+      "date": "2026-12-01",
+      "reach": 172
+    },
+    {
+      "date": "2026-12-02",
+      "reach": 82
+    },
+    {
+      "date": "2026-12-03",
+      "reach": 42
+    },
+    {
+      "date": "2026-12-04",
+      "reach": 61
+    },
+    {
+      "date": "2026-12-05",
+      "reach": 94
+    },
+    {
+      "date": "2026-12-06",
+      "reach": 195
+    },
+    {
+      "date": "2026-12-07",
+      "reach": 19
+    },
+    {
+      "date": "2026-12-08",
+      "reach": 4
+    },
+    {
+      "date": "2026-12-09",
+      "reach": 0
+    },
+    {
+      "date": "2026-12-10",
+      "reach": 1
+    }
+  ],
+  "window_totals": {
+    "views": 5109,
+    "profile_views": 33,
+    "accounts_engaged": 75,
+    "total_interactions": 105
+  },
+  "media": [
+    {
+      "id": "17957178219344724",
+      "caption": "دهانك بيقشر؟ المشكلة مش في الدهان نفسه. أول سبب رطوبة جوه الحيطة، والتاني معجون على حيطة مش نضيفة ولا من غير برايمر، وآخر سبب محارة لسه ما نشفتش. البرايمر والمحارة قبل أي دهان — إتقان.\n\nPlacid Ambient by MusicLFiles, CC BY 4.0 (Wikimedia Commons)\n\n#إتقان #دهانات #تشطيبات #تشطيب_منزل #مصر",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/Dgn-hN3owYu/",
+      "timestamp": "2026-12-06T22:56:32+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 181,
+      "reach": 160,
+      "saved": 1,
+      "shares": 0,
+      "total_interactions": 1,
+      "avg_watch_time_ms": 6411,
+      "watch_time_ms": 1064386
+    },
+    {
+      "id": "18143883607722849",
+      "caption": "بتختار لون إضاءتك غلط؟\nدرجة حرارة اللون هي اللي بتفرق بين أوضة دافية وأوضة باردة.\n2700K دافي وهادي للأوضة والركنة\n4000K محايد بيمشي في أي مكان\n6000K بارد للمكتب والمطبخ والشغل\nقول لنا الفراغ بتاعك إيه في التعليقات ونقولك اللون المناسب له. وتابعنا @itqan.finish\n#إضاءة #ديكور #تصميم_داخلي #درجة_حرارة_اللون #إضاءة_منزلية #إتقان #تشطيبات #القاهرة",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgiQqfPNX9o/",
+      "timestamp": "2026-12-04T17:39:31+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 6,
+      "reach": 5,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "avg_watch_time_ms": 12630,
+      "watch_time_ms": 113677
+    },
+    {
+      "id": "18135200764706286",
+      "caption": "أوضتك محتاجة كام إسبوت؟ الإجابة مش رقم ثابت.\nخمس عوامل بتحدد العدد: المساحة، طريقة استخدام المكان، شدة الإضاءة المطلوبة، ارتفاع السقف، وزاوية الشعاع.\nبنحسبها خطوة بخطوة، والمثال في الآخر: 20 سبوت × 150 لومن = 3000 لومن.\nابعتلنا رسالة على الصفحة وإحنا نحسبهالك.\n#إتقان #ITQAN #إضاءة #تشطيبات #ديكور",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgfneQMoj6j/",
+      "timestamp": "2026-12-03T17:01:33+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 8,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "avg_watch_time_ms": 2327,
+      "watch_time_ms": 25601
+    },
+    {
+      "id": "18135618635511094",
+      "caption": "من طوب أحمر لجامع كامل بقبة خضرا، كل مرحلة في التشطيب ليها شكلها. أنهي مرحلة في الصور شدتك أكتر؟ قولنا في التعليقات.\n\n#إتقان #تشطيبات #تشطيب_مساجد #زخارف_إسلامية #ديكور #تشطيب_منزل #مصر",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgYL2pewkbY/",
+      "timestamp": "2026-11-30T19:45:00+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 69,
+      "reach": 62,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "avg_watch_time_ms": 4592,
+      "watch_time_ms": 303093
+    },
+    {
+      "id": "18289374199288823",
+      "caption": "إتقان للتشطيبات.\nجبس بورد، بانوهات، محارة وواجهات في القاهرة الكبرى.\n\nبنقيس على الواقع وبنقدم عرض سعر بند بند.\n\nأنهي شغل تحب نشوفه هنا أكتر، الأسقف ولا الواجهات؟\n\n#إتقان #ITQAN #تشطيبات #جبس_بورد #بانوهات محارة واجهات ديكور تشطيب_فلل تشطيب_شقق القاهرة_الكبرى مصر مقاولات تصميم_داخلي اسقف_جبس",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgUn092tXSH/",
+      "timestamp": "2026-11-29T10:34:57+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 48,
+      "reach": 44,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "avg_watch_time_ms": 2197,
+      "watch_time_ms": 101068
+    },
+    {
+      "id": "18062524202804020",
+      "caption": "سقف الجبس بورد المتموج مش عيب في الجبس بس. الخامة الكويسة، الفني الشاطر، الشاسيه، التثبيت بالمسامير، المعجون، وصنفرة النقّاش قبل الدهان، كل مرحلة ليها أصول. عندك مبنى محتاج إتقان؟ اللي بنرسمه هو اللي بنسلمه. تحب نشرح كل خطوة لوحدها؟ قولنا في التعليقات وتابع إتقان.\n#إتقان #جبس_بورد #أسقف_جبس #تشطيبات #ديكور #تصميم_داخلي #تشطيب_منزل #مصر #it",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgShvriqhlL/",
+      "timestamp": "2026-11-28T15:01:01+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 178,
+      "reach": 172,
+      "saved": 2,
+      "shares": 0,
+      "total_interactions": 2,
+      "avg_watch_time_ms": 8130,
+      "watch_time_ms": 1414706
+    },
+    {
+      "id": "17920713534541544",
+      "caption": "تفتكر إيه اللي شايل سقفك؟\nأي سقف بينهار، بيبدأ من عند الحيطة. دايمًا من عند الحيطة.\nتحب نشرح نظام التعليق في حلقة جاية؟ قولنا في التعليقات وتابع إتقان\n\n#جبس_بورد #فالس_سيلنج #تشطيبات #ديكور #سقف_معلق #تشطيب_منزل #مصر #إتقان #ITQAN #هندسة_ديكور",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/DgQzwVJq4nz/",
+      "timestamp": "2026-11-27T22:59:48+0000",
+      "likes": 41,
+      "comments": 0,
+      "views": 4639,
+      "reach": 4025,
+      "saved": 27,
+      "shares": 16,
+      "total_interactions": 86,
+      "avg_watch_time_ms": 16764,
+      "watch_time_ms": 71217139
+    }
+  ],
+  "media_insights_fetched": 7,
+  "via": "page token (does not expire)"
+}
