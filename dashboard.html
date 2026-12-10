@@ -518,7 +518,7 @@ function loadAll(){
 }
 
 /* ---------- derived ---------- */
-var ROLE={content:"المحتوى",accounts:"الحسابات",platforms:"المنصات",product:"المنتج",governance:"الحوكمة",supervisor:"الإشراف",factory:"المصنع",edit:"المونتاج",review:"المراجعة",package:"التجهيز",script:"السكريبت",produce:"الإنتاج"};
+var ROLE={deploy:"نشر",sync:"مزامنة",hq:"المقر",panel:"اللوحة",content:"المحتوى",accounts:"الحسابات",platforms:"المنصات",product:"المنتج",governance:"الحوكمة",supervisor:"الإشراف",factory:"المصنع",edit:"المونتاج",review:"المراجعة",package:"التجهيز",script:"السكريبت",produce:"الإنتاج"};
 var STAGE=["script","produce","edit","review","package"];
 function roleName(r){return ROLE[String(r||"").toLowerCase()]||dash(r)}
 function agents(){return (S.doc&&Array.isArray(S.doc.agents))?S.doc.agents:[]}
@@ -618,11 +618,11 @@ function renderDonut(){
   arc.setAttribute("stroke-dashoffset",String(C));
   requestAnimationFrame(function(){arc.setAttribute("stroke-dashoffset",String(C*(1-pct)))});
   $("#donutLegend").innerHTML=
-    '<div><i style="background:#7FD1A8"></i>منجز <b>'+nf(x.done)+'</b></div>'+
-    '<div><i style="background:#E0806F"></i>فشل <b>'+nf(x.fail)+'</b></div>'+
-    '<div><i style="background:#E0A85C"></i>مهلة <b>'+nf(x.tmo)+'</b></div>'+
+    '<div><i style="background:#7FD1A8"></i>منجز <b>'+(S.ok?nf(x.done):"—")+'</b></div>'+
+    '<div><i style="background:#E0806F"></i>فشل <b>'+(S.ok?nf(x.fail):"—")+'</b></div>'+
+    '<div><i style="background:#E0A85C"></i>مهلة <b>'+(S.ok?nf(x.tmo):"—")+'</b></div>'+
     '<div style="margin-top:4px;color:var(--ink);font-size:15px;font-weight:900">'+(x.rate==null?"—":NF.format(Math.round(x.rate*100))+"%")+' نجاح</div>'+
-    '<div style="color:var(--ink3);font-size:10px">من '+nf(x.cmds)+' أمر · متوسط الزمن '+(x.avgDur==null?"—":dur(x.avgDur))+'</div>';
+    '<div style="color:var(--ink3);font-size:10px">'+(S.ok?('من '+nf(x.cmds)+' أمر · متوسط الزمن '+(x.avgDur==null?"—":dur(x.avgDur))):'بيانات التنفيذ بعد تسجيل الدخول')+'</div>';
 }
 var TICK=null;
 function renderTimer(){
