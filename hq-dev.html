@@ -1097,7 +1097,7 @@ function lights(){
   var hemi=new T.HemisphereLight(0xFFFBF0,0xE4D7BE,.55);scene.add(hemi);
   var sun=new T.DirectionalLight(0xFFF4DE,2.1);
   sun.position.set(26,34,22);
-  sun.castShadow=true;
+  sun.castShadow=!MINIQ;
   sun.shadow.mapSize.set(LOWQ?1024:2048,LOWQ?1024:2048);
   sun.shadow.camera.left=-42;sun.shadow.camera.right=42;
   sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;
@@ -1595,7 +1595,7 @@ function loop(now){
 }
 
 var QS=(function(){try{return new URLSearchParams(location.search)}catch(e){return{get:function(){return null}}}})();
-var LOWQ=QS.get('q')==='low',SHOT=QS.get('shot')==='1',VIEWP=QS.get('view');
+var QQ=QS.get('q'),LOWQ=QQ==='low'||QQ==='mini',MINIQ=QQ==='mini',SHOT=QS.get('shot')==='1',VIEWP=QS.get('view');
 function snap(name){
   var v=VIEWS[name]||VIEWS.overview;
   cam.target.set(v.t[0],v.t[1],v.t[2]);cam.az=v.az;cam.polar=v.polar;cam.dist=v.dist;cam.anim=null;
@@ -1615,12 +1615,12 @@ function makeRenderer(){
   if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.02;
-  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.enabled=!MINIQ;
   renderer.shadowMap.type=LOWQ?T.PCFShadowMap:T.PCFSoftShadowMap;
   renderer.setClearColor(0xF6EEDC,1);
   pmrem=new T.PMREMGenerator(renderer);
   envTex=skyEquirect();
-  scene.environment=pmrem.fromEquirectangular(envTex).texture;
+  if(!MINIQ)scene.environment=pmrem.fromEquirectangular(envTex).texture;
   root=new T.Group();scene.add(root);
   initMats();lights();
 }
@@ -1638,8 +1638,9 @@ window.HQ3D={
     applyCam();bindEvents();
     ray=new T.Raycaster();pointer=new T.Vector2();
     var c=document.getElementById('c3d');
-    renderer.setSize(c.clientWidth,c.clientHeight,false);
-    camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix();
+    if(MINIQ){renderer.setSize(720,420,true);camera.aspect=720/420}
+    else{renderer.setSize(c.clientWidth,c.clientHeight,false);camera.aspect=c.clientWidth/c.clientHeight}
+    camera.updateProjectionMatrix();
     loop(performance.now());
     if(LOWQ)snap(SHOT?(VIEWP||'overview'):'overview');
   },
