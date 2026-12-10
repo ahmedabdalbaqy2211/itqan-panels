@@ -1098,7 +1098,7 @@ function lights(){
   var sun=new T.DirectionalLight(0xFFF4DE,2.1);
   sun.position.set(26,34,22);
   sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.mapSize.set(LOWQ?1024:2048,LOWQ?1024:2048);
   sun.shadow.camera.left=-42;sun.shadow.camera.right=42;
   sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;
   sun.shadow.camera.near=1;sun.shadow.camera.far=120;
@@ -1610,8 +1610,8 @@ function makeRenderer(){
   scene.background=new T.Color(0xF6EEDC);
   scene.fog=new T.Fog(0xF6EEDC,110,200);
   camera=new T.PerspectiveCamera(38,1,.1,600);
-  renderer=new T.WebGLRenderer({canvas:document.getElementById('c3d'),antialias:true});
-  renderer.setPixelRatio(LOWQ?0.75:Math.min(window.devicePixelRatio||1,1.75));
+  renderer=new T.WebGLRenderer({canvas:document.getElementById('c3d'),antialias:!LOWQ,preserveDrawingBuffer:!!LOWQ,powerPreference:'high-performance'});
+  renderer.setPixelRatio(LOWQ?0.5:Math.min(window.devicePixelRatio||1,1.75));
   if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.02;
