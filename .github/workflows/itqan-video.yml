@@ -16,7 +16,8 @@ on:
         description: "مسار ملف صوت مسجّل (صوت أحمد) — لو موجود يتقدّم على أي TTS"
         required: false
       voice:
-        description: "اسم صوت TTS — يتقدّم على voice_name في config.toml"
+        description: "اسم صوت TTS — الافتراضي Algieba المعتمد في D-001"
+        default: "gemini:Algieba-Smooth"
         required: false
 jobs:
   render:
@@ -76,9 +77,20 @@ jobs:
             --video-aspect "$ASPECT" \
             --video-concat-mode random \
             --video-transition-mode fade-in \
-            --subtitle-enabled \
-            --font-name NotoSansArabic-Bold.ttf \
             $AUDIO_ARG
+      - name: Brand lockup overlay
+        run: |
+          set -e
+          LOGO="$GITHUB_WORKSPACE/lockup-hero-horizontal-gold.png"
+          test -s "$LOGO" || { echo "logo missing in repo"; exit 1; }
+          shopt -s nullglob
+          for f in mpt/storage/tasks/*/final-*.mp4; do
+            out="${f%.mp4}-brand.mp4"
+            ffmpeg -y -loglevel error -i "$f" -i "$LOGO" \
+              -filter_complex "[1:v]scale=900:-1[lg];[0:v][lg]overlay=(W-w)/2:H-h-70:format=auto" \
+              -c:v libx264 -preset veryfast -crf 20 -c:a copy "$out"
+            echo "branded: $out"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: itqan-video
