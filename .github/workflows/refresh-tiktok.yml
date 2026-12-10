@@ -91,3 +91,5 @@ jobs:
           done
           echo "push failed after 4 attempts" >&2
           exit 1
+
+# schedule re-registered 2026-12-10T19:10Z (touch to make GitHub register the cron)
