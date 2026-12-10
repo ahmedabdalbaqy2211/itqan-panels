@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MPT_REF: b70e72ce8a2e1952e67de190d739acfdd39d8078
     steps:
@@ -27,7 +27,7 @@ jobs:
           python-version: "3.11"
       - name: Check secrets present
         run: |
-          test -n "$PEXELS_API_KEY" || { echo "PEXELS_API_KEY secret missing"; exit 1; }
+          test -n "$PIXABAY_API_KEY" || { echo "PIXABAY_API_KEY secret missing"; exit 1; }
           test -n "$GEMINI_API_KEY"  || { echo "GEMINI_API_KEY secret missing";  exit 1; }
       - name: Get MoneyPrinterTurbo at pinned commit
         run: |
@@ -51,7 +51,7 @@ jobs:
           python cli.py \
             --video-subject "$SUBJECT" \
             --video-script "$SCRIPT" \
-            --video-source pexels \
+            --video-source pixabay \
             --video-aspect "$ASPECT" \
             --video-concat-mode random \
             --video-transition-mode FadeIn \
