@@ -85,6 +85,7 @@ html[dir=rtl] .sheet{transform:translateX(100%)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--mintsoft);color:#A7E2C4}
 @media (max-width:640px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.hd h1{font-size:17px}.meta{width:100%;margin-inline-start:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ageChip,.live{display:none!important}
 </style>
 </head>
 <body>
@@ -92,7 +93,11 @@ html[dir=rtl] .sheet{transform:translateX(100%)}
   <div class="brand"><img src="octagon-200.png" alt="إتقان"><div><b>الوكلاء دلوقتي</b><span>إتقان · تشغيل حي</span></div></div>
   <span class="live"><span class="dot"></span>حي</span>
   <div class="meta">
+    <span class="chip" id="genChip">آخر تحديث للملف: —</span>
+    <span class="chip" id="pollChip">بيقرأ كل ٥ ثواني</span>
     <span class="chip" id="ageChip">—</span>
+    <button class="ibtn act" id="sndBtn" title="صوت عند تسليم جديد">♪</button>
+    <button class="ibtn" id="nowBtn" title="تحديث فوري">⟳</button>
   </div>
 </div>
 <div class="wrap">
@@ -134,7 +139,7 @@ function parseSince(v){
 }
 function el(ms){if(ms==null)return "—";var t=Math.floor(Math.max(0,ms)/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return pad(h)+":"+pad(m)+":"+pad(s)}
 function hhmm(d){return d?pad(d.getHours())+":"+pad(d.getMinutes()):"—"}
-var AC=null;function beep_removed(){if(!S.sound)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+var AC=null;function beep(){if(!S.sound)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=680;g.gain.value=0;o.connect(g);g.connect(AC.destination);
   var t=AC.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)}catch(e){}}
 
@@ -200,7 +205,7 @@ function openSheet(role,keep){
   $("#shIn").innerHTML=lastIn?('<span class="num">'+esc(lastIn.at)+'</span> ← <b>'+esc(lastIn.from)+'</b> — '+esc(lastIn.what||"")):"مفيش تسليم وصل له";
   $$(".card").forEach(function(c){c.classList.toggle("active",c.getAttribute("data-role")===role)});
   $("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on");
-  
+  if(!keep)beep();
 }
 function closeSheet(){
   S.sel=null;$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");$("#scrim").classList.remove("on");
@@ -222,9 +227,10 @@ function apply(d,fresh){
     var added=0;
     Object.keys(keys).forEach(function(k){if(!S.seen[k]){S.seen[k]="new";added++}});
     Object.keys(S.seen).forEach(function(k){if(!keys[k])delete S.seen[k]});
-    
+    if(added&&!fresh)beep();
   }
   var gen=d&&d.generated_at?parseSince(d.generated_at):null;
+  $("#genChip").textContent="آخر تحديث للملف: "+(gen?hhmm(gen):"—");
   render();
   if(fresh)$$(".h.new").forEach(function(x){x.classList.remove("new")});
 }
@@ -233,14 +239,18 @@ function poll(first){
     .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
     .then(function(d){
       S.fails=0;S.lastOk=Date.now();
+      $("#pollChip").textContent="بيقرأ كل ٥ ثواني";
+      $("#pollChip").style.color="";
       var h=hash(d);
       if(h!==S.prev){S.prev=h;apply(d,first)}
       else{var gen=d&&d.generated_at?parseSince(d.generated_at):null;
-        }
+        $("#genChip").textContent="آخر تحديث للملف: "+(gen?hhmm(gen):"—")}
       tickCounters();
     })
     .catch(function(e){
       S.fails++;
+      $("#pollChip").textContent="مش قادر أقرا data/live.json ("+(e.message||e)+")";
+      $("#pollChip").style.color="#E0806F";
       if(!S.data){$("#grid").innerHTML='<div class="empty">مفيش ملف بيانات لسه على '+esc(SRC)+'</div>';
         $("#feed").innerHTML='<div class="empty">أول ما الملف ينزل، الصفحة هتتحدث لوحدها من غير refresh</div>';
         $("#hdSub").textContent="مستني data/live.json";}
@@ -248,6 +258,9 @@ function poll(first){
 }
 function boot(){
   S.sound=(localStorage.getItem("itqan.live.sound")!=="0");
+  paintSound();
+  $("#sndBtn").onclick=function(){S.sound=!S.sound;localStorage.setItem("itqan.live.sound",S.sound?"1":"0");paintSound();beep()};
+  $("#nowBtn").onclick=function(){beep();poll(true)};
   $("#shX").onclick=closeSheet;
   $("#scrim").onclick=closeSheet;
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
@@ -255,6 +268,7 @@ function boot(){
   setInterval(function(){poll(false)},POLL);
   setInterval(tickCounters,1000);
 }
+function paintSound(){var b=$("#sndBtn");b.classList.toggle("act",S.sound);b.textContent=S.sound?"♪":"✕"}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
 </script>
