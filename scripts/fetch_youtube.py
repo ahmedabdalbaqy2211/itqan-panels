@@ -101,6 +101,7 @@ def main():
                         "title": sn["title"],
                         "published_at": sn.get("publishedAt"),
                         "privacy": stt2.get("privacyStatus"),
+                        "publish_at": stt2.get("publishAt"),
                         "views": int(stt.get("viewCount", 0)),
                         "likes": int(stt.get("likeCount", 0)),
                         "comments": int(stt.get("commentCount", 0)),
