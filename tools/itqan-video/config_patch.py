@@ -20,11 +20,40 @@ gemini = os.environ.get("GEMINI_API_KEY", "").strip()
 if not pixabay or not gemini:
     sys.exit("missing PIXABAY_API_KEY or GEMINI_API_KEY in env")
 
-CANDIDATES = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite"]
+def api(path):
+    url = "https://generativelanguage.googleapis.com/v1beta/%s?key=%s" % (path, gemini)
+    req = urllib.request.Request(url, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        return json.loads(r.read().decode())
+
+
+def list_text_models():
+    """Names that can generate text, best-effort newest flash models first."""
+    try:
+        data = api("models?pageSize=200")
+    except Exception as e:
+        return [], "%s: %s" % (type(e).__name__, str(e)[:150])
+    names = []
+    for m in data.get("models", []):
+        methods = m.get("supportedGenerationMethods") or []
+        if "generateContent" not in methods:
+            continue
+        n = m.get("name", "").replace("models/", "")
+        bad = ("image", "tts", "embedding", "aqa", "learnlm", "veo", "imagen")
+        if any(b in n for b in bad):
+            continue
+        names.append(n)
+    def rank(n):
+        r = 0
+        if "flash-lite" in n: r -= 2
+        if "flash" in n: r -= 4
+        if "pro" in n: r += 2
+        if "latest" in n: r -= 1
+        return r
+    return sorted(names, key=rank), None
 
 
 def probe(model):
-    """Return (ok, detail). detail never contains the key."""
     url = ("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s"
            % (model, gemini))
     body = json.dumps({"contents": [{"parts": [{"text": "ping"}]}]}).encode()
@@ -33,22 +62,25 @@ def probe(model):
         with urllib.request.urlopen(req, timeout=45) as r:
             return r.status == 200, "HTTP %s" % r.status
     except urllib.error.HTTPError as e:
-        msg = e.read().decode("utf-8", "replace")[:300]
-        msg = msg.replace(gemini, "***")
+        msg = e.read().decode("utf-8", "replace").replace(gemini, "***")
+        msg = " ".join(msg.split())[:180]
         return False, "HTTP %s %s" % (e.code, msg)
-    except Exception as e:  # network
+    except Exception as e:
         return False, "%s: %s" % (type(e).__name__, str(e)[:150])
 
 
+models, err = list_text_models()
+if err:
+    print("model list failed: %s" % err)
 chosen = None
-for m in CANDIDATES:
+for m in models[:8]:
     ok, detail = probe(m)
-    print("probe %-22s -> %s" % (m, detail))
+    print("probe %-28s -> %s" % (m, detail))
     if ok:
         chosen = m
         break
 if not chosen:
-    sys.exit("no candidate model answered 200 with this key; see probe lines above")
+    sys.exit("no model answered 200 with this key; see probe lines above")
 
 text = open(src, encoding="utf-8").read()
 text, n1 = re.subn(r"^pixabay_api_keys\s*=\s*\[[^\]]*\]",
