@@ -874,13 +874,13 @@ function boot(){
 function applyDemo(){
   if(!S.agents||!S.agents.length)S.agents=demoRoster();
   S.tasks=[
-    {id:'demo-01',task:'مراجعة عقد توريد لوح الجبس',project:'مشروع فيلا التجمع',owner:'ITQAN engineering reviewer — دايم',date:'2026-12-12',status:'doing'},
-    {id:'demo-02',task:'نشر فيديو J03 على يوتيوب',project:'Content Factory',owner:'ITQAN Content Factory',date:'2026-12-11',status:'pending'},
-    {id:'demo-03',task:'تحديث أرقام تيك توك على اللوحة',project:'اللوحة',owner:'TikTok API connection',date:'2026-12-09',status:'doing'},
-    {id:'demo-04',task:'رفع ملف الأسعار على موقع إتقان',project:'موقع إتقان',owner:'ITQAN website',date:'2026-12-10',status:'done'}
+    {id:'demo-01',task:'مراجعة عقد تجريبي',project:'مشروع تجريبي',owner:'وكيل تجريبي — هندسة',date:'2026-12-12',status:'doing'},
+    {id:'demo-02',task:'نشر فيديو تجريبي',project:'مشروع تجريبي',owner:'وكيل تجريبي — محتوى',date:'2026-12-11',status:'pending'},
+    {id:'demo-03',task:'تحديث أرقام تجريبية',project:'اللوحة (تجريبي)',owner:'ربط تجريبي',date:'2026-12-09',status:'doing'},
+    {id:'demo-04',task:'رفع ملف أسعار تجريبي',project:'موقع تجريبي',owner:'وكيل تجريبي — موقع',date:'2026-12-10',status:'done'}
   ];
-  S.cmds=[{command_id:'d1',type:'task.create',status:'completed',created_at:new Date(Date.now()-36e5).toISOString(),payload:{title:'مراجعة عقد توريد لوح الجبس'}},
-          {command_id:'d2',type:'decision.apply',status:'completed',created_at:new Date(Date.now()-72e5).toISOString(),payload:{title:'اعتماد رندر السقف'}},
+  S.cmds=[{command_id:'d1',type:'task.create',status:'completed',created_at:new Date(Date.now()-36e5).toISOString(),payload:{title:'مراجعة عقد تجريبي'}},
+          {command_id:'d2',type:'decision.apply',status:'completed',created_at:new Date(Date.now()-72e5).toISOString(),payload:{title:'اعتماد نموذج تجريبي'}},
           {command_id:'d3',type:'task.update',status:'failed',created_at:new Date(Date.now()-9e6).toISOString(),payload:{itemId:'demo-03'}}];
   S.stateOk=true;S.cmdsOk=true;S.rev=0;
   S.panelAgents=S.agents.slice(0,6).map(function(a,i){return {id:a.id,name:a.name,status:i%3===0?'شغال':(i%3===1?'ينتظر':''),last:new Date(Date.now()-i*36e5).toISOString()}});
