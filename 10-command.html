@@ -141,7 +141,7 @@ function ytCard(ch,vids,daily){
    +'<div class="do">اعمل إيه: '+act+'</div></div>';
 }
 function vidsTable(vids){
-  var list=(vids||[]).slice().sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)}).slice(0,5);
+  var list=(vids||[]).filter(function(v){return v.privacy==='public'}).slice().sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)}).slice(0,5);
   if(!list.length) return '<div class="empty">مفيش فيديوهات.</div>';
   return '<table><thead><tr><th>الفيديو</th><th>التاريخ</th><th>مشاهدات</th><th>لايكات</th></tr></thead><tbody>'
    +list.map(function(v){return '<tr><td class="t">'+esc(v.title)+'</td><td>'+d(v.published_at)+'</td><td class="num">'+n(v.views)+'</td><td class="num">'+n(v.likes)+'</td></tr>'}).join('')
