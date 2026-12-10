@@ -1,0 +1,53 @@
+name: Refresh Instagram + Facebook data
+
+# Same shape as refresh-youtube.yml: pulls the numbers from the official
+# Meta Graph API and commits data/instagram.json + data/facebook.json.
+# Every 30 min on purpose: the Instagram API allows ~200 calls per hour per
+# account and one run costs about 30 calls.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meta-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # No third-party packages: the script is stdlib only.
+      - name: Fetch data from the Meta Graph API
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        # A missing or expired token still writes the honest "not connected"
+        # file, so the panel never shows stale numbers as if they were live.
+        continue-on-error: true
+        run: python3 scripts/fetch_meta.py
+
+      - name: Commit data files
+        run: |
+          git config user.name "itqan-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/instagram.json data/facebook.json
+          if git diff --staged --quiet; then
+            echo "no data change"
+          else
+            git commit -m "data: refresh instagram+facebook $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
