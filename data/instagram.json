@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:12:21Z",
+  "generated_at": "2026-12-10T17:33:17Z",
   "source": "meta-graph-api",
   "connected": true,
   "account": {
@@ -116,10 +116,20 @@
     },
     {
       "date": "2026-12-10",
-      "reach": 1
+      "reach": 2
     }
   ],
   "media": [
+    {
+      "caption": "ألوان شقتك مش ذوق، دي نسبة.\n\n60% لون أساسي محايد بيملأ أكبر مساحة: الحيطة والأرضية.\n30% لون تاني بيكسر الأساسي ويدي عمق: الستائر والفرش.\n10% أكسنت بيشد العين ويدي للمكان شخصية.\n\nقاعدة إرشادية مش قانون. قبل ما تختار لون، اسأل نفسك هو بياخد مساحة إيه؟ إتقان.\n\nMusic: Soft Corporate by MusicLFiles (CC BY 4.0) — filmmusic.io · commons.wikimedia.org/wiki/File:Soft_Corporate_by_MusicLFiles.ogg\nTrack trimmed, looped and mixed under the narration.\n#إتقان #دهانات #تشطيبات",
+      "timestamp": "2026-12-10T17:01:10+0000",
+      "likes": 0,
+      "comments": 0,
+      "views": 0,
+      "saved": 0,
+      "shares": 0,
+      "has_permalink": true
+    },
     {
       "caption": "دهانك بيقشر؟ المشكلة مش في الدهان نفسه. أول سبب رطوبة جوه الحيطة، والتاني معجون على حيطة مش نضيفة ولا من غير برايمر، وآخر سبب محارة لسه ما نشفتش. البرايمر والمحارة قبل أي دهان — إتقان.\n\nPlacid Ambient by MusicLFiles, CC BY 4.0 (Wikimedia Commons)\n\n#إتقان #دهانات #تشطيبات #تشطيب_منزل #مصر",
       "timestamp": "2026-12-06T22:56:32+0000",
@@ -185,7 +195,7 @@
       "timestamp": "2026-11-27T22:59:48+0000",
       "likes": 41,
       "comments": 0,
-      "views": 4639,
+      "views": 4640,
       "saved": 27,
       "shares": 16,
       "has_permalink": true
