@@ -120,7 +120,7 @@ function ytCard(ch,vids,daily){
   var p7=daily.slice(-14,-7).reduce(function(a,x){return a+(x.views||0)},0);
   var chg=p7>0?Math.round((l7-p7)/p7*100):null;
   var cls=chg===null?'flat':(chg>5?'up':(chg<-5?'down':'flat'));
-  var chgTxt=(chg===null?'—':(chg>0?'+':'')+n(chg)+'٪');
+  var chgTxt=(chg===null?'—':(chg>0?'+':'-')+n(Math.abs(chg))+'٪');
   var pub=(vids||[]).filter(function(v){return v.privacy==='public'});
   var best=pub.slice().sort(function(a,b){return (b.views||0)-(a.views||0)})[0];
   var times=pub.map(function(v){return new Date(v.published_at).getTime()}).filter(function(t){return !isNaN(t)}).sort(function(a,b){return b-a});
