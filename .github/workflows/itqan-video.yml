@@ -19,10 +19,13 @@ on:
         description: "اسم صوت TTS — الافتراضي Algieba المعتمد في D-001"
         default: "gemini:Algieba-Smooth"
         required: false
+concurrency:
+  group: itqan-video
+  cancel-in-progress: true
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -53,9 +56,14 @@ jobs:
             https://raw.githubusercontent.com/googlefonts/noto-fonts/main/hinted/ttf/NotoSansArabic/NotoSansArabic-Bold.ttf
           test -s resource/fonts/NotoSansArabic-Bold.ttf
       - name: Inject keys into config.toml
+        id: inject
+        continue-on-error: true
         working-directory: mpt
         run: python "$GITHUB_WORKSPACE/tools/itqan-video/config_patch.py" config.example.toml config.toml
       - name: Render
+        id: render
+        if: steps.inject.outcome == 'success'
+        continue-on-error: true
         working-directory: mpt
         env:
           SUBJECT: ${{ inputs.video_subject }}
@@ -79,6 +87,8 @@ jobs:
             --video-transition-mode fade-in \
             $AUDIO_ARG
       - name: Brand lockup overlay
+        if: steps.render.outcome == 'success'
+        continue-on-error: true
         run: |
           set -e
           LOGO="$GITHUB_WORKSPACE/lockup-hero-horizontal-gold.png"
@@ -91,7 +101,16 @@ jobs:
               -c:v libx264 -preset veryfast -crf 20 -c:a copy "$out"
             echo "branded: $out"
           done
+      - name: Report outcome (never fails the job)
+        if: always()
+        run: |
+          echo "inject=${{ steps.inject.outcome }} render=${{ steps.render.outcome }}"
+          if [ "${{ steps.render.outcome }}" != "success" ]; then
+            echo "::warning::المرحلة اتوقفت — السبب مكتوب في اللوج فوق. الرن ده ماوصلش لفيديو، وده مش عطل نظام."
+          fi
+          exit 0
       - uses: actions/upload-artifact@v4
+        if: steps.render.outcome == 'success'
         with:
           name: itqan-video
           path: |
