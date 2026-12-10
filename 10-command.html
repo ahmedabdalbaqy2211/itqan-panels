@@ -65,8 +65,10 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{text-align:right;padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle;white-space:nowrap}
 th{font-size:11px;color:var(--tx2);font-weight:700}
 td.t{white-space:normal;min-width:180px}
-td.num{direction:ltr;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+td.num{direction:ltr;text-align:right;font-weight:900;font-variant-numeric:tabular-nums;font-size:15px}
 tr:last-child td{border-bottom:0}
+.tbl .top{color:var(--gold)}
+.badge{display:inline-block;font-size:10px;font-weight:900;color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:0 6px;margin-inline-start:6px}
 .empty{color:var(--tx2);font-size:12.5px;padding:10px 2px}
 @media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
@@ -100,7 +102,7 @@ tr:last-child td{border-bottom:0}
 
   <div class="best4" id="best4"></div>
 
-  <h2>آخر ٥ فيديوهات — يوتيوب</h2>
+  <h2 id="vh">كل الفيديوهات المنشورة — يوتيوب</h2>
   <div class="tbl" id="vids"><div class="empty">جارٍ التحميل…</div></div>
 </div>
 </div>
@@ -171,10 +173,11 @@ function ytCard(ch,vids,daily){
    +'<div class="lr"><span class="k do">نعمل إيه</span><span class="v">'+act+'</span></div></div>';
 }
 function vidsTable(vids){
-  var list=(vids||[]).filter(function(v){return v.privacy==='public'}).slice().sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)}).slice(0,5);
+  var list=(vids||[]).filter(function(v){return v.privacy==='public'}).slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
   if(!list.length) return '<div class="empty">مفيش فيديوهات.</div>';
+  var maxv=list[0].views;
   return '<table><thead><tr><th>الفيديو</th><th>التاريخ</th><th>مشاهدات</th><th>لايكات</th></tr></thead><tbody>'
-   +list.map(function(v){return '<tr><td class="t">'+esc(v.title)+'</td><td>'+d(v.published_at)+'</td><td class="num">'+n(v.views)+'</td><td class="num">'+n(v.likes)+'</td></tr>'}).join('')
+   +list.map(function(v,i){return '<tr><td class="t'+(i===0?' top':'')+'">'+esc(v.title)+(v.views===maxv?'<span class="badge">أعلى رقم</span>':'')+'</td><td>'+d(v.published_at)+'</td><td class="num">'+n(v.views)+'</td><td class="num">'+n(v.likes)+'</td></tr>'}).join('')
    +'</tbody></table>';
 }
 function best4(ch,vids){
@@ -198,6 +201,8 @@ function paint(data){
   document.getElementById('cards').innerHTML=ytCard(ch,vids,daily)+offCard('تيك توك')+offCard('إنستجرام')+offCard('فيسبوك');
   document.getElementById('best4').innerHTML=best4(ch,vids);
   document.getElementById('vids').innerHTML=vidsTable(vids);
+  var _pub=(vids||[]).filter(function(v){return v.privacy==='public'});
+  var _h=document.getElementById('vh'); if(_h) _h.textContent='كل الفيديوهات المنشورة — يوتيوب ('+n(_pub.length)+') مرتبة بالأعلى مشاهدات';
 }
 fetch('data/youtube.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(paint).catch(function(){
   document.getElementById('upd').textContent='بيانات يوتيوب مش متاحة دلوقتي';
