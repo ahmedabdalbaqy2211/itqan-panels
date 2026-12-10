@@ -40,7 +40,7 @@ main{display:grid;grid-template-columns:1fr 330px;gap:0;align-items:stretch;min-
 #bubbles{position:absolute;inset:0;pointer-events:none}
 .bub{
   position:absolute;transform:translate(-50%,-100%);
-  max-width:170px;font-size:11.5px;line-height:1.35;padding:7px 10px;border-radius:10px;
+  max-width:150px;font-size:10.5px;line-height:1.3;padding:6px 9px;border-radius:10px;
   background:rgba(13,22,40,.94);border:1px solid #24334f;color:#DCE6F7;
   box-shadow:0 8px 22px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;
   transition:opacity .3s;
@@ -50,6 +50,7 @@ main{display:grid;grid-template-columns:1fr 330px;gap:0;align-items:stretch;min-
   width:11px;height:11px;background:rgba(13,22,40,.94);border-inline-end:1px solid #24334f;border-bottom:1px solid #24334f;
   transform:rotate(45deg);
 }
+.bub{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .bub .nm{display:block;font-weight:700;font-size:11px;color:#fff;margin-bottom:2px}
 .bub.act{border-color:#2c6a52}
 .bub.wait{border-color:#6b5528}
@@ -156,7 +157,7 @@ main{display:grid;grid-template-columns:1fr 330px;gap:0;align-items:stretch;min-
 
 <main>
   <div id="stage">
-    <svg id="scene" viewBox="0 0 1500 950" preserveAspectRatio="xMidYMid meet" aria-label="مقر إتقان">
+    <svg id="scene" viewBox="60 40 1400 880" preserveAspectRatio="xMidYMid meet" aria-label="مقر إتقان">
       <defs>
         <radialGradient id="floorGlow" cx="50%" cy="45%" r="60%">
           <stop offset="0%" stop-color="#16294a" stop-opacity=".85"/>
@@ -206,6 +207,8 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function hhmm(d){return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 function parseSince(v){
   if(!v) return null;
+  var iso=String(v).match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
+  if(iso){ var d0=new Date(String(v)); if(!isNaN(d0.getTime())) return d0 }
   var m=String(v).match(/^(\d{1,2}):(\d{2})/);
   if(!m) return null;
   var n=new Date(), t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+m[1],+m[2],0,0);
@@ -233,11 +236,11 @@ function stLabel(st){
 var COLS=4;
 function iso(i){
   var c=i%COLS, r=Math.floor(i/COLS);
-  return {x: 750 + (c-r)*168, y: 200 + (c+r)*96, c:c, r:r};
+  return {x: 760 + (c-r)*205, y: 215 + (c+r)*118, c:c, r:r};
 }
 function deskSVG(a,i){
   var p=iso(i), cls=stClass(a.status);
-  return '<g class="desk st-'+cls+'" data-i="'+i+'" transform="translate('+p.x+','+p.y+')">'+
+  return '<g class="desk st-'+cls+'" data-i="'+i+'" transform="translate('+p.x+','+p.y+') scale(1.12)">'+
     '<ellipse class="shadow" cx="0" cy="46" rx="92" ry="32"/>'+
     '<ellipse class="ring" cx="0" cy="18" rx="78" ry="30"/>'+
     '<g class="table">'+
@@ -269,13 +272,13 @@ function layout(agents){
 }
 function scaleF(){
   var svg=$("#scene"), r=svg.getBoundingClientRect();
-  return {s: r.width/1500, r:r};
+  return {s: r.width/1400, r:r};
 }
 function paintBubbles(agents){
   var box=$("#bubbles"), f=scaleF();
   box.innerHTML = agents.map(function(a,i){
     var p=iso(i), cls=stClass(a.status);
-    var left = p.x*f.s, top=(p.y-150)*f.s;
+    var left = p.x*f.s, top=(p.y-(i%2?150:180))*f.s;
     return '<div class="bub '+cls+'" data-i="'+i+'" style="left:'+left+'px;top:'+top+'px">'+
       '<span class="nm">'+esc(a.role)+'</span>'+esc(a.doing||"—")+'</div>';
   }).join("");
