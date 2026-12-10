@@ -67,9 +67,9 @@ fetch('data/youtube.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(
 document.getElementById('upd').textContent='بيانات يوتيوب مش متاحة دلوقتي';
 document.getElementById('plats').innerHTML='<div class="p off"><div class="nm">يوتيوب</div><div class="offmsg">البيانات مش متاحة دلوقتي — مش هحط أرقام من عندي.</div></div>'+offTiles(['تيك توك','إنستجرام','فيسبوك']);
 });
-function render(d){
-var ch=d.channel||{},vids=(d.videos||[]).slice(),daily=(d.analytics_daily||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
-var st=new Date(d.generated_at);
+function render(data){
+var ch=data.channel||{},vids=(data.videos||[]).slice(),daily=(data.analytics_daily||[]).slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
+var st=new Date(data.generated_at);
 document.getElementById('upd').textContent='آخر تحديث: '+(isNaN(st)?'—':st.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));
 var l7=daily.slice(-7).reduce(function(a,x){return a+(x.views||0)},0);
 var p7=daily.slice(-14,-7).reduce(function(a,x){return a+(x.views||0)},0);
