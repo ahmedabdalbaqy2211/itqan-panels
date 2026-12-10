@@ -254,7 +254,7 @@ function ttTable(tt){
    +list.map(function(v,i){return '<tr><td class="t'+(i===0?' top':'')+'">'+esc(v.title||'—')+(v.views===maxv?'<span class="badge">أعلى رقم</span>':'')+'</td><td>'+d(v.at)+'</td><td class="num">'+n(v.views)+'</td><td class="num">'+n(v.likes)+'</td></tr>'}).join('')
    +'</tbody></table>';
 }
-var IDEAS=[{k:'دهانك بيقشر؟',re:/دهانك بيقشر/},{k:'كام إسبوت محتاجة أوضتك؟',re:/إسبوت/},{k:'درجة حرارة اللون',re:/درجة حرارة اللون/}];
+var IDEAS=[{k:'إيه اللي شايل سقفك؟',re:/شايل سقفك/},{k:'من طوب أحمر لجامع كامل',re:/من طوب أحمر/},{k:'دهانك بيقشر؟',re:/دهانك بيقشر/},{k:'كام إسبوت محتاجة أوضتك؟',re:/إسبوت/},{k:'درجة حرارة اللون',re:/درجة حرارة اللون/}];
 function igShape(ig){
   if(!ig) return null;
   return {gen:ig.generated_at,acc:ig.account||{},vids:(ig.media||[]).map(function(m){
