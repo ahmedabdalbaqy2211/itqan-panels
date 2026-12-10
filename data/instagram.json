@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:30:46Z",
+  "generated_at": "2026-12-10T22:20:12Z",
   "source": "meta-graph-api",
   "connected": true,
   "account": {
@@ -116,7 +116,7 @@
     },
     {
       "date": "2026-12-10",
-      "reach": 2
+      "reach": 3
     }
   ],
   "media": [
@@ -125,7 +125,7 @@
       "timestamp": "2026-12-10T17:01:10+0000",
       "likes": 0,
       "comments": 0,
-      "views": 0,
+      "views": 1,
       "saved": 0,
       "shares": 0,
       "has_permalink": true
