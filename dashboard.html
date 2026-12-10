@@ -267,7 +267,9 @@ a{color:var(--gold);text-decoration:none}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi .kv{font-size:22px}
   .bars{height:160px;gap:8px}
-  .card .ch{padding:11px 12px 0}
+  .card .ch{padding:11px 12px 0;align-items:flex-start}
+  .card .ch h3{width:100%;flex:1 0 100%}
+  .card .ch .tabs,.card .ch .src{flex:0 0 auto}
   .card .ch h3{font-size:11.5px}
   .tabs{padding:2px}
   .tabs button{padding:4px 8px;font-size:10.5px}
@@ -366,7 +368,7 @@ a{color:var(--gold);text-decoration:none}
           <div class="cb"><div class="filters" id="pipelineMini"></div></div>
         </div>
         <div class="card" style="--d:360ms;margin-top:14px">
-          <div class="ch"><h3>آخر التنفيذ</h3><span class="src">itqan_commands · row_id=main</span>
+          <div class="ch"><h3>آخر التنفيذ</h3><span class="src" title="صفوف الاختبار اللي عنوانها بيبدأ بـ [ مستبعدة">itqan_commands · بدون صفوف اختبار</span>
             <button class="more" id="allLog" title="السجل الكامل">‹</button></div>
           <div class="cb" id="recentBox" style="display:flex;flex-direction:column;gap:7px"></div>
         </div>
@@ -680,9 +682,10 @@ function renderAgents(){
 var TYPES={ "task.create":"إنشاء مهمة","task.close":"إقفال مهمة","task.reopen":"إعادة فتح","task.update":"تحديث مهمة","decision.apply":"تطبيق قرار","noop.executor_probe":"فحص منفذ"};
 function typeName(t){return TYPES[t]||t||"—"}
 function taskTitle(c){var p=c.payload||{};return p.title||typeName(c.type)}
+function isTest(c){var t=String(((c||{}).payload||{}).title||"");return /^\s*\[/.test(t)}
 function cmdDur(c){var s=pdate(c.started_at),f=pdate(c.finished_at);return (s&&f)?(f-s):null}
 function renderTasks(){
-  var x=m(),c=S.cmds.slice();
+  var x=m(),all=S.cmds.slice(),c=S.cmds.filter(function(r){return !isTest(r)});
   if(S.filter!=="all")c=c.filter(function(r){return r.type===S.filter});
   if(S.q)c=c.filter(function(r){return (String(taskTitle(r))+" "+String(r.result||"")).toLowerCase().indexOf(S.q.toLowerCase())>=0});
   var cols=[
@@ -693,7 +696,7 @@ function renderTasks(){
   $("#tasksSub").innerHTML='<b>'+nf(x.cmds)+'</b> أمر في itqan_commands (row_id=main) · <b>'+nf(x.done)+'</b> منجز · <b>'+nf(x.fail)+'</b> فشل · <b>'+nf(x.tmo)+'</b> مهلة';
   $("#taskFilters").innerHTML=['all','task.create','decision.apply','task.reopen','task.update'].map(function(k){
     return '<button class="fpill '+(S.filter===k?"on":"")+'" data-f="'+k+'">'+(k==="all"?"الكل":typeName(k))+'</button>';
-  }).join("")+'<span style="font-size:10.5px;color:var(--ink3);font-weight:800;margin-inline-start:auto">المصدر: itqan_commands.payload.title · الحالة: status</span>';
+  }).join("")+'<span style="font-size:10.5px;color:var(--ink3);font-weight:800;margin-inline-start:auto">بدون '+nf(all.length-c.length)+' صف اختبار · المصدر itqan_commands</span>';
   $$("#taskFilters .fpill").forEach(function(b){b.onclick=function(){S.filter=b.getAttribute("data-f");beep("nav");renderTasks()}});
   $("#board").innerHTML=cols.map(function(col,ci){
     var rows=c.filter(function(r){return r.status===col.k}).slice(0,12);
@@ -766,7 +769,7 @@ function renderLog(){
 }
 function renderRecent(){
   var box=$("#recentBox");if(!box)return;
-  var rows=S.cmds.slice(0,6);
+  var rows=S.cmds.filter(function(r){return !isTest(r)}).slice(0,6);
   if(!rows.length){box.innerHTML='<div style="color:var(--ink3);font-size:11.5px;font-weight:800">مفيش أوامر مسجلة في itqan_commands</div>';return}
   box.innerHTML=rows.map(function(r,i){
     var st=r.status==="completed"?'<span class="st ok">منجز</span>':(r.status==="failed"?'<span class="st fail">فشل</span>':'<span class="st wait">مهلة</span>');
