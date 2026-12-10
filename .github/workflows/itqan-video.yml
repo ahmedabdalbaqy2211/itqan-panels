@@ -44,6 +44,13 @@ jobs:
         run: |
           python -m pip install -U pip
           pip install -r requirements.txt
+      - name: Install Arabic subtitle font
+        working-directory: mpt
+        run: |
+          mkdir -p resource/fonts
+          curl -fsSL -o resource/fonts/NotoSansArabic-Bold.ttf \
+            https://raw.githubusercontent.com/googlefonts/noto-fonts/main/hinted/ttf/NotoSansArabic/NotoSansArabic-Bold.ttf
+          test -s resource/fonts/NotoSansArabic-Bold.ttf
       - name: Inject keys into config.toml
         working-directory: mpt
         run: python "$GITHUB_WORKSPACE/tools/itqan-video/config_patch.py" config.example.toml config.toml
@@ -70,6 +77,7 @@ jobs:
             --video-concat-mode random \
             --video-transition-mode fade-in \
             --subtitle-enabled \
+            --font-name NotoSansArabic-Bold.ttf \
             $AUDIO_ARG
       - uses: actions/upload-artifact@v4
         with:
