@@ -1,1 +1,165 @@
+/* قسم يوتيوب — بيقرأ data/youtube.json ويحطه جوه صفحة اللوحة.
+   مفيش أي رقم هنا: كل الأرقام بتيجي من الملف اللي الـworkflow بيكتبه من يوتيوب. */
+(function () {
+  var CSS = ''
+    + '#ytx{--ink:#0d1e30;--ink3:#44617f;--gold:#c9a227;--goldDk:#9c7d1b;--ivory:#f7f2e7;--ivory2:#f3ecdb;--hair:rgba(13,30,48,.1);--line:rgba(201,162,39,.45);'
+    + 'background:#fff;border:1px solid var(--hair);border-radius:22px;padding:18px;margin:18px auto;max-width:1100px;color:var(--ink);'
+    + 'font-family:"Cairo","Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px rgba(13,30,48,.10);direction:rtl;text-align:right}'
+    + '#ytx *{box-sizing:border-box}'
+    + '#ytx .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}'
+    + '#ytx .hd h2{margin:0;font-size:clamp(18px,3.6vw,22px);font-weight:900}'
+    + '#ytx .dot{width:11px;height:11px;border-radius:50%;background:#c4302b;flex:0 0 auto}'
+    + '#ytx .tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(201,162,39,.16);color:var(--goldDk);border:1px solid var(--line)}'
+    + '#ytx .tag.off{background:rgba(68,97,127,.1);color:var(--ink3);border-color:var(--hair)}'
+    + '#ytx .sub{margin:2px 0 14px;color:var(--ink3);font-size:13px}'
+    + '#ytx .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:6px}'
+    + '#ytx .kpi{background:var(--ivory2);border:1px solid var(--hair);border-radius:16px;padding:11px 13px}'
+    + '#ytx .kpi .lab{font-size:12px;color:var(--ink3);font-weight:600}'
+    + '#ytx .kpi .val{font-size:clamp(19px,4.4vw,25px);font-weight:900;line-height:1.3}'
+    + '#ytx h3{margin:18px 0 2px;font-size:14.5px;font-weight:800}'
+    + '#ytx .note{margin:0 0 8px;font-size:12px;color:var(--ink3)}'
+    + '#ytx svg{display:block;width:100%;height:auto}'
+    + '#ytx table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}'
+    + '#ytx th,#ytx td{text-align:right;padding:7px 5px;border-bottom:1px solid var(--hair);vertical-align:top}'
+    + '#ytx th{font-size:11.5px;color:var(--ink3);font-weight:700;white-space:nowrap}'
+    + '#ytx td.num{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}'
+    + '#ytx .b{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;display:inline-block}'
+    + '#ytx .b.pub{background:rgba(38,128,74,.12);color:#1f6b3f}'
+    + '#ytx .b.priv{background:rgba(68,97,127,.12);color:var(--ink3)}'
+    + '#ytx .b.sched{background:rgba(201,162,39,.2);color:var(--goldDk)}'
+    + '#ytx .msg{background:var(--ivory2);border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:13.5px;color:#1b3a5b}'
+    + '#ytx .msg strong{display:block;margin-bottom:4px}'
+    + '@media(max-width:520px){#ytx{padding:14px;border-radius:16px;margin:14px 10px}#ytx table{font-size:12px}#ytx .hideSm{display:none}}';
 
+  var nf = new Intl.NumberFormat('ar-EG');
+  function n(v) { return nf.format(Number(v) || 0); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function arDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '—' : d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function shortDate(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('ar-EG', { month: 'numeric', day: 'numeric' });
+  }
+
+  function lineChart(pts, w, h) {
+    if (!pts.length) return '<div class="note">مفيش أيام مسجلة.</div>';
+    var padL = 6, padR = 6, padT = 14, padB = 24;
+    var iw = w - padL - padR, ih = h - padT - padB;
+    var max = Math.max.apply(null, pts.map(function (p) { return p.v; })) || 1;
+    var step = pts.length > 1 ? iw / (pts.length - 1) : iw;
+    var co = pts.map(function (p, i) { return [padL + i * step, padT + ih - (p.v / max) * ih]; });
+    var d = co.map(function (c, i) { return (i ? 'L' : 'M') + c[0].toFixed(1) + ' ' + c[1].toFixed(1); }).join(' ');
+    var area = d + ' L' + (padL + iw).toFixed(1) + ' ' + (padT + ih) + ' L' + padL + ' ' + (padT + ih) + ' Z';
+    var grid = '', i;
+    for (i = 0; i <= 3; i++) {
+      var y = padT + ih * i / 3;
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (padL + iw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(13,30,48,.09)"/>';
+      grid += '<text x="' + (padL + iw) + '" y="' + (y - 4).toFixed(1) + '" font-size="10" fill="#44617f" text-anchor="end">' + n(Math.round(max * (1 - i / 3))) + '</text>';
+    }
+    var labels = '', every = Math.ceil(pts.length / 6);
+    pts.forEach(function (p, idx) {
+      if (idx % every !== 0 && idx !== pts.length - 1) return;
+      labels += '<text x="' + co[idx][0].toFixed(1) + '" y="' + (padT + ih + 15) + '" font-size="10" fill="#44617f" text-anchor="middle">' + shortDate(p.d) + '</text>';
+    });
+    var last = co[co.length - 1];
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="المشاهدات يوم بيوم">' + grid
+      + '<path d="' + area + '" fill="rgba(201,162,39,.18)"/>'
+      + '<path d="' + d + '" fill="none" stroke="#9c7d1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.4" fill="#0d1e30"/>' + labels + '</svg>';
+  }
+
+  function barChart(items, w) {
+    if (!items.length) return '<div class="note">مفيش فيديوهات.</div>';
+    var rowH = 44, labelH = 18, h = items.length * rowH + 4, max = Math.max.apply(null, items.map(function (i) { return i.v; })) || 1;
+    var barW = w - 60, out = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="أفضل الفيديوهات">';
+    items.forEach(function (it, idx) {
+      var y = idx * rowH + 2, bw = Math.max(2, (it.v / max) * barW);
+      out += '<text x="' + (w - 2) + '" y="' + (y + 11) + '" font-size="11.5" fill="#0d1e30" text-anchor="end" font-weight="700">' + esc(it.label) + '</text>';
+      out += '<rect x="' + (w - bw) + '" y="' + (y + labelH) + '" width="' + bw.toFixed(1) + '" height="12" rx="6" fill="#c9a227"/>';
+      out += '<text x="' + (w - bw - 8) + '" y="' + (y + labelH + 10) + '" font-size="10.5" fill="#0d1e30" text-anchor="end" font-weight="700">' + n(it.v) + '</text>';
+    });
+    return out + '</svg>';
+  }
+
+  function badge(v) {
+    if (v.scheduled) return '<span class="b sched">مجدول</span>';
+    if (v.privacy === 'public') return '<span class="b pub">عام</span>';
+    if (v.privacy === 'unlisted') return '<span class="b priv">غير مُدرج</span>';
+    return '<span class="b priv">خاص</span>';
+  }
+
+  var sec = document.createElement('section');
+  sec.id = 'ytx';
+  sec.innerHTML =
+    '<style>' + CSS + '</style>'
+    + '<div class="hd"><span class="dot"></span><h2>يوتيوب</h2><span class="tag" id="ytx-tag">سحب مباشر من يوتيوب</span></div>'
+    + '<p class="sub" id="ytx-sub">قناة إتقان على يوتيوب</p>'
+    + '<div class="msg" id="ytx-msg">جارٍ تحميل البيانات…</div>'
+    + '<div id="ytx-body" hidden></div>';
+
+  function mount() { document.body.appendChild(sec); load(); }
+
+  function load() {
+    fetch('data/youtube.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(render)
+      .catch(function () {
+        document.getElementById('ytx-msg').hidden = false;
+        document.getElementById('ytx-msg').innerHTML = '<strong>بيانات يوتيوب مش متاحة دلوقتي</strong>مفيش ملف بيانات محدّث أقدر أقراه. الأرقام مش هتظهر غير لما السحب يشتغل تاني — مش هحط أرقام من عندي.';
+        var t = document.getElementById('ytx-tag');
+        if (t) { t.textContent = 'البيانات مش متاحة'; t.className = 'tag off'; }
+      });
+  }
+
+  function render(data) {
+    var ch = data.channel || {}, vids = (data.videos || []).slice(), daily = (data.analytics_daily || []).slice();
+    document.getElementById('ytx-msg').hidden = true;
+    var body = document.getElementById('ytx-body');
+    body.hidden = false;
+
+    var stamp = new Date(data.generated_at);
+    document.getElementById('ytx-sub').textContent = (ch.title || 'قناة إتقان') + (ch.handle ? ' · ' + ch.handle : '')
+      + (isNaN(stamp) ? '' : ' · آخر تحديث ' + stamp.toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'long' }));
+
+    var kpis = [
+      ['إجمالي المشاهدات', n(ch.views)],
+      ['المشتركين', n(ch.subscribers)],
+      ['عدد الفيديوهات', n(ch.public_videos)]
+    ];
+    var daily30 = daily.slice(-30);
+    var top = vids.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 5).map(function (v) {
+      var t = v.title || '';
+      if (t.length > 40) t = t.slice(0, 40) + '…';
+      return { label: t, v: v.views };
+    });
+    var latest = vids.slice().sort(function (a, b) {
+      return new Date(b.published_at) - new Date(a.published_at);
+    }).slice(0, 5);
+    var rows = latest.map(function (v) {
+      return '<tr><td>' + esc(v.title) + '</td><td class="num">' + n(v.views) + '</td><td class="hideSm num">' + n(v.likes) + '</td><td>' + arDate(v.published_at) + '</td><td>' + badge(v) + '</td></tr>';
+    }).join('');
+
+    body.innerHTML =
+      '<div class="kpis">' + kpis.map(function (k) {
+        return '<div class="kpi"><div class="lab">' + k[0] + '</div><div class="val">' + k[1] + '</div></div>';
+      }).join('') + '</div>'
+      + '<h3>المشاهدات يوم بيوم</h3>'
+      + '<p class="note">' + (daily30.length ? 'آخر ' + daily30.length + ' يوم' : 'مفيش أيام مسجلة') + '</p>'
+      + '<div id="ytx-daily">' + lineChart(daily30.map(function (d) { return { d: d.date, v: d.views }; }), 900, 230) + '</div>'
+      + '<h3>أفضل ٥ فيديوهات بالمشاهدات</h3>'
+      + '<p class="note">إجمالي مشاهدات كل فيديو</p>'
+      + '<div id="ytx-top">' + barChart(top, 900) + '</div>'
+      + '<h3>آخر ٥ فيديوهات</h3>'
+      + '<p class="note">الأحدث الأول</p>'
+      + '<div style="overflow-x:auto"><table><thead><tr><th>الفيديو</th><th>مشاهدات</th><th class="hideSm">لايكات</th><th>تاريخ النشر</th><th>الحالة</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
