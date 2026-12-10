@@ -30,6 +30,24 @@ def get_json(url, token):
         return json.loads(r.read().decode())
 
 
+def public_export(doc):
+    def fields(row, names):
+        return {k: row[k] for k in names.split() if k in row}
+    def public_now(v):
+        try:
+            return (v.get("privacy") == "public" and not v.get("publish_at")
+                    and datetime.fromisoformat(v["published_at"].replace("Z", "+00:00"))
+                    <= datetime.now(timezone.utc))
+        except (KeyError, ValueError, TypeError):
+            return False
+    return {
+        "generated_at": doc["generated_at"], "source": "youtube-apis", "public_only": True,
+        "channel": fields(doc.get("channel", {}), "title handle views subscribers public_videos"),
+        "videos": [fields(v, "title published_at views likes") for v in doc.get("videos", []) if public_now(v)],
+        "analytics_daily": [fields(d, "date views") for d in doc.get("analytics_daily", [])],
+    }
+
+
 def main():
     cid = os.environ.get("YT_CLIENT_ID")
     secret = os.environ.get("YT_CLIENT_SECRET")
@@ -46,7 +64,7 @@ def main():
     })
     at = tok.get("access_token")
     if not at:
-        print("no access_token: %s" % tok, file=sys.stderr)
+        print("no access_token returned", file=sys.stderr)
         return 1
 
     out = {
@@ -136,7 +154,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
+        json.dump(public_export(out), f, ensure_ascii=False, indent=2)
         f.write("\n")
 
     print("wrote %s: %d videos, %d analytics days, %d errors" % (
