@@ -249,9 +249,9 @@ function gridTexture(){
   var cv=document.createElement('canvas');cv.width=128;cv.height=128;
   var g=cv.getContext('2d');
   g.fillStyle='#EFE2C6';g.fillRect(0,0,128,128);
-  g.strokeStyle='rgba(184,137,43,.30)';g.lineWidth=3;
+  g.strokeStyle='rgba(170,124,36,.55)';g.lineWidth=4;
   g.strokeRect(0,0,128,128);
-  g.strokeStyle='rgba(184,137,43,.10)';g.lineWidth=1;
+  g.strokeStyle='rgba(170,124,36,.18)';g.lineWidth=1;
   g.beginPath();g.moveTo(64,0);g.lineTo(64,128);g.moveTo(0,64);g.lineTo(128,64);g.stroke();
   _gridTex=new THREE.CanvasTexture(cv);
   _gridTex.wrapS=_gridTex.wrapT=THREE.RepeatWrapping;
@@ -273,7 +273,7 @@ function buildRoom(r){
   var base=new THREE.Mesh(new THREE.BoxGeometry(r.w+.45,.42,r.d+.45),matGold(0xC9A45C));
   base.position.set(0,-.34,0);g.add(base);
   var fmat=matIvory(0xEFE2C6);fmat.map=gridTexture().clone();fmat.map.needsUpdate=true;
-  fmat.map.wrapS=fmat.map.wrapT=THREE.RepeatWrapping;fmat.map.repeat.set(r.w/2.4,r.d/2.4);
+  fmat.map.wrapS=fmat.map.wrapT=THREE.RepeatWrapping;fmat.map.repeat.set(r.w/3,r.d/3);
   var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),fmat);
   floor.position.set(0,-.1,0);g.add(floor);
   var wallH=1.5;
@@ -494,6 +494,8 @@ function init(){
   window.addEventListener('pointermove',onMove);
   window.addEventListener('pointerup',onUp);
   cv.addEventListener('wheel',onWheel,{passive:false});
+  applyHash();
+  window.addEventListener('hashchange',applyHash);
   $('#rail').addEventListener('click',function(e){
     var b=e.target.closest('button[data-go]');if(!b)return;
     var go=b.getAttribute('data-go');
@@ -508,6 +510,14 @@ function place(){
   var sp=Math.sin(phi),cp=Math.cos(phi);
   camera.position.set(target.x+dist*sp*Math.sin(theta),target.y+dist*cp,target.z+dist*sp*Math.cos(theta));
   camera.lookAt(target)}
+function applyHash(){
+  var id=(location.hash||'').replace('#','');
+  if(!id)return;
+  if(!ROOMS.filter(function(r){return r.id===id}).length)return;
+  flyTo(id);
+  Array.prototype.forEach.call(document.querySelectorAll('#rail button[data-go]'),function(x){
+    if(x.getAttribute('data-go')!=='spin')x.classList.toggle('on',x.getAttribute('data-go')===id)});
+}
 function flyTo(id){
   if(id==='all'){wantTarget.set(0,0,5);wantDist=52;wantPhi=1.0;wantTheta=.62;return}
   var r=ROOMS.filter(function(x){return x.id===id})[0];if(!r)return;
