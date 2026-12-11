@@ -243,6 +243,19 @@ var target=new THREE.Vector3(0,0,5), theta=0.62, phi=1.0, dist=52, wantTheta=0.6
 var wantTarget=new THREE.Vector3(0,0,5);
 function matIvory(c){return new THREE.MeshStandardMaterial({color:c,roughness:.86,metalness:.04})}
 function matGold(c){return new THREE.MeshStandardMaterial({color:c||0xB8892B,roughness:.32,metalness:.72})}
+var _gridTex=null;
+function gridTexture(){
+  if(_gridTex)return _gridTex;
+  var cv=document.createElement('canvas');cv.width=128;cv.height=128;
+  var g=cv.getContext('2d');
+  g.fillStyle='#EFE2C6';g.fillRect(0,0,128,128);
+  g.strokeStyle='rgba(184,137,43,.30)';g.lineWidth=3;
+  g.strokeRect(0,0,128,128);
+  g.strokeStyle='rgba(184,137,43,.10)';g.lineWidth=1;
+  g.beginPath();g.moveTo(64,0);g.lineTo(64,128);g.moveTo(0,64);g.lineTo(128,64);g.stroke();
+  _gridTex=new THREE.CanvasTexture(cv);
+  _gridTex.wrapS=_gridTex.wrapT=THREE.RepeatWrapping;
+  return _gridTex}
 
 function labelSprite(text,size,color){
   var cv=document.createElement('canvas');var pad=18;cv.width=512;cv.height=128;
@@ -259,7 +272,9 @@ function buildRoom(r){
   var g=new THREE.Group();
   var base=new THREE.Mesh(new THREE.BoxGeometry(r.w+.45,.42,r.d+.45),matGold(0xC9A45C));
   base.position.set(0,-.34,0);g.add(base);
-  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xEFE2C6));
+  var fmat=matIvory(0xEFE2C6);fmat.map=gridTexture().clone();fmat.map.needsUpdate=true;
+  fmat.map.wrapS=fmat.map.wrapT=THREE.RepeatWrapping;fmat.map.repeat.set(r.w/2.4,r.d/2.4);
+  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),fmat);
   floor.position.set(0,-.1,0);g.add(floor);
   var wallH=1.5;
   var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xD8C49B));
@@ -386,6 +401,11 @@ function build(){
     var row=roleRow(cfg.role);
     var c=buildCharacter(row,cfg,depRoom);
     c.group.position.set(depRoom.x+cfg.sx,0,depRoom.z+cfg.sz);
+    var wx=depRoom.x+cfg.sx, wz=depRoom.z+cfg.sz+.95;
+    box(1.7,.09,.78,0xE0CBA0,wx,.62,wz,null);
+    box(1.72,.03,.8,0xB8892B,wx,.665,wz,null,true);
+    box(.62,.36,.05,0x1B2A44,wx,.85,wz-.18,null);
+    box(.5,.42,.42,0xC2AC80,wx,.21,wz+.62,null);
     root.add(c.group);chars[cfg.role]=c;
   });
   var cmdRoom=ROOMS.filter(function(r){return r.id==='command'})[0];
@@ -401,10 +421,10 @@ function box(w,h,d,color,x,y,z,group,metal){
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),metal?matGold(color):matIvory(color));
   m.position.set(x,y,z);(group||root).add(m);return m}
 function rug(x,z,w,d){
-  var base=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:0xE0CFA8,roughness:.95}));
-  base.rotation.x=-Math.PI/2;base.position.set(x,.03,z);root.add(base);
+  var base=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:0xD3BA88,roughness:.95}));
+  base.rotation.x=-Math.PI/2;base.position.set(x,.045,z);root.add(base);
   var border=new THREE.Mesh(new THREE.RingGeometry(1,1.06,4),matGold(0xC9A45C));
-  border.rotation.x=-Math.PI/2;border.position.set(x,.035,z);border.scale.set(w/1.42,d/1.42,1);root.add(border);
+  border.rotation.x=-Math.PI/2;border.position.set(x,.055,z);border.scale.set(w/1.42,d/1.42,1);root.add(border);
 }
 function addFurniture(){
   var R={};ROOMS.forEach(function(r){R[r.id]=r});
