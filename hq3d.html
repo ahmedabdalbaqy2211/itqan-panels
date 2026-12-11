@@ -117,7 +117,7 @@ button{font-family:inherit}
 
 <div class="legend" id="legend">
   <span><i style="background:#B8892B"></i>نشط</span>
-  <span><i style="background:#8A95A3"></i>في الانتظار</span>
+  <span><i style="background:#D3B87E"></i>في الانتظار</span>
   <span><i style="background:#9E2B33"></i>متوقف</span>
   <span><i style="background:#C9BFA8"></i>غير مسجل</span>
 </div>
@@ -147,9 +147,9 @@ function ago(v){if(!v)return 'غير مسجل';var d=new Date(v);if(isNaN(d))ret
   if(s<60)return 'الآن';if(s<3600)return 'من '+Math.round(s/60)+' دقيقة';if(s<86400)return 'من '+Math.round(s/3600)+' ساعة';return 'من '+Math.round(s/86400)+' يوم'}
 function loadSess(){try{return JSON.parse(localStorage.getItem('itqan_sess')||'null')}catch(e){return null}}
 
-var ST={active:{t:'نشط',c:'ok',hex:0xB8892B},idle:{t:'في الانتظار',c:'wait',hex:0x8A95A3},
-        paused:{t:'في الانتظار',c:'wait',hex:0x8A95A3},offline:{t:'غير متصل',c:'s',hex:0x9E2B33},
-        unknown:{t:'غير مسجل',c:'u',hex:0xC9BFA8}};
+var ST={active:{t:'نشط',c:'ok',hex:0xB8892B},idle:{t:'في الانتظار',c:'wait',hex:0xD3B87E},
+        paused:{t:'في الانتظار',c:'wait',hex:0xD3B87E},offline:{t:'غير متصل',c:'s',hex:0x9E2B33},
+        unknown:{t:'غير مسجل',c:'u',hex:0xCFC3A6}};
 function stKey(v){var s=String(v||'').trim().toLowerCase();
   if(!s)return 'unknown';
   if(/^(active|working|busy|نشط|يعمل|شغال)$/.test(s))return 'active';
@@ -361,20 +361,29 @@ function addFurniture(){
   box(3.2,.75,.6,0xFFFDF9,cm.x-1.9,.38,cm.z+1.2,null);
   box(3.2,.75,.6,0xFFFDF9,cm.x+1.9,.38,cm.z+1.2,null);
 }
+function groundCast(){/* floors and the ground receive only */}
 function init(){
   if(!window.THREE){fallback2D('three.js مش متاح');return}
   var cv=$('#gl');
   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.setSize(window.innerWidth,window.innerHeight);
   scene=new THREE.Scene();
   scene.fog=new THREE.Fog(0xF7EFDF,60,120);
   camera=new THREE.PerspectiveCamera(38,window.innerWidth/window.innerHeight,.1,400);
-  scene.add(new THREE.HemisphereLight(0xFFFDF7,0xEFE5D1,1.05));
-  var d1=new THREE.DirectionalLight(0xFFFFFF,.55);d1.position.set(18,26,14);scene.add(d1);
-  var d2=new THREE.DirectionalLight(0xF0E2BE,.35);d2.position.set(-16,18,-12);scene.add(d2);
+  scene.add(new THREE.HemisphereLight(0xFFF8EC,0xE8DCC2,1.0));
+  var d1=new THREE.DirectionalLight(0xFFF1D6,.95);d1.position.set(22,30,16);
+  d1.castShadow=true;d1.shadow.mapSize.set(2048,2048);
+  d1.shadow.camera.left=-42;d1.shadow.camera.right=42;d1.shadow.camera.top=42;d1.shadow.camera.bottom=-42;
+  d1.shadow.camera.near=1;d1.shadow.camera.far=110;d1.shadow.bias=-0.0006;d1.shadow.normalBias=.02;
+  scene.add(d1);
+  var d2=new THREE.DirectionalLight(0xE9D6AE,.35);d2.position.set(-18,20,-14);scene.add(d2);
   raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();clock=new THREE.Clock();
-  build();place();animate();
+  build();
+  root.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  groundCast(root);
+  place();animate();
   window.addEventListener('resize',onResize);
   cv.addEventListener('pointerdown',onDown);
   window.addEventListener('pointermove',onMove);
