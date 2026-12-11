@@ -144,6 +144,7 @@ main{flex:1;min-height:0;position:relative}
 /* ---------- 2D dashboard ---------- */
 .flat{display:none;padding:18px 20px 40px;max-width:1440px;margin:0 auto}
 .flat.show{display:block}
+.kpisrc{margin:8px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.7}.kpisrc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--gold3)}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
 .kpi{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;
@@ -285,12 +286,11 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
   .pill{font-size:10.5px;padding:4px 9px}
   .modes{margin-inline-start:auto}
   .modes button{padding:6px 12px;font-size:11.5px}
-  .stage{display:none!important}
   .flat{padding:12px 12px 30px}
   .kpis{grid-template-columns:repeat(2,1fr);gap:9px}
   .kpi .v{font-size:21px}
   .tabs{display:flex;padding:0 0 12px}
-  .pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .pills{display:flex;flex-wrap:wrap;overflow:visible;row-gap:6px}
   .pill{white-space:nowrap;flex:0 0 auto}
   .kpi .v{font-size:20px}
   .card .hd .sub{display:none}
@@ -594,11 +594,12 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 
       <div class="kpis" id="kpis">
         <div class="kpi unk" id="kAgents"><div class="k">وكلاء تشغيل</div><div class="v">غير معروف</div></div>
-        <div class="kpi unk" id="kActive"><div class="k">في الانتظار</div><div class="v">غير معروف</div></div>
+        <div class="kpi unk" id="kActive"><div class="k">مهام مفتوحة</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kDone"><div class="k">مهام مخلّصة</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kLate"><div class="k">متأخرة</div><div class="v">غير معروف</div></div>
         <div class="kpi unk" id="kCmds"><div class="k">أوامر آخر ٢٤ ساعة</div><div class="v">غير معروف</div></div>
       </div>
+      <p class="kpisrc">الوكلاء والمهام المفتوحة من صف الحالة الحية <code>live_agents</code> · المخلّصة والمتأخرة والأوامر من سجل اللوحة <code>itqan_state</code> / <code>itqan_commands</code>.</p>
 
       <div class="grid2">
         <div>
@@ -859,7 +860,7 @@ function paintKpis(){
     el.querySelector('.v').innerHTML=unknown?'غير معروف':(n(v)+(small?'<small>'+small+'</small>':''))}
   var LV=window.LIVE||{};
   set('#kAgents',LV.agents_total==null?0:LV.agents_total,' وكيل',LV.agents_total==null);
-  set('#kActive',s.open,' مهمة',!S.stateOk);
+  set('#kActive',(LV.tasks_open!=null?LV.tasks_open:s.open),' مهمة',!S.stateOk);
   set('#kDone',s.done,' مهمة',!S.stateOk);
   set('#kLate',s.late,' مهمة',!S.stateOk);
   set('#kCmds',s.cmds24,' أمر',!S.cmdsOk);
@@ -1174,6 +1175,10 @@ window.addEventListener('DOMContentLoaded',boot);
     prep:['prep','preparation','package','packaging','التجهيز','تجهيز','delivery','publish']};
   var ST={active:'نشط',working:'نشط',busy:'نشط',idle:'في الانتظار',waiting:'في الانتظار',paused:'في الانتظار',offline:'مش متصل',inactive:'مش متصل',done:'خلص'};
   function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
+  var PLT={one:'مهمة واحدة',two:'مهمتان',few:'مهام',many:'مهمة',zero:'مفيش مهام'};
+  function pl(v,o){var x=Number(v);if(v===null||v===undefined||isNaN(x))return 'غير مسجل';
+    if(x===0)return o.zero||'صفر';if(x===1)return o.one;if(x===2)return o.two;
+    if(x<=10)return ar(x)+' '+o.few;return ar(x)+' '+o.many}
   function n(v){try{return Number(v).toLocaleString('en-US')}catch(e){return String(v)}}
   function txt(v){return (v===null||v===undefined||String(v).trim()==='')?null:String(v).trim()}
   function clampWords(el){
@@ -1205,6 +1210,11 @@ window.addEventListener('DOMContentLoaded',boot);
     el.textContent=words.slice(0,best).join(' ')+' \u2026';
   }
   function rel(iso){var t=Date.parse(iso);if(!t||isNaN(t))return null;var m=Math.round((Date.now()-t)/60000);if(m<1)return 'من أقل من دقيقة';if(m<60)return 'من '+ar(m)+' دقيقة';var h=Math.round(m/60);if(h<24)return 'من '+ar(h)+' ساعة';return 'من '+ar(Math.round(h/24))+' يوم'}
+  function clockRel(iso){var d=new Date(iso);if(isNaN(d))return '';var t=clock(iso);var now=new Date();
+    if(d.toDateString()===now.toDateString())return t;
+    var y=new Date(now.getTime()-864e5);
+    if(d.toDateString()===y.toDateString())return 'أمس '+t;
+    try{return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' · '+t}catch(e){return t}}
   function clock(iso){var d=new Date(iso);if(isNaN(d))return '';try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return d.toTimeString().slice(0,5)}}
   function key(v){var k=String(v||'').trim().toLowerCase();for(var r in ALIAS){if(ALIAS[r].some(function(a){return a.toLowerCase()===k}))return r}return null}
   function stageKey(v){var k=String(v||'').trim().toLowerCase();for(var s in STAGE){if(STAGE[s].some(function(a){return a.toLowerCase()===k}))return s}return null}
@@ -1220,7 +1230,7 @@ window.addEventListener('DOMContentLoaded',boot);
       ORDER.forEach(function(s,j){if(s[0]===k)i=j});
       el.className='stg';
       if(!hs.length){el.className='stg none';st.textContent='غير مسجل';t.textContent='';return}
-      if(delivered[k]){el.className='stg done';st.textContent='اتسلّمت';t.textContent=clock(delivered[k].at);return}
+      if(delivered[k]){el.className='stg done';st.textContent='اتسلّمت';t.textContent=clockRel(delivered[k].at);return}
       if(i===last+1){el.className='stg work';st.textContent='شغالة';t.textContent='';return}
       el.className='stg wait';st.textContent='في الانتظار';t.textContent='';
     });
@@ -1242,7 +1252,8 @@ window.addEventListener('DOMContentLoaded',boot);
       window.LIVE.tasks_open=sum;
       var pt=document.querySelector('#pTasks');
       if(pt){pt.className='pill';pt.innerHTML='<span class="dot on"></span>مهام مفتوحة <b>'+n(sum)+'</b>'}
-      if(typeof window.paintTop==='function'){try{window.paintTop()}catch(e){}}
+      if(window.HQ&&typeof window.HQ.paintTop==='function'){try{window.HQ.paintTop()}catch(e){}}
+      if(window.HQ&&typeof window.HQ.paintFlat==='function'){try{window.HQ.paintFlat()}catch(e){}}
     }
     var rows=(data&&(Array.isArray(data)?data:data.agents))||[];
     var handoffs=(data&&!Array.isArray(data)&&data.handoffs)||[];
@@ -1261,7 +1272,7 @@ window.addEventListener('DOMContentLoaded',boot);
         set(card,'status','غير مسجل','none');var p0=card.querySelector('[data-pct]');if(p0)p0.hidden=true;return}
       set(card,'last_active',rel(row.last_active)||'غير مسجل');
       set(card,'assignment',txt(row.assignment_short)||'غير مسجل');
-      set(card,'open_todos',(row.open_todos===0||row.open_todos)?ar(row.open_todos)+' مهام':'غير مسجل');
+      set(card,'open_todos',(row.open_todos===0||row.open_todos)?pl(row.open_todos,PLT):'غير مسجل');
       var st=ST[String(row.status||'').toLowerCase()];
       set(card,'status',st||'غير مسجل',st?(st==='نشط'?'ok':'wait'):'none');
       if(st==='نشط'){card.classList.add('live');
@@ -1285,14 +1296,14 @@ window.addEventListener('DOMContentLoaded',boot);
   function agoOne(card,row){
     var el=card.querySelector('[data-f="ago"]');if(!el)return;
     var t=Date.parse(row&&row.last_active);
-    el.textContent=t?('· بقاله '+short(nowMs()-t)):'';
+    el.textContent=t?(' · بقاله '+short(nowMs()-t)):'';
   }
   function short(ms){
-    var m=Math.floor(ms/60000);
+    var m=Math.round(ms/60000);
     if(m<1)return 'أقل من دقيقة';
     if(m<60)return ar(m)+' دقيقة';
-    var h=Math.floor(m/60);if(h<24)return ar(h)+' ساعة';
-    return ar(Math.floor(h/24))+' يوم';
+    var h=Math.round(m/60);if(h<24)return ar(h)+' ساعة';
+    return ar(Math.round(h/24))+' يوم';
   }
   function nowMs(){return Date.now()}
   function tick(){
@@ -1331,7 +1342,7 @@ window.addEventListener('DOMContentLoaded',boot);
         return '<li'+(i===0&&fresh?' class="new"':'')+'><span class="j">'+esc(String(h.job||''))+'</span>'+
           '<span class="s">'+esc(nm||String(h.stage||''))+'</span>'+
           '<span class="f">'+esc(String(h.from_role||''))+' ← '+esc(String(h.to_role||''))+'</span>'+
-          '<time>'+clock(h.at)+'</time></li>'}).join('')+'</ul>';
+          '<time>'+clockRel(h.at)+'</time></li>'}).join('')+'</ul>';
   }
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var rtOk=false,poll=null;
