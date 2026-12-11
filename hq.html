@@ -368,7 +368,8 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
 .hando li{display:flex;gap:10px;align-items:center;font-size:12px;color:#4d4636;background:#fbf7ec;border:1px solid #efe6d2;border-radius:9px;padding:5px 9px}
 .hando li .j{font-weight:700;color:#233956}
 .hando li .s{color:#8a6a2c;font-weight:700}
-.hando li .f{color:#8a7a5c}
+.hando li .f{color:#8a7a5c;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.hando li .tch{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#f3ead4;border:1px solid #e0d0aa;border-radius:6px;padding:0 5px;color:#6b5220}
 .hando li time{margin-inline-start:auto;color:#8a7a5c;font-variant-numeric:tabular-nums}
 .hando li.new{animation:slidein .55s ease-out;border-color:#cdb377;box-shadow:0 2px 10px rgba(180,150,80,.18)}
 @keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -1342,9 +1343,10 @@ window.addEventListener('DOMContentLoaded',boot);
     host.innerHTML='<div class="hando-h"><b>تسليمات</b><span>آخر '+ar(list.length)+' · الأحدث الأول</span></div><ul>'+
       list.map(function(h,i){
         var k=stageKey(h.stage);var nm=null;ORDER.forEach(function(o){if(o[0]===k)nm=o[1]});
+        var stg=nm?esc(nm):('مرحلة <b class="tch">'+esc(String(h.stage||'—'))+'</b>');
         return '<li'+(i===0&&fresh?' class="new"':'')+'><span class="j">'+esc(String(h.job||''))+'</span>'+
-          '<span class="s">'+esc(nm||String(h.stage||''))+'</span>'+
-          '<span class="f">'+esc(String(h.from_role||''))+' ← '+esc(String(h.to_role||''))+'</span>'+
+          '<span class="s">'+stg+'</span>'+
+          '<span class="f">'+esc(String(h.from_role||''))+' → '+esc(String(h.to_role||''))+'</span>'+
           '<time>'+clockRel(h.at)+'</time></li>'}).join('')+'</ul>';
   }
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
