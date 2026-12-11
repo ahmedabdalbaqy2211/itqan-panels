@@ -1298,8 +1298,7 @@ window.addEventListener('DOMContentLoaded',boot);
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var rtOk=false,poll=null;
   function ensurePoll(){
-    if(rtOk){if(poll){clearInterval(poll);poll=null}}
-    else if(!poll){poll=setInterval(load,15000)}
+    if(!poll)poll=setInterval(load,15000);
   }
   function connectRealtime(){
     var t=token();if(!t)return;
