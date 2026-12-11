@@ -583,7 +583,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--gold2);box-shadow:
   <div class="skills" id="hq-skills"><span class="sk-l">مهارات المحتوى</span><b data-f="skills">غير مسجل</b><span class="sk-n">قدرات بيستخدمها خط الإنتاج زي مهارات يوتيوب، مش وكلاء ولا عدّاد مستقل.</span></div>
   <h3 class="flowtitle">سلسلة إنتاج المحتوى</h3>
   <div class="stgflow" id="hq-flow"><article class="stg none" data-stage="script"><span class="num">١</span><h4>السكريبت</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="production"><span class="num">٢</span><h4>الإنتاج</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="editing"><span class="num">٣</span><h4>المونتاج</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="review"><span class="num">٤</span><h4>المراجعة</h4><p class="st">غير مسجل</p><time></time></article><article class="stg none" data-stage="prep"><span class="num">٥</span><h4>التجهيز</h4><p class="st">غير مسجل</p><time></time></article></div>
-  <p class="orgnote">الحركة على الكارت بتظهر بس للدور اللي حالته نشط في السجل، واللي واقف بيفضل ثابت. حالات السلسلة من أسطر التسليم المسجّلة بس، والنسبة بتتحسب من المراحل اللي اتسلّمت فعلًا.</p>
+  <p class="orgnote">الحركة على الكارت بتظهر بس للدور اللي حالته نشط في السجل، واللي واقف بيفضل ثابت. حالات السلسلة من أسطر التسليم المسجّلة بس، والنسبة بتتحسب من المراحل اللي اتسلّمت فعلًا. المرحلة اللي بعد آخر تسليم بتتعلّم «الدور عليها» — ده ترتيب مش ادعاء إنها شغالة فعلًا.</p>
 </section>
 <section class="flat" id="flat">
       <div class="tabs" id="tabs">
@@ -1235,7 +1235,7 @@ window.addEventListener('DOMContentLoaded',boot);
       el.className='stg';
       if(!hs.length){el.className='stg none';st.textContent='غير مسجل';t.textContent='';return}
       if(delivered[k]){el.className='stg done';st.textContent='اتسلّمت';t.textContent=clockRel(delivered[k].at);return}
-      if(i===last+1){el.className='stg work';st.textContent='شغالة';t.textContent='';return}
+      if(i===last+1){el.className='stg work';st.textContent='الدور عليها';t.textContent='';return}
       el.className='stg wait';st.textContent='في الانتظار';t.textContent='';
     });
     return Object.keys(delivered).length;
