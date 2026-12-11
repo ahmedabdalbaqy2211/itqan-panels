@@ -1071,6 +1071,7 @@ function setMode(m){
 /* ---------- boot ---------- */
 function boot(){
   catchHash();
+  S.sess=loadSess(); /* before restoring the saved mode, so a signed-in reload keeps «خريطة التشغيل» */
   $$('#modes button').forEach(function(b){b.onclick=function(){setMode(b.getAttribute('data-mode'))}});
   $('#modal').onclick=function(e){if(e.target===$('#modal'))closeModal()};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeSheet()}});
@@ -1120,11 +1121,13 @@ function recordedActivity(){
     dates.sort(function(a,b){return Date.parse(b[0])-Date.parse(a[0])});return {task:t,event:dates[0][1],at:dates[0][0]};
   }).sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at)}).slice(0,12);
 }
-function orgAuthorized(){return Boolean(!S.demo&&S.sess&&S.sess.access_token&&S.stateOk)}
+/* org mode needs a signed-in session, not a finished read: a slow or failed read
+   must not drop the user back to the map. */
+function orgAuthorized(){return Boolean(!S.demo&&S.sess&&S.sess.access_token)}
 function paintIso(){
   var auth=Boolean(!S.demo&&S.sess&&S.sess.access_token&&S.stateOk);
-  $('#modes [data-mode=org]').hidden=!auth;
-  if(S.mode==='org'&&!auth)setMode('iso');
+  $('#modes [data-mode=org]').hidden=!orgAuthorized();
+  if(S.mode==='org'&&!orgAuthorized())setMode('iso');
   $('#chain-preview').hidden=!(auth&&isoRoom===3);
   $('#iso-name').textContent=ISO_NAMES[isoRoom];$('#iso-desc').textContent=ISO_DESC[isoRoom];
   $$('#stage [data-room]').forEach(function(b){b.setAttribute('aria-pressed',Number(b.dataset.room)===isoRoom)});
