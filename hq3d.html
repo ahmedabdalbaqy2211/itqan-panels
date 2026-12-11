@@ -158,7 +158,7 @@ function stKey(v){var s=String(v||'').trim().toLowerCase();
   if(/stop|failed|blocked|error|متوقف/.test(s))return 'offline';
   return 'unknown'}
 
-var S={sess:null,ok:false,agents:[],handoffs:[],totals:{},err:null};
+var S={sess:null,ok:false,agents:[],handoffs:[],totals:{},err:null,roster:[]};
 var ROOMS=[
   {id:'reception',name:'الاستقبال',x:0,z:9,w:9,d:6,desc:'المدخل الرئيسي ومنطقة الانتظار'},
   {id:'command',name:'مركز القيادة',x:0,z:-1,w:10,d:6,desc:'شاشة المنظومة الحية وقرارات التشغيل'},
@@ -189,7 +189,15 @@ function loadData(){
     S.agents=d.agents||[];S.handoffs=d.handoffs||[];
     S.totals={agents_total:d.agents_total,agents_active:d.agents_active,skills_total:d.skills_total,generated_at:d.generated_at};
     S.ok=true;S.err=null;
-  }).catch(function(e){S.ok=false;S.err=e.message||String(e)}).then(paintStatus)}
+  }).catch(function(e){S.ok=false;S.err=e.message||String(e)})
+    .then(function(){
+      if(!S.ok)return null;
+      return api('/rest/v1/itqan_state?select=doc&id=eq.main').then(function(rows){
+        var d=(rows&&rows[0]&&rows[0].doc)||{};
+        var a=(d.collections&&d.collections.agents)||[];
+        S.roster=a.filter(function(x){return x&&(x.name||x.id)}).slice(0,23);
+      }).catch(function(){S.roster=[]})
+    }).then(paintStatus)}
 
 function roleRow(role){
   var r=(S.agents||[]).filter(function(x){return String(x&&x.role||'').toLowerCase()===role})[0];
@@ -251,7 +259,7 @@ function buildRoom(r){
   floor.userData={room:r.id,name:r.name};
   return g}
 
-function buildDesks(count,room){
+function buildDesks(count,room,roster){
   var g=new THREE.Group();
   var cols=Math.ceil(Math.sqrt(count*1.6)), rows=Math.ceil(count/cols);
   var dx=(room.w-2)/Math.max(1,cols-1), dz=(room.d-2)/Math.max(1,rows-1);
@@ -265,6 +273,12 @@ function buildDesks(count,room){
     d.position.set(-room.w/2+1+cx*dx,-0.0,-room.d/2+1+cz*dz);
     g.add(d);
     var disc=contactDisc(d.position.x,.07,d.position.z,.62,g);
+    var who=(roster&&roster[i])?String(roster[i].name||roster[i].role||'').trim():'';
+    if(who){
+      var pl=labelSprite(who.slice(0,22),2.1,'#3A4A5E');
+      pl.position.set(d.position.x,1.05,d.position.z);
+      g.add(pl);
+    }
   }
   return g}
 
@@ -322,7 +336,7 @@ function build(){
   ground.rotation.x=-Math.PI/2;ground.position.y=-.58;root.add(ground);
   ROOMS.forEach(function(r){root.add(buildRoom(r))});
   var agentsRoom=ROOMS.filter(function(r){return r.id==='agents'})[0];
-  var desks=buildDesks(23,agentsRoom);desks.position.set(agentsRoom.x,0,agentsRoom.z);root.add(desks);
+  var desks=buildDesks(23,agentsRoom,S.roster);desks.position.set(agentsRoom.x,0,agentsRoom.z);root.add(desks);
   var depRoom=ROOMS.filter(function(r){return r.id==='departments'})[0];
   ROLES.forEach(function(cfg){
     var row=roleRow(cfg.role);
