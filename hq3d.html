@@ -272,6 +272,11 @@ function buildRoom(r){
   var g=new THREE.Group();
   var base=new THREE.Mesh(new THREE.BoxGeometry(r.w+.45,.42,r.d+.45),matGold(0xC9A45C));
   base.position.set(0,-.34,0);g.add(base);
+  var ix=r.w/2-.55, iz=r.d/2-.55, iy=.055;
+  [[0,-iz,r.w-1.1,.07],[0,iz,r.w-1.1,.07],[-ix,0,.07,r.d-1.1],[ix,0,.07,r.d-1.1]].forEach(function(f){
+    var ln=new THREE.Mesh(new THREE.BoxGeometry(f[2],.02,f[3]),matGold(0xC9A45C));
+    ln.position.set(f[0],iy,f[1]);g.add(ln);
+  });
   var fmat=matIvory(0xEFE2C6);fmat.map=gridTexture().clone();fmat.map.needsUpdate=true;
   fmat.map.wrapS=fmat.map.wrapT=THREE.RepeatWrapping;fmat.map.repeat.set(r.w/3,r.d/3);
   var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),fmat);
@@ -421,10 +426,12 @@ function box(w,h,d,color,x,y,z,group,metal){
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),metal?matGold(color):matIvory(color));
   m.position.set(x,y,z);(group||root).add(m);return m}
 function rug(x,z,w,d){
-  var base=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:0xD3BA88,roughness:.95}));
-  base.rotation.x=-Math.PI/2;base.position.set(x,.045,z);root.add(base);
-  var border=new THREE.Mesh(new THREE.RingGeometry(1,1.06,4),matGold(0xC9A45C));
-  border.rotation.x=-Math.PI/2;border.position.set(x,.055,z);border.scale.set(w/1.42,d/1.42,1);root.add(border);
+  var frame=new THREE.Mesh(new THREE.PlaneGeometry(w+.3,d+.3),matGold(0xC9A45C));
+  frame.rotation.x=-Math.PI/2;frame.position.set(x,.04,z);root.add(frame);
+  var base=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:0xD5BC8A,roughness:.95}));
+  base.rotation.x=-Math.PI/2;base.position.set(x,.052,z);root.add(base);
+  var inner=new THREE.Mesh(new THREE.PlaneGeometry(w-.7,d-.7),new THREE.MeshStandardMaterial({color:0xCBB07C,roughness:.95}));
+  inner.rotation.x=-Math.PI/2;inner.position.set(x,.058,z);root.add(inner);
 }
 function addFurniture(){
   var R={};ROOMS.forEach(function(r){R[r.id]=r});
@@ -432,6 +439,8 @@ function addFurniture(){
   var rc=R.reception;
   rug(rc.x,rc.z,5.4,3.2);
   rug(R.meeting.x,R.meeting.z,5.6,4.2);
+  rug(R.departments.x,R.departments.z,6.6,6.6);
+  rug(R.archive.x,R.archive.z,5.6,3.2);
   box(4.2,.9,.7,0xE7D6B0,rc.x,.45,rc.z-1.6,null);
   box(4.4,.08,.9,0xB8892B,rc.x,.95,rc.z-1.6,null,true);
   box(3,.45,.7,0xCBB68C,rc.x,.22,rc.z+1.8,null);
