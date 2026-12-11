@@ -55,9 +55,8 @@ button{font-family:inherit}
   padding:7px 14px;background:rgba(240,226,190,.92);border-bottom:1px solid var(--line2);font-size:12px;font-weight:700;color:#6b5220}
 .banner.show{display:flex}
 .banner button{border:1px solid var(--gold);background:#fffdf6;color:var(--gold3);border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
-.sheet{position:fixed;inset-block:0;inset-inline-start:0;width:380px;max-width:92vw;z-index:40;background:var(--card);border-inline-end:1px solid var(--line);
-  box-shadow:var(--sh2);transform:translateX(-104%);transition:transform .28s ease;display:flex;flex-direction:column}
-html[dir="rtl"] .sheet{transform:translateX(-104%)}
+.sheet{position:fixed;top:0;bottom:0;left:0;right:auto;width:380px;max-width:92vw;z-index:40;background:var(--card);border-right:1px solid var(--line);
+  box-shadow:var(--sh2);transform:translateX(-104%);transition:transform .28s ease;display:flex;flex-direction:column;direction:rtl}
 .sheet.open{transform:translateX(0)}
 .sheet .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .sheet .hd h3{margin:0;font-size:16px;color:var(--navy)}
@@ -216,7 +215,7 @@ function paintStatus(){
 
 /* ---------- 3D ---------- */
 var scene,camera,renderer,raycaster,pointer,root,clock,chars={},labels=[],spin=false;
-var target=new THREE.Vector3(0,0,4), theta=0.9, phi=0.92, dist=44, wantTheta=0.9, wantPhi=0.92, wantDist=44;
+var target=new THREE.Vector3(0,0,4), theta=0.85, phi=0.98, dist=40, wantTheta=0.85, wantPhi=0.98, wantDist=40;
 var wantTarget=new THREE.Vector3(0,0,4);
 function matIvory(c){return new THREE.MeshStandardMaterial({color:c,roughness:.86,metalness:.04})}
 function matGold(c){return new THREE.MeshStandardMaterial({color:c||0xB8892B,roughness:.32,metalness:.72})}
@@ -234,10 +233,10 @@ function labelSprite(text,size,color){
 
 function buildRoom(r){
   var g=new THREE.Group();
-  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.35,r.d),matIvory(0xF4ECDC));
-  floor.position.set(0,-.18,0);floor.receiveShadow=false;g.add(floor);
-  var trim=new THREE.Mesh(new THREE.BoxGeometry(r.w+.12,.06,r.d+.12),matGold());
-  trim.position.set(0,.012,0);g.add(trim);
+  var base=new THREE.Mesh(new THREE.BoxGeometry(r.w+.45,.42,r.d+.45),matGold(0xC9A45C));
+  base.position.set(0,-.34,0);g.add(base);
+  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xFBF5E8));
+  floor.position.set(0,-.1,0);g.add(floor);
   var wallH=1.5;
   var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xEFE5D1));
   back.position.set(0,wallH/2,-r.d/2);g.add(back);
@@ -259,9 +258,9 @@ function buildDesks(count,room){
   for(var i=0;i<count;i++){
     var cx=i%cols, cz=Math.floor(i/cols);
     var d=new THREE.Group();
-    var top=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,.9),matIvory(0xFFFDF9));
+    var top=new THREE.Mesh(new THREE.BoxGeometry(1.05,.1,.75),matIvory(0xFFFDF9));
     top.position.y=.62;d.add(top);
-    var leg=new THREE.Mesh(new THREE.BoxGeometry(1.3,.6,.12),matIvory(0xEFE5D1));
+    var leg=new THREE.Mesh(new THREE.BoxGeometry(.95,.6,.1),matIvory(0xEFE5D1));
     leg.position.y=.3;d.add(leg);
     d.position.set(-room.w/2+1+cx*dx,-0.0,-room.d/2+1+cz*dz);
     g.add(d);
@@ -311,6 +310,8 @@ function screenTexture(){
 
 function build(){
   root=new THREE.Group();scene.add(root);
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0xF7EFDF,roughness:.95,metalness:0}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.58;root.add(ground);
   ROOMS.forEach(function(r){root.add(buildRoom(r))});
   var agentsRoom=ROOMS.filter(function(r){return r.id==='agents'})[0];
   var desks=buildDesks(23,agentsRoom);desks.position.set(agentsRoom.x,0,agentsRoom.z);root.add(desks);
