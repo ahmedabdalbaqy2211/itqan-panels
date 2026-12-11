@@ -246,9 +246,9 @@ function buildRoom(r){
   var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xEFE2C6));
   floor.position.set(0,-.1,0);g.add(floor);
   var wallH=1.5;
-  var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xEBE0C8));
+  var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xD8C49B));
   back.position.set(0,wallH/2,-r.d/2);g.add(back);
-  var left=new THREE.Mesh(new THREE.BoxGeometry(.18,wallH,r.d),matIvory(0xEBE0C8));
+  var left=new THREE.Mesh(new THREE.BoxGeometry(.18,wallH,r.d),matIvory(0xD8C49B));
   left.position.set(-r.w/2,wallH/2,0);g.add(left);
   var cap=new THREE.Mesh(new THREE.BoxGeometry(r.w,.07,.07),matGold());
   cap.position.set(0,wallH,-r.d/2);g.add(cap);
@@ -266,9 +266,9 @@ function buildDesks(count,room,roster){
   for(var i=0;i<count;i++){
     var cx=i%cols, cz=Math.floor(i/cols);
     var d=new THREE.Group();
-    var top=new THREE.Mesh(new THREE.BoxGeometry(1.05,.1,.75),matIvory(0xFFFDF9));
+    var top=new THREE.Mesh(new THREE.BoxGeometry(1.05,.1,.75),matIvory(0xE0CBA0));
     top.position.y=.62;d.add(top);
-    var leg=new THREE.Mesh(new THREE.BoxGeometry(.95,.6,.1),matIvory(0xEFE5D1));
+    var leg=new THREE.Mesh(new THREE.BoxGeometry(.95,.6,.1),matIvory(0xB99A5E));
     leg.position.y=.3;d.add(leg);
     d.position.set(-room.w/2+1+cx*dx,-0.0,-room.d/2+1+cz*dz);
     g.add(d);
@@ -360,28 +360,28 @@ function addFurniture(){
   var R={};ROOMS.forEach(function(r){R[r.id]=r});
   // reception: counter + bench
   var rc=R.reception;
-  box(4.2,.9,.7,0xFFFDF9,rc.x,.45,rc.z-1.6,null);
+  box(4.2,.9,.7,0xE7D6B0,rc.x,.45,rc.z-1.6,null);
   box(4.4,.08,.9,0xB8892B,rc.x,.95,rc.z-1.6,null,true);
-  box(3,.45,.7,0xF0E2BE,rc.x,.22,rc.z+1.8,null);
+  box(3,.45,.7,0xCBB68C,rc.x,.22,rc.z+1.8,null);
   // meeting room: table + chairs
   var mt=R.meeting;
-  var table=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.16,28),matIvory(0xFFFDF9));
+  var table=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.16,28),matIvory(0xDCC79A));
   table.position.set(mt.x,.82,mt.z);root.add(table);
   var tleg=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.8,16),matGold(0xB8892B));
   tleg.position.set(mt.x,.4,mt.z);root.add(tleg);
   for(var i=0;i<8;i++){var a=i/8*Math.PI*2;
-    box(.55,.5,.55,0xEFE5D1,mt.x+Math.cos(a)*2.5,.25,mt.z+Math.sin(a)*2.5,null)}
+    box(.55,.5,.55,0xC2AC80,mt.x+Math.cos(a)*2.5,.25,mt.z+Math.sin(a)*2.5,null)}
   // archive: shelves
   var ar=R.archive;
-  for(var j=0;j<3;j++){box(4.6,1.5,.5,0xEDE2CB,ar.x,0.75,ar.z-2+j*1.9,null)}
+  for(var j=0;j<3;j++){box(4.6,1.5,.5,0xC9B486,ar.x,0.75,ar.z-2+j*1.9,null)}
   // departments: side cabinets
   var dp=R.departments;
-  box(1.1,.85,.6,0xEDE2CB,dp.x-4,.42,dp.z-3.4,null);
-  box(1.1,.85,.6,0xEDE2CB,dp.x+4,.42,dp.z-3.4,null);
+  box(1.1,.85,.6,0xCDB98C,dp.x-4,.42,dp.z-3.4,null);
+  box(1.1,.85,.6,0xCDB98C,dp.x+4,.42,dp.z-3.4,null);
   // command: consoles facing the screen
   var cm=R.command;
-  box(3.2,.75,.6,0xFFFDF9,cm.x-1.9,.38,cm.z+1.2,null);
-  box(3.2,.75,.6,0xFFFDF9,cm.x+1.9,.38,cm.z+1.2,null);
+  box(3.2,.75,.6,0xD8C49A,cm.x-1.9,.38,cm.z+1.2,null);
+  box(3.2,.75,.6,0xD8C49A,cm.x+1.9,.38,cm.z+1.2,null);
 }
 function groundCast(){/* floors and the ground receive only */}
 function init(){
