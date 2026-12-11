@@ -453,9 +453,15 @@ function place(){
   camera.position.set(target.x+dist*sp*Math.sin(theta),target.y+dist*cp,target.z+dist*sp*Math.cos(theta));
   camera.lookAt(target)}
 function flyTo(id){
-  if(id==='all'){wantTarget.set(0,0,5);wantDist=52;wantPhi=1.0;return}
+  if(id==='all'){wantTarget.set(0,0,5);wantDist=52;wantPhi=1.0;wantTheta=.62;return}
   var r=ROOMS.filter(function(x){return x.id===id})[0];if(!r)return;
-  wantTarget.set(r.x,.6,r.z);wantDist=Math.max(r.w,r.d)*2.35+9;wantPhi=.92}
+  /* aim at the room centre and pull the target a little toward the camera so the
+     room sits in the middle of the frame instead of the upper-left */
+  var camDir={x:Math.sin(wantTheta),z:Math.cos(wantTheta)};
+  wantTarget.set(r.x+camDir.x*1.5,.4,r.z+camDir.z*1.5);
+  wantDist=Math.max(r.w,r.d)*2.6+7;wantPhi=.95;
+  /* snap instead of lerping, so the framing is exact on the first frame */
+  target.copy(wantTarget);dist=wantDist;phi=wantPhi;theta=wantTheta;place()}
 var drag=false,lastX=0,lastY=0,moved=0;
 function onDown(e){drag=true;moved=0;lastX=e.clientX;lastY=e.clientY}
 function onMove(e){
