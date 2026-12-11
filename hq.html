@@ -1255,6 +1255,7 @@ window.addEventListener('DOMContentLoaded',boot);
       if(window.HQ&&typeof window.HQ.paintTop==='function'){try{window.HQ.paintTop()}catch(e){}}
       if(window.HQ&&typeof window.HQ.paintFlat==='function'){try{window.HQ.paintFlat()}catch(e){}}
     }
+    lastWhy=why;
     var rows=(data&&(Array.isArray(data)?data:data.agents))||[];
     var handoffs=(data&&!Array.isArray(data)&&data.handoffs)||[];
     var byKey={};rows.forEach(function(r){var k=key(r&&r.role);if(k&&!byKey[k])byKey[k]=r});
@@ -1292,7 +1293,7 @@ window.addEventListener('DOMContentLoaded',boot);
     handoffsStrip(handoffs);
     lastRows=rows;
   }
-  var lastRows=[],dataBase=null,lastLoad=0,prevTop=null;
+  var lastRows=[],dataBase=null,lastLoad=0,prevTop=null,lastWhy=null;
   function agoOne(card,row){
     var el=card.querySelector('[data-f="ago"]');if(!el)return;
     var t=Date.parse(row&&row.last_active);
@@ -1317,6 +1318,8 @@ window.addEventListener('DOMContentLoaded',boot);
   }
   function paintMeta(){
     if(!lastLoad)return;
+    if(lastWhy==='error'){meta('مش قادر أقرأ الحالة الحية دلوقتي · آخر محاولة قبل '+short(nowMs()-lastLoad)+' · كل الأدوار «غير مسجل»');return}
+    if(lastWhy==='signed-out'){meta('الحالة الحية بتظهر بعد تسجيل الدخول.');return}
     var secs=Math.max(0,Math.round((nowMs()-lastLoad)/1000));
     var txt=secs<60?('آخر تحديث قبل '+ar(secs)+' ثانية'):('آخر تحديث قبل '+short(nowMs()-lastLoad));
     if(dataBase&&(nowMs()-dataBase)>3*3600*1000)txt+=' · البيانات قديمة، محتاجة مزامنة جديدة';
