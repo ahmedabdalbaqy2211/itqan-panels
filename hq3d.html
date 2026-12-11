@@ -459,7 +459,7 @@ function flyTo(id){
      room sits in the middle of the frame instead of the upper-left */
   var camDir={x:Math.sin(wantTheta),z:Math.cos(wantTheta)};
   wantTarget.set(r.x+camDir.x*1.5,.4,r.z+camDir.z*1.5);
-  wantDist=Math.max(r.w,r.d)*2.6+7;wantPhi=.95;
+  wantDist=Math.max(r.w,r.d)*1.95+3;wantPhi=.98;
   /* snap instead of lerping, so the framing is exact on the first frame */
   target.copy(wantTarget);dist=wantDist;phi=wantPhi;theta=wantTheta;place()}
 var drag=false,lastX=0,lastY=0,moved=0;
@@ -488,7 +488,7 @@ function animate(){
   target.lerp(wantTarget,.08);
   place();
   var t=clock.getElapsedTime();
-  var near=dist<34;
+  var near=dist<25;
   for(var li=0;li<deskLabels.length;li++){deskLabels[li].visible=near}
   Object.keys(chars).forEach(function(k){
     var c=chars[k];
