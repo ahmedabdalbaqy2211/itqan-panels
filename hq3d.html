@@ -215,8 +215,8 @@ function paintStatus(){
 
 /* ---------- 3D ---------- */
 var scene,camera,renderer,raycaster,pointer,root,clock,chars={},labels=[],spin=false;
-var target=new THREE.Vector3(0,0,3), theta=0.85, phi=1.02, dist=56, wantTheta=0.85, wantPhi=1.02, wantDist=56;
-var wantTarget=new THREE.Vector3(0,0,3);
+var target=new THREE.Vector3(0,0,5), theta=0.62, phi=1.0, dist=52, wantTheta=0.62, wantPhi=1.0, wantDist=52;
+var wantTarget=new THREE.Vector3(0,0,5);
 function matIvory(c){return new THREE.MeshStandardMaterial({color:c,roughness:.86,metalness:.04})}
 function matGold(c){return new THREE.MeshStandardMaterial({color:c||0xB8892B,roughness:.32,metalness:.72})}
 
@@ -328,8 +328,39 @@ function build(){
   var scrFrame=new THREE.Mesh(new THREE.BoxGeometry(9.4,.14,.14),matGold());
   scrFrame.position.set(cmdRoom.x,4.8,cmdRoom.z-1.7);root.add(scrFrame);
   var board=labelSprite('مركز القيادة',6,'#6B5220');board.position.set(cmdRoom.x,.9,cmdRoom.z+2.4);root.add(board);
+  addFurniture();
 }
 
+function box(w,h,d,color,x,y,z,group,metal){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),metal?matGold(color):matIvory(color));
+  m.position.set(x,y,z);(group||root).add(m);return m}
+function addFurniture(){
+  var R={};ROOMS.forEach(function(r){R[r.id]=r});
+  // reception: counter + bench
+  var rc=R.reception;
+  box(4.2,.9,.7,0xFFFDF9,rc.x,.45,rc.z-1.6,null);
+  box(4.4,.08,.9,0xB8892B,rc.x,.95,rc.z-1.6,null,true);
+  box(3,.45,.7,0xF0E2BE,rc.x,.22,rc.z+1.8,null);
+  // meeting room: table + chairs
+  var mt=R.meeting;
+  var table=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.16,28),matIvory(0xFFFDF9));
+  table.position.set(mt.x,.82,mt.z);root.add(table);
+  var tleg=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.8,16),matGold(0xB8892B));
+  tleg.position.set(mt.x,.4,mt.z);root.add(tleg);
+  for(var i=0;i<8;i++){var a=i/8*Math.PI*2;
+    box(.55,.5,.55,0xEFE5D1,mt.x+Math.cos(a)*2.5,.25,mt.z+Math.sin(a)*2.5,null)}
+  // archive: shelves
+  var ar=R.archive;
+  for(var j=0;j<3;j++){box(4.6,1.5,.5,0xEDE2CB,ar.x,0.75,ar.z-2+j*1.9,null)}
+  // departments: side cabinets
+  var dp=R.departments;
+  box(1.1,.85,.6,0xEDE2CB,dp.x-4,.42,dp.z-3.4,null);
+  box(1.1,.85,.6,0xEDE2CB,dp.x+4,.42,dp.z-3.4,null);
+  // command: consoles facing the screen
+  var cm=R.command;
+  box(3.2,.75,.6,0xFFFDF9,cm.x-1.9,.38,cm.z+1.2,null);
+  box(3.2,.75,.6,0xFFFDF9,cm.x+1.9,.38,cm.z+1.2,null);
+}
 function init(){
   if(!window.THREE){fallback2D('three.js مش متاح');return}
   var cv=$('#gl');
@@ -364,7 +395,7 @@ function place(){
   camera.position.set(target.x+dist*sp*Math.sin(theta),target.y+dist*cp,target.z+dist*sp*Math.cos(theta));
   camera.lookAt(target)}
 function flyTo(id){
-  if(id==='all'){wantTarget.set(0,0,3);wantDist=56;wantPhi=1.02;return}
+  if(id==='all'){wantTarget.set(0,0,5);wantDist=52;wantPhi=1.0;return}
   var r=ROOMS.filter(function(x){return x.id===id})[0];if(!r)return;
   wantTarget.set(r.x,1,r.z);wantDist=26;wantPhi=.95}
 var drag=false,lastX=0,lastY=0,moved=0;
