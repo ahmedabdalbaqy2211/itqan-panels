@@ -215,8 +215,8 @@ function paintStatus(){
 
 /* ---------- 3D ---------- */
 var scene,camera,renderer,raycaster,pointer,root,clock,chars={},labels=[],spin=false;
-var target=new THREE.Vector3(0,0,4), theta=0.85, phi=0.98, dist=40, wantTheta=0.85, wantPhi=0.98, wantDist=40;
-var wantTarget=new THREE.Vector3(0,0,4);
+var target=new THREE.Vector3(0,0,3), theta=0.85, phi=1.02, dist=56, wantTheta=0.85, wantPhi=1.02, wantDist=56;
+var wantTarget=new THREE.Vector3(0,0,3);
 function matIvory(c){return new THREE.MeshStandardMaterial({color:c,roughness:.86,metalness:.04})}
 function matGold(c){return new THREE.MeshStandardMaterial({color:c||0xB8892B,roughness:.32,metalness:.72})}
 
@@ -235,17 +235,17 @@ function buildRoom(r){
   var g=new THREE.Group();
   var base=new THREE.Mesh(new THREE.BoxGeometry(r.w+.45,.42,r.d+.45),matGold(0xC9A45C));
   base.position.set(0,-.34,0);g.add(base);
-  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xFBF5E8));
+  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xF6EEDC));
   floor.position.set(0,-.1,0);g.add(floor);
   var wallH=1.5;
-  var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xEFE5D1));
+  var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xEBE0C8));
   back.position.set(0,wallH/2,-r.d/2);g.add(back);
-  var left=new THREE.Mesh(new THREE.BoxGeometry(.18,wallH,r.d),matIvory(0xEFE5D1));
+  var left=new THREE.Mesh(new THREE.BoxGeometry(.18,wallH,r.d),matIvory(0xEBE0C8));
   left.position.set(-r.w/2,wallH/2,0);g.add(left);
   var cap=new THREE.Mesh(new THREE.BoxGeometry(r.w,.07,.07),matGold());
   cap.position.set(0,wallH,-r.d/2);g.add(cap);
-  var lab=labelSprite(r.name,Math.min(8,r.w*.85),'#6B5220');
-  lab.position.set(0,2.35,-r.d/2+.4);g.add(lab);
+  var lab=labelSprite(r.name,Math.min(5.2,r.w*.6),'#7A5E22');
+  lab.position.set(0,1.95,-r.d/2+.5);g.add(lab);
   g.position.set(r.x,0,r.z);
   g.userData={room:r.id};
   floor.userData={room:r.id,name:r.name};
@@ -271,10 +271,10 @@ function buildCharacter(role,cfg,room){
   var g=new THREE.Group();
   var st=stKey(role?role.status:'');
   var hex=(ST[st]||ST.unknown).hex;
-  var body=new THREE.Mesh(new THREE.CylinderGeometry(.34,.46,1.15,14),matIvory(0xFFFDF9));
-  body.position.y=.95;g.add(body);
-  var head=new THREE.Mesh(new THREE.SphereGeometry(.3,18,14),matIvory(0xF4ECDC));
-  head.position.y=1.75;g.add(head);
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(.4,.52,1.35,16),matIvory(0xFFFDF9));
+  body.position.y=1.05;g.add(body);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),matIvory(0xF4ECDC));
+  head.position.y=1.95;g.add(head);
   var ring=new THREE.Mesh(new THREE.RingGeometry(.52,.68,28),new THREE.MeshBasicMaterial({color:hex,side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.04;g.add(ring);
   var halo=new THREE.Mesh(new THREE.RingGeometry(.72,.78,28),new THREE.MeshBasicMaterial({color:hex,transparent:true,opacity:.35,side:THREE.DoubleSide}));
@@ -323,10 +323,10 @@ function build(){
     root.add(c.group);chars[cfg.role]=c;
   });
   var cmdRoom=ROOMS.filter(function(r){return r.id==='command'})[0];
-  var scr=new THREE.Mesh(new THREE.PlaneGeometry(7.4,3.7),new THREE.MeshBasicMaterial({map:screenTexture()}));
-  scr.position.set(cmdRoom.x,2.1,cmdRoom.z-1.6);root.add(scr);
-  var scrFrame=new THREE.Mesh(new THREE.BoxGeometry(7.8,.12,.12),matGold());
-  scrFrame.position.set(cmdRoom.x,3.95,cmdRoom.z-1.6);root.add(scrFrame);
+  var scr=new THREE.Mesh(new THREE.PlaneGeometry(9,4.5),new THREE.MeshBasicMaterial({map:screenTexture()}));
+  scr.position.set(cmdRoom.x,2.5,cmdRoom.z-1.7);root.add(scr);
+  var scrFrame=new THREE.Mesh(new THREE.BoxGeometry(9.4,.14,.14),matGold());
+  scrFrame.position.set(cmdRoom.x,4.8,cmdRoom.z-1.7);root.add(scrFrame);
   var board=labelSprite('مركز القيادة',6,'#6B5220');board.position.set(cmdRoom.x,.9,cmdRoom.z+2.4);root.add(board);
 }
 
@@ -364,9 +364,9 @@ function place(){
   camera.position.set(target.x+dist*sp*Math.sin(theta),target.y+dist*cp,target.z+dist*sp*Math.cos(theta));
   camera.lookAt(target)}
 function flyTo(id){
-  if(id==='all'){wantTarget.set(0,0,4);wantDist=44;wantPhi=.92;return}
+  if(id==='all'){wantTarget.set(0,0,3);wantDist=56;wantPhi=1.02;return}
   var r=ROOMS.filter(function(x){return x.id===id})[0];if(!r)return;
-  wantTarget.set(r.x,1,r.z);wantDist=22;wantPhi=.86}
+  wantTarget.set(r.x,1,r.z);wantDist=26;wantPhi=.95}
 var drag=false,lastX=0,lastY=0,moved=0;
 function onDown(e){drag=true;moved=0;lastX=e.clientX;lastY=e.clientY}
 function onMove(e){
