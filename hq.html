@@ -827,7 +827,7 @@ function paintTop(){
   if(pk){if(L.skills_total!=null){pk.className='pill';pk.innerHTML='<span class="dot on"></span>مهارات محتوى <b>'+n(L.skills_total)+'</b>';}
     else{pk.className='pill unk';pk.innerHTML='<span class="dot"></span>مهارات محتوى <b>غير مسجل</b>'}}
   if(S.stateOk){
-    pt.className='pill';pt.innerHTML='<span class="dot on"></span>مهام مفتوحة <b>'+n(s.open)+'</b>';
+    pt.className='pill';pt.innerHTML='<span class="dot on"></span>مهام مفتوحة <b>'+n((L.tasks_open!=null)?L.tasks_open:s.open)+'</b>';
     pal.className='pill'+(s.late?'':'');
     pal.innerHTML='<span class="dot'+(s.late?' bad':' on')+'"></span>تنبيهات <b>'+n(s.late)+'</b>';
   }else{pt.className='pill unk';pt.innerHTML='<span class="dot"></span>مهام مفتوحة <b>غير معروف</b>';
@@ -1210,6 +1210,10 @@ window.addEventListener('DOMContentLoaded',boot);
       if(pa&&window.LIVE.agents_total!=null){var av=(window.LIVE.agents_active!=null)?(n(window.LIVE.agents_active)+' نشط / '+n(window.LIVE.agents_total)):n(window.LIVE.agents_total);pa.className='pill';pa.innerHTML='<span class="dot on"></span>وكلاء تشغيل <b>'+av+'</b>'}
       var pk2=document.querySelector('#pSkills');
       if(pk2&&window.LIVE.skills_total!=null){pk2.className='pill';pk2.innerHTML='<span class="dot on"></span>مهارات محتوى <b>'+n(window.LIVE.skills_total)+'</b>'}
+      var sum=0;(data.agents||[]).forEach(function(r){sum+=(Number(r&&r.open_todos)||0)});
+      window.LIVE.tasks_open=sum;
+      var pt=document.querySelector('#pTasks');
+      if(pt){pt.className='pill';pt.innerHTML='<span class="dot on"></span>مهام مفتوحة <b>'+n(sum)+'</b>'}
       if(typeof window.paintTop==='function'){try{window.paintTop()}catch(e){}}
     }
     var rows=(data&&(Array.isArray(data)?data:data.agents))||[];
