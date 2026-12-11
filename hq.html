@@ -1174,6 +1174,7 @@ window.addEventListener('DOMContentLoaded',boot);
     prep:['prep','preparation','package','packaging','التجهيز','تجهيز','delivery','publish']};
   var ST={active:'نشط',working:'نشط',busy:'نشط',idle:'في الانتظار',waiting:'في الانتظار',paused:'في الانتظار',offline:'مش متصل',inactive:'مش متصل',done:'خلص'};
   function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
+  function n(v){try{return Number(v).toLocaleString('en-US')}catch(e){return String(v)}}
   function txt(v){return (v===null||v===undefined||String(v).trim()==='')?null:String(v).trim()}
   function rel(iso){var t=Date.parse(iso);if(!t||isNaN(t))return null;var m=Math.round((Date.now()-t)/60000);if(m<1)return 'من أقل من دقيقة';if(m<60)return 'من '+ar(m)+' دقيقة';var h=Math.round(m/60);if(h<24)return 'من '+ar(h)+' ساعة';return 'من '+ar(Math.round(h/24))+' يوم'}
   function clock(iso){var d=new Date(iso);if(isNaN(d))return '';try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return d.toTimeString().slice(0,5)}}
@@ -1204,7 +1205,11 @@ window.addEventListener('DOMContentLoaded',boot);
       if(data.skills_total!=null)window.LIVE.skills_total=data.skills_total;
       if(data.agents_active!=null)window.LIVE.agents_active=data.agents_active;
       var skEl=document.querySelector('#hq-skills [data-f="skills"]');
-      if(skEl)skEl.textContent=(data.skills_total!=null)?ar(data.skills_total):'غير مسجل';
+      if(skEl)skEl.textContent=(data.skills_total!=null)?n(data.skills_total):'غير مسجل';
+      var pa=document.querySelector('#pAgents');
+      if(pa&&window.LIVE.agents_total!=null){var av=(window.LIVE.agents_active!=null)?(n(window.LIVE.agents_active)+' نشط / '+n(window.LIVE.agents_total)):n(window.LIVE.agents_total);pa.className='pill';pa.innerHTML='<span class="dot on"></span>وكلاء تشغيل <b>'+av+'</b>'}
+      var pk2=document.querySelector('#pSkills');
+      if(pk2&&window.LIVE.skills_total!=null){pk2.className='pill';pk2.innerHTML='<span class="dot on"></span>مهارات محتوى <b>'+n(window.LIVE.skills_total)+'</b>'}
       if(typeof window.paintTop==='function'){try{window.paintTop()}catch(e){}}
     }
     var rows=(data&&(Array.isArray(data)?data:data.agents))||[];
