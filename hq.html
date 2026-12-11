@@ -1184,12 +1184,18 @@ window.addEventListener('DOMContentLoaded',boot);
     var lc=parseInt(cs.webkitLineClamp||'0',10);
     if(!lc)return;
     var lim=Math.round(parseFloat(cs.lineHeight||'20')*lc)+2;
+    var w=el.clientWidth||el.getBoundingClientRect().width;
+    if(!w)return;
     function h(t){
-      el.textContent=t;
-      var oc=el.style.webkitLineClamp,od=el.style.display;
-      el.style.webkitLineClamp='unset';el.style.display='block';
-      var x=el.scrollHeight;
-      el.style.webkitLineClamp=oc;el.style.display=od;
+      var cl=document.createElement('div');
+      cl.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;height:auto;max-height:none;overflow:visible;display:block;box-sizing:border-box;';
+      cl.style.width=w+'px';
+      cl.style.font=cs.font; cl.style.lineHeight=cs.lineHeight; cl.style.direction=cs.direction;
+      cl.style.textAlign=cs.textAlign; cl.style.wordSpacing=cs.wordSpacing; cl.style.letterSpacing=cs.letterSpacing;
+      cl.textContent=t;
+      document.body.appendChild(cl);
+      var x=cl.scrollHeight;
+      document.body.removeChild(cl);
       return x;
     }
     if(h(full)<=lim)return;
