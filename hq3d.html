@@ -268,6 +268,15 @@ function buildRoom(r){
   left.position.set(-r.w/2,wallH/2,0);g.add(left);
   var cap=new THREE.Mesh(new THREE.BoxGeometry(r.w,.07,.07),matGold());
   cap.position.set(0,wallH,-r.d/2);g.add(cap);
+  /* wall panels give the back wall depth instead of a blank slab */
+  var panels=Math.min(3,Math.max(2,Math.round(r.w/3.4)));
+  for(var pi=0;pi<panels;pi++){
+    var pw=Math.min(1.9,r.w/panels-0.7);
+    var panel=new THREE.Mesh(new THREE.BoxGeometry(pw,.62,.06),
+      new THREE.MeshStandardMaterial({color:pi%2?0x1B2A44:0xB8892B,roughness:.45,metalness:pi%2?.25:.6}));
+    panel.position.set(-r.w/2+ (r.w/(panels+1))*(pi+1), .95, -r.d/2+.14);
+    g.add(panel);
+  }
   var lab=labelSprite(r.name,Math.min(5.2,r.w*.6),'#7A5E22');
   lab.position.set(0,1.95,-r.d/2+.5);g.add(lab);roomLabels.push(lab);
   g.position.set(r.x,0,r.z);
@@ -391,10 +400,18 @@ function build(){
 function box(w,h,d,color,x,y,z,group,metal){
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),metal?matGold(color):matIvory(color));
   m.position.set(x,y,z);(group||root).add(m);return m}
+function rug(x,z,w,d){
+  var base=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:0xE0CFA8,roughness:.95}));
+  base.rotation.x=-Math.PI/2;base.position.set(x,.03,z);root.add(base);
+  var border=new THREE.Mesh(new THREE.RingGeometry(1,1.06,4),matGold(0xC9A45C));
+  border.rotation.x=-Math.PI/2;border.position.set(x,.035,z);border.scale.set(w/1.42,d/1.42,1);root.add(border);
+}
 function addFurniture(){
   var R={};ROOMS.forEach(function(r){R[r.id]=r});
   // reception: counter + bench
   var rc=R.reception;
+  rug(rc.x,rc.z,5.4,3.2);
+  rug(R.meeting.x,R.meeting.z,5.6,4.2);
   box(4.2,.9,.7,0xE7D6B0,rc.x,.45,rc.z-1.6,null);
   box(4.4,.08,.9,0xB8892B,rc.x,.95,rc.z-1.6,null,true);
   box(3,.45,.7,0xCBB68C,rc.x,.22,rc.z+1.8,null);
