@@ -1176,6 +1176,16 @@ window.addEventListener('DOMContentLoaded',boot);
   function ar(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
   function n(v){try{return Number(v).toLocaleString('en-US')}catch(e){return String(v)}}
   function txt(v){return (v===null||v===undefined||String(v).trim()==='')?null:String(v).trim()}
+  function clampWords(el){
+    if(!el)return;
+    var full=el.textContent||'';
+    if(!full)return;
+    if(el.scrollHeight<=el.clientHeight+1)return;
+    var words=full.split(/\s+/),lo=1,hi=words.length,best=0,lim=el.clientHeight+1;
+    while(lo<=hi){var mid=(lo+hi)>>1;el.textContent=words.slice(0,mid).join(' ')+' \u2026';
+      if(el.scrollHeight<=lim){best=mid;lo=mid+1}else{hi=mid-1}}
+    el.textContent=words.slice(0,best).join(' ')+' \u2026';
+  }
   function rel(iso){var t=Date.parse(iso);if(!t||isNaN(t))return null;var m=Math.round((Date.now()-t)/60000);if(m<1)return 'من أقل من دقيقة';if(m<60)return 'من '+ar(m)+' دقيقة';var h=Math.round(m/60);if(h<24)return 'من '+ar(h)+' ساعة';return 'من '+ar(Math.round(h/24))+' يوم'}
   function clock(iso){var d=new Date(iso);if(isNaN(d))return '';try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return d.toTimeString().slice(0,5)}}
   function key(v){var k=String(v||'').trim().toLowerCase();for(var r in ALIAS){if(ALIAS[r].some(function(a){return a.toLowerCase()===k}))return r}return null}
@@ -1241,6 +1251,7 @@ window.addEventListener('DOMContentLoaded',boot);
         if(sp&&!sp.querySelector('[data-f="ago"]')){var ag=document.createElement('span');ag.setAttribute('data-f','ago');ag.className='ago';sp.appendChild(ag)}
         agoOne(card,row);
       }
+      clampWords(card.querySelector('[data-f="assignment"]'));
       var p=card.querySelector('[data-pct]');
       if(p){
         if(card.getAttribute('data-role')==='content'&&handoffs.length){
