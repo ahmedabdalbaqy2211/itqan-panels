@@ -159,7 +159,7 @@ function stKey(v){var s=String(v||'').trim().toLowerCase();
   return 'unknown'}
 
 var S={sess:null,ok:false,agents:[],handoffs:[],totals:{},err:null,roster:[]};
-var deskLabels=[];
+var deskLabels=[],roomLabels=[];
 var ROOMS=[
   {id:'reception',name:'الاستقبال',x:0,z:9,w:9,d:6,desc:'المدخل الرئيسي ومنطقة الانتظار'},
   {id:'command',name:'مركز القيادة',x:0,z:-1,w:10,d:6,desc:'شاشة المنظومة الحية وقرارات التشغيل'},
@@ -269,7 +269,7 @@ function buildRoom(r){
   var cap=new THREE.Mesh(new THREE.BoxGeometry(r.w,.07,.07),matGold());
   cap.position.set(0,wallH,-r.d/2);g.add(cap);
   var lab=labelSprite(r.name,Math.min(5.2,r.w*.6),'#7A5E22');
-  lab.position.set(0,1.95,-r.d/2+.5);g.add(lab);
+  lab.position.set(0,1.95,-r.d/2+.5);g.add(lab);roomLabels.push(lab);
   g.position.set(r.x,0,r.z);
   g.userData={room:r.id};
   floor.userData={room:r.id,name:r.name};
@@ -490,6 +490,7 @@ function animate(){
   var t=clock.getElapsedTime();
   var near=dist<25;
   for(var li=0;li<deskLabels.length;li++){deskLabels[li].visible=near}
+  for(var ri=0;ri<roomLabels.length;ri++){roomLabels[ri].visible=!near}
   Object.keys(chars).forEach(function(k){
     var c=chars[k];
     var live=c.status==='active';
