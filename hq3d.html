@@ -181,10 +181,25 @@ function headers(){var t=(S.sess&&S.sess.access_token)||KEY;return {apikey:KEY,A
 function api(path){return fetch(SB+path,{headers:headers(),cache:'no-store'}).then(function(r){
   if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}
   return r.json()})}
+function saveSess(o){try{localStorage.setItem('itqan_sess',JSON.stringify(o))}catch(e){}}
+function refreshSess(){
+  var s=S.sess;if(!s||!s.refresh_token)return Promise.reject(new Error('no refresh token'));
+  return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+    headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})})
+    .then(function(r){return r.ok?r.json():Promise.reject(new Error('refresh failed'))})
+    .then(function(j){
+      if(!j||!j.access_token)throw new Error('refresh empty');
+      var nw={access_token:j.access_token,refresh_token:j.refresh_token||s.refresh_token,
+              expires_at:Date.now()+((j.expires_in||3600)*1000)};
+      saveSess(nw);S.sess=nw;return true})}
+function getRow(){
+  return api('/rest/v1/itqan_state?select=doc&id=eq.live_agents').catch(function(e){
+    if(e&&e.status===401){return refreshSess().then(function(){return api('/rest/v1/itqan_state?select=doc&id=eq.live_agents')})}
+    throw e})}
 function loadData(){
   S.sess=loadSess();
   if(!S.sess||!S.sess.access_token){paintStatus();return Promise.resolve()}
-  return api('/rest/v1/itqan_state?select=doc&id=eq.live_agents').then(function(rows){
+  return getRow().then(function(rows){
     var d=(rows&&rows[0]&&rows[0].doc)||null;
     if(!d)throw new Error('no-row');
     S.agents=d.agents||[];S.handoffs=d.handoffs||[];
