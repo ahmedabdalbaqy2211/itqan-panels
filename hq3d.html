@@ -235,7 +235,7 @@ function buildRoom(r){
   var g=new THREE.Group();
   var base=new THREE.Mesh(new THREE.BoxGeometry(r.w+.45,.42,r.d+.45),matGold(0xC9A45C));
   base.position.set(0,-.34,0);g.add(base);
-  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xF6EEDC));
+  var floor=new THREE.Mesh(new THREE.BoxGeometry(r.w,.3,r.d),matIvory(0xEFE2C6));
   floor.position.set(0,-.1,0);g.add(floor);
   var wallH=1.5;
   var back=new THREE.Mesh(new THREE.BoxGeometry(r.w,wallH,.18),matIvory(0xEBE0C8));
@@ -264,9 +264,16 @@ function buildDesks(count,room){
     leg.position.y=.3;d.add(leg);
     d.position.set(-room.w/2+1+cx*dx,-0.0,-room.d/2+1+cz*dz);
     g.add(d);
+    var disc=contactDisc(d.position.x,.07,d.position.z,.62,g);
   }
   return g}
 
+var _discGeo=null,_discMat=null;
+function contactDisc(x,y,z,r,parent){
+  if(!_discGeo){_discGeo=new THREE.CircleGeometry(1,24);
+    _discMat=new THREE.MeshBasicMaterial({color:0x8A6A20,transparent:true,opacity:.16,depthWrite:false})}
+  var d=new THREE.Mesh(_discGeo,_discMat);
+  d.rotation.x=-Math.PI/2;d.scale.set(r,r,1);d.position.set(x,y,z);(parent||root).add(d);return d}
 function buildCharacter(role,cfg,room){
   var g=new THREE.Group();
   var st=stKey(role?role.status:'');
@@ -282,6 +289,7 @@ function buildCharacter(role,cfg,room){
   g.userData={role:cfg.role};
   body.userData={role:cfg.role};head.userData={role:cfg.role};ring.userData={role:cfg.role};
   g.position.set(cfg.sx,0,cfg.sz);
+  contactDisc(0,.06,0,.85,g);
   g.userData.baseY=0;
   return {group:g,ring:ring,halo:halo,status:st}}
 
@@ -310,7 +318,7 @@ function screenTexture(){
 
 function build(){
   root=new THREE.Group();scene.add(root);
-  var ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0xF7EFDF,roughness:.95,metalness:0}));
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0xF3E8D2,roughness:.95,metalness:0}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.58;root.add(ground);
   ROOMS.forEach(function(r){root.add(buildRoom(r))});
   var agentsRoom=ROOMS.filter(function(r){return r.id==='agents'})[0];
@@ -367,13 +375,14 @@ function init(){
   var cv=$('#gl');
   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.setSize(window.innerWidth,window.innerHeight);
   scene=new THREE.Scene();
   scene.fog=new THREE.Fog(0xF7EFDF,60,120);
   camera=new THREE.PerspectiveCamera(38,window.innerWidth/window.innerHeight,.1,400);
-  scene.add(new THREE.HemisphereLight(0xFFF8EC,0xE8DCC2,1.0));
-  var d1=new THREE.DirectionalLight(0xFFF1D6,.95);d1.position.set(22,30,16);
+  scene.add(new THREE.HemisphereLight(0xFFF8EC,0xE8DCC2,.75));
+  var d1=new THREE.DirectionalLight(0xFFF1D6,1.25);d1.position.set(22,30,16);
   d1.castShadow=true;d1.shadow.mapSize.set(2048,2048);
   d1.shadow.camera.left=-42;d1.shadow.camera.right=42;d1.shadow.camera.top=42;d1.shadow.camera.bottom=-42;
   d1.shadow.camera.near=1;d1.shadow.camera.far=110;d1.shadow.bias=-0.0006;d1.shadow.normalBias=.02;
