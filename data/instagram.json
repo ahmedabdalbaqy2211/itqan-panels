@@ -1,15 +1,11 @@
 {
-  "generated_at": "2026-12-12T07:33:42Z",
+  "generated_at": "2026-12-12T09:24:39Z",
   "source": "meta-graph-api",
   "connected": true,
   "account": {
     "followers": 24
   },
   "insights_daily": [
-    {
-      "date": "2026-11-14",
-      "reach": 0
-    },
     {
       "date": "2026-11-15",
       "reach": 0
@@ -117,6 +113,10 @@
     {
       "date": "2026-12-11",
       "reach": 4
+    },
+    {
+      "date": "2026-12-12",
+      "reach": 0
     }
   ],
   "media": [
