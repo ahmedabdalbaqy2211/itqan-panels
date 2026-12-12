@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:54:12Z",
+  "generated_at": "2026-12-12T01:00:25Z",
   "source": "youtube-apis",
   "public_only": true,
   "channel": {
@@ -13,7 +13,7 @@
     {
       "title": "ألوان شقتك مش ذوق | قاعدة 60 30 10 لتوزيع ألوان الشقة",
       "published_at": "2026-12-10T17:00:33Z",
-      "views": 447,
+      "views": 440,
       "likes": 2
     },
     {
@@ -72,10 +72,6 @@
     }
   ],
   "analytics_daily": [
-    {
-      "date": "2026-11-12",
-      "views": 0
-    },
     {
       "date": "2026-11-13",
       "views": 0
